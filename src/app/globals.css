@@ -191,6 +191,15 @@ body {
   }
 }
 
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
 @keyframes rise {
   from {
     opacity: 0;

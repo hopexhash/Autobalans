@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { MotionConfig } from "motion/react";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
+import { FloatingCall } from "@/components/layout/FloatingCall";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { LocalBusinessJsonLd } from "@/components/seo/JsonLd";
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Header />
           <main id="main">{children}</main>
           <Footer />
+          <FloatingCall />
         </MotionConfig>
         <LocalBusinessJsonLd />
       </body>

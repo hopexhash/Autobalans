@@ -99,3 +99,6 @@ export const services = [
 export const ogImage = { url: "/opengraph-image", width: 1200, height: 630, alt: "Autobalans — Precisie in beweging" };
 
 export const appointmentHref = "/contact#formulier";
+
+/** tel: link for call buttons; null (and call buttons hidden) until a verified number is set. */
+export const callHref = business.phoneE164 ? `tel:${business.phoneE164}` : null;

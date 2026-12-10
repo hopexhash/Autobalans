@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { Logo } from "./Logo";
 import { Button } from "@/components/ui/Button";
-import { appointmentHref, business, navigation } from "@/content/site";
+import { appointmentHref, business, callHref, navigation } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { getLenis } from "./SmoothScroll";
 
@@ -99,6 +99,16 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
+            {callHref && (
+              <a
+                href={callHref}
+                aria-label={`Bel Autobalans: ${business.phone}`}
+                className="group relative z-10 flex h-12 items-center gap-3 px-3.5 font-mono text-[0.72rem] font-medium tracking-[0.18em] text-white uppercase ring-1 ring-white/20 ring-inset transition-colors hover:bg-white hover:text-ink sm:px-4"
+              >
+                <PhoneIcon className="h-[18px] w-[18px] text-red transition-colors group-hover:text-ink" />
+                <span className="hidden whitespace-nowrap xl:inline">{business.phone}</span>
+              </a>
+            )}
             <div className="hidden sm:block">
               <Button href={appointmentHref}>Maak een afspraak</Button>
             </div>
@@ -181,5 +191,16 @@ export function Header() {
         )}
       </AnimatePresence>
     </>
+  );
+}
+
+export function PhoneIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <path
+        d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"
+        strokeLinecap="square"
+      />
+    </svg>
   );
 }
