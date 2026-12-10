@@ -3,8 +3,6 @@ import { ogImage } from "@/content/site";
 import { Hero } from "@/components/sections/Hero";
 import { Statement } from "@/components/sections/Statement";
 import { Specialties } from "@/components/sections/Specialties";
-import { WheelLab } from "@/components/sections/WheelLab";
-import { AlignmentLab } from "@/components/sections/AlignmentLab";
 import { TyreRange } from "@/components/sections/TyreRange";
 import { BrandStatement } from "@/components/sections/BrandStatement";
 import { Pillars } from "@/components/sections/Pillars";
@@ -30,8 +28,6 @@ export default function HomePage() {
       <Hero />
       <Statement />
       <Specialties />
-      <WheelLab />
-      <AlignmentLab />
       <TyreRange />
       <BrandStatement />
       <Pillars />

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ogImage, appointmentHref } from "@/content/site";
 import { PageHero } from "@/components/sections/PageHero";
 import { InfoGrid } from "@/components/sections/InfoGrid";
-import { AlignmentLab } from "@/components/sections/AlignmentLab";
+import { AlignmentSymptoms } from "@/components/sections/AlignmentSymptoms";
 import { Process } from "@/components/sections/Process";
 import { Faq, type FaqItem } from "@/components/sections/Faq";
 import { CtaBand } from "@/components/sections/CtaBand";
@@ -75,7 +75,7 @@ export default function UitlijnenPage() {
         </div>
       </PageHero>
 
-      <AlignmentLab />
+      <AlignmentSymptoms />
 
       <InfoGrid
         id="metingen"
