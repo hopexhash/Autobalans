@@ -1,0 +1,158 @@
+"use client";
+
+import Link from "next/link";
+import { useRef, type ReactNode } from "react";
+import { motion, useMotionValue, useSpring } from "motion/react";
+import { cn } from "@/lib/cn";
+
+type Variant = "primary" | "ghost" | "light" | "dark";
+
+type ButtonProps = {
+  href?: string;
+  children: ReactNode;
+  variant?: Variant;
+  className?: string;
+  type?: "button" | "submit";
+  disabled?: boolean;
+  onClick?: () => void;
+  /** Disable the magnetic hover effect */
+  still?: boolean;
+  icon?: "arrow" | "phone" | "mail" | "none";
+  "aria-describedby"?: string;
+};
+
+const variants: Record<Variant, string> = {
+  primary: "bg-red text-white before:bg-white hover:text-ink",
+  ghost: "text-white ring-1 ring-inset ring-white/25 before:bg-white hover:text-ink hover:ring-white",
+  light: "bg-white text-ink before:bg-red hover:text-white",
+  dark: "bg-ink text-white before:bg-red",
+};
+
+function Icon({ name }: { name: ButtonProps["icon"] }) {
+  if (name === "none") return null;
+  const paths = {
+    arrow: "M4 12h15m-6-6 6 6-6 6",
+    phone:
+      "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2",
+    mail: "M3 6h18v12H3zM3 7l9 6 9-6",
+  } as const;
+  return (
+    <span className="relative grid h-5 w-5 place-items-center overflow-hidden">
+      <svg
+        viewBox="0 0 24 24"
+        className="h-4 w-4 transition-transform duration-500 ease-out-expo group-hover:translate-x-[150%]"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        aria-hidden="true"
+      >
+        <path d={paths[name ?? "arrow"]} strokeLinecap="square" />
+      </svg>
+      <svg
+        viewBox="0 0 24 24"
+        className="absolute h-4 w-4 -translate-x-[150%] transition-transform duration-500 ease-out-expo group-hover:translate-x-0"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        aria-hidden="true"
+      >
+        <path d={paths[name ?? "arrow"]} strokeLinecap="square" />
+      </svg>
+    </span>
+  );
+}
+
+/**
+ * Primary call-to-action. Fills with a wipe on hover and is subtly
+ * magnetic on devices with a fine pointer.
+ */
+export function Button({
+  href,
+  children,
+  variant = "primary",
+  className,
+  type = "button",
+  disabled,
+  onClick,
+  still,
+  icon = "arrow",
+  ...rest
+}: ButtonProps) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const x = useSpring(useMotionValue(0), { stiffness: 220, damping: 18, mass: 0.4 });
+  const y = useSpring(useMotionValue(0), { stiffness: 220, damping: 18, mass: 0.4 });
+
+  function onMove(e: React.PointerEvent) {
+    if (still || e.pointerType !== "mouse" || !ref.current) return;
+    const r = ref.current.getBoundingClientRect();
+    x.set(((e.clientX - r.left) / r.width - 0.5) * 14);
+    y.set(((e.clientY - r.top) / r.height - 0.5) * 12);
+  }
+  function onLeave() {
+    x.set(0);
+    y.set(0);
+  }
+
+  const classes = cn(
+    "group relative isolate inline-flex min-h-[52px] items-center justify-center gap-4 overflow-hidden px-7 py-4",
+    "font-mono text-[0.74rem] font-semibold tracking-[0.18em] uppercase transition-colors duration-500 ease-out-expo",
+    "before:absolute before:inset-0 before:-z-10 before:origin-bottom before:scale-y-0 before:transition-transform before:duration-500 before:ease-out-expo hover:before:scale-y-100",
+    "disabled:cursor-not-allowed disabled:opacity-60",
+    variants[variant],
+  );
+
+  const content = (
+    <>
+      <span className="whitespace-nowrap">{children}</span>
+      <Icon name={icon} />
+    </>
+  );
+
+  return (
+    <motion.span
+      ref={ref}
+      style={{ x, y }}
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
+      className={cn("inline-flex", className)}
+    >
+      {href ? (
+        href.startsWith("/") || href.startsWith("#") ? (
+          <Link href={href} className={cn(classes, "w-full")} onClick={onClick} {...rest}>
+            {content}
+          </Link>
+        ) : (
+          <a href={href} className={cn(classes, "w-full")} onClick={onClick} {...rest}>
+            {content}
+          </a>
+        )
+      ) : (
+        <button type={type} disabled={disabled} onClick={onClick} className={cn(classes, "w-full")} {...rest}>
+          {content}
+        </button>
+      )}
+    </motion.span>
+  );
+}
+
+/** Understated text link with an animated underline. */
+export function TextLink({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
+  return (
+    <Link
+      href={href}
+      className={cn(
+        "group inline-flex items-center gap-3 font-mono text-[0.74rem] font-semibold tracking-[0.18em] uppercase",
+        className,
+      )}
+    >
+      <span className="relative pb-1">
+        {children}
+        <span className="absolute inset-x-0 bottom-0 h-px origin-right scale-x-100 bg-current transition-transform duration-500 ease-out-expo group-hover:origin-left group-hover:scale-x-0" />
+        <span className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-red transition-transform delay-150 duration-500 ease-out-expo group-hover:scale-x-100" />
+      </span>
+      <svg viewBox="0 0 24 24" className="h-4 w-4 text-red transition-transform duration-500 ease-out-expo group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+        <path d="M4 12h15m-6-6 6 6-6 6" strokeLinecap="square" />
+      </svg>
+    </Link>
+  );
+}
