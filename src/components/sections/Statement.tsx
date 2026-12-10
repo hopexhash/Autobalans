@@ -25,7 +25,7 @@ const callouts = [
 export function Statement() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const words = ["Every", "detail", "matters."];
+  const words = ["Ieder", "detail", "telt."];
   const treadY = useTransform(scrollYProgress, [0, 1], ["-30%", "0%"]);
   const lineScale = useTransform(scrollYProgress, [0.2, 0.55], [0, 1]);
 

@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 const faqs: FaqItem[] = [
   {
     q: "Wat is wieluitlijning?",
-    a: "Bij wieluitlijning worden de hoeken van de wielen gemeten en waar nodig afgesteld, zodat ze correct ten opzichte van elkaar en van de carrosserie staan. Het gaat onder meer om spoor (toe), camber en caster, volgens de specificaties van de fabrikant.",
+    a: "Bij wieluitlijning worden de hoeken van de wielen gemeten en waar nodig afgesteld, zodat ze correct ten opzichte van elkaar en van de carrosserie staan. Het gaat onder meer om spoor, camber en caster (naloop), volgens de specificaties van de fabrikant.",
   },
   {
     q: "Hoe merk ik dat mijn auto uitgelijnd moet worden?",
@@ -81,7 +81,7 @@ export default function UitlijnenPage() {
         lines={["Drie hoeken,", <span key="l2">één <span className="text-red">resultaat.</span></span>]}
         intro={<p>Bij een wieluitlijning worden de belangrijkste wielhoeken gemeten en afgesteld volgens de fabrieksspecificaties van uw auto.</p>}
         items={[
-          { title: "Spoor (toe)", text: "De hoek waarin de wielen, van bovenaf gezien, naar elkaar toe of van elkaar af wijzen. Grote invloed op bandenslijtage en rechtuitstabiliteit." },
+          { title: "Spoor", text: "De hoek waarin de wielen, van bovenaf gezien, naar elkaar toe of van elkaar af wijzen. Grote invloed op bandenslijtage en rechtuitstabiliteit." },
           { title: "Camber", text: "De kanteling van het wiel ten opzichte van de verticaal, van voren gezien. Bepaalt mede hoe het contactvlak van de band belast wordt." },
           { title: "Caster (naloop)", text: "De hoek van de fusee-as, van opzij gezien. Draagt bij aan rechtuitstabiliteit en het terugveren van het stuur na een bocht." },
         ]}

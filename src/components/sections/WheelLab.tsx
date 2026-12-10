@@ -99,16 +99,16 @@ export function WheelLab() {
         <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
           <div>
             <Eyebrow className="mb-8">
-              Precision lab
+              Precisielab
             </Eyebrow>
             <RevealLines
               as="h2"
               id="lab-title"
               className="font-display text-h2"
               lines={[
-                "Precision",
+                "Precisie in",
                 <>
-                  in motion<span className="text-red">.</span>
+                  beweging<span className="text-red">.</span>
                 </>,
               ]}
             />

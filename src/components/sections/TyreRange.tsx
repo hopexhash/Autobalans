@@ -53,10 +53,10 @@ export function TyreRange({ headingLevel = "h2" }: { headingLevel?: "h2" | "h1" 
               id="tyres-title"
               className="font-display text-h2"
               lines={[
-                "Your car.",
-                "Your road.",
+                "Uw auto.",
+                "Uw weg.",
                 <span key="g" className="text-red">
-                  Your grip.
+                  Uw grip.
                 </span>,
               ]}
             />

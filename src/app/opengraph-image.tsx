@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Autobalans — Precision in motion. Autobanden & wieluitlijning.";
+export const alt = "Autobalans — Precisie in beweging. Autobanden & wieluitlijning.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -32,11 +32,11 @@ export default function OpengraphImage() {
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", fontSize: 96, fontWeight: 900, lineHeight: 0.95, letterSpacing: -2 }}>
-          <span>BUILT FOR THE ROAD.</span>
-          <span style={{ color: "#ff1f2e" }}>BALANCED.</span>
+          <span>GEBOUWD VOOR DE WEG.</span>
+          <span style={{ color: "#ff1f2e" }}>PERFECT IN BALANS.</span>
         </div>
         <div style={{ display: "flex", fontSize: 26, color: "#c9cdd3", letterSpacing: 6 }}>
-          AUTOBANDEN · WIELUITLIJNING · PRECISION IN MOTION
+          AUTOBANDEN · WIELUITLIJNING · PRECISIE IN BEWEGING
         </div>
       </div>
     ),

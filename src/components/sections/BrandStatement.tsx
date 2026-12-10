@@ -49,15 +49,15 @@ export function BrandStatement() {
           id="brand-title"
           className="font-display text-mega mx-auto [text-shadow:0_10px_60px_rgb(0_0_0/0.6)]"
           lines={[
-            "Confidence",
-            "starts where",
-            <>
-              the <span className="text-red">rubber</span>
-            </>,
-            "meets the road.",
+            "Vertrouwen",
+            "begint waar",
+            <span key="r">
+              het <span className="text-red">rubber</span>
+            </span>,
+            "de weg raakt.",
           ]}
         />
-        <p className="eyebrow mt-10 text-silver">Autobalans — Precision in motion</p>
+        <p className="eyebrow mt-10 text-silver">Autobalans — Precisie in beweging</p>
       </motion.div>
     </section>
   );

@@ -47,9 +47,9 @@ function TyresExperience() {
             as="h2"
             className="font-display text-mega"
             lines={[
-              "The right grip",
+              "De juiste grip",
               <>
-                changes <span className="text-red">everything.</span>
+                verandert <span className="text-red">alles.</span>
               </>,
             ]}
           />
@@ -98,9 +98,9 @@ function AlignmentExperience() {
             className="font-display text-h2"
             lines={[
               "Perfect",
-              "alignment.",
+              "uitgelijnd.",
               <span key="c" className="text-red">
-                Better control.
+                Meer controle.
               </span>,
             ]}
           />

@@ -130,7 +130,7 @@ export function Hero() {
           <h1 id="hero-title">
             <span className="eyebrow animate-rise mb-7 flex items-center gap-3 text-silver [animation-delay:0.15s]">
               <span className="h-px w-8 bg-red" aria-hidden="true" />
-              <span className="max-sm:hidden">Automotive precision</span>
+              <span className="max-sm:hidden">Precisie op de weg</span>
               <span className="text-red max-sm:hidden" aria-hidden="true">
                 /
               </span>
@@ -142,13 +142,13 @@ export function Hero() {
               delay={0.25}
               className="block font-display text-hero"
               lines={[
-                "Built for",
+                "Gebouwd voor",
                 <>
-                  the road<span className="text-red">.</span>
+                  de weg<span className="text-red">.</span>
                 </>,
-                <span key="b" className="text-red">Balanced</span>,
+                <span key="b" className="text-red">Perfect</span>,
                 <>
-                  for perfection<span className="text-red">.</span>
+                  in balans<span className="text-red">.</span>
                 </>,
               ]}
             />
@@ -193,7 +193,7 @@ export function Hero() {
             href="#statement"
             className="hidden items-center gap-4 border-l border-white/[0.08] pl-8 font-mono text-[0.7rem] tracking-[0.2em] text-mist uppercase transition-colors hover:text-white lg:flex"
           >
-            Scroll
+            Ontdek
             <span className="relative block h-8 w-px overflow-hidden bg-white/15">
               <span className="absolute inset-0 animate-[scroll-cue_2.4s_var(--ease-in-out-quart)_infinite] bg-red" />
             </span>

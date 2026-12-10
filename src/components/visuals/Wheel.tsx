@@ -17,7 +17,7 @@ type WheelProps = {
 };
 
 const R = 500;
-const SIDEWALL_TEXT = "AUTOBALANS — PRECISION IN MOTION — ";
+const SIDEWALL_TEXT = "AUTOBALANS — PRECISIE IN BEWEGING — ";
 const TREAD_GAP = (2 * Math.PI * (R - 9)) / 96 - 10;
 
 function polar(r: number, deg: number) {

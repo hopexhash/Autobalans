@@ -17,13 +17,13 @@ const modes: Record<
   { title: string; view: string; explain: string; plus: string; minus: string }
 > = {
   spoor: {
-    title: "Spoor (toe)",
+    title: "Spoor",
     view: "Bovenaanzicht vooras",
     explain:
       "Spoor is de hoek waarin de wielen ten opzichte van elkaar naar binnen of naar buiten wijzen, gezien van bovenaf.",
-    plus: "Toe-in: de voorkanten van de wielen wijzen naar elkaar toe. Te veel toe-in geeft extra slijtage aan de buitenzijde van de band.",
+    plus: "Toespoor: de voorkanten van de wielen wijzen naar elkaar toe. Te veel toespoor geeft extra slijtage aan de buitenzijde van de band.",
     minus:
-      "Toe-out: de voorkanten wijzen van elkaar af. Te veel toe-out geeft extra slijtage aan de binnenzijde en een onrustiger rechtuitstabiliteit.",
+      "Uitspoor: de voorkanten wijzen van elkaar af. Te veel uitspoor geeft extra slijtage aan de binnenzijde en een onrustiger rechtuitstabiliteit.",
   },
   camber: {
     title: "Camber",
@@ -173,9 +173,9 @@ export function AlignmentLab({ headingLevel = "h2" }: { headingLevel?: "h2" | "h
               id="alignment-title"
               className="font-display text-h2"
               lines={[
-                "When every",
+                "Waar elke",
                 <>
-                  degree <span className="text-red">counts.</span>
+                  graad <span className="text-red">telt.</span>
                 </>,
               ]}
             />
@@ -269,9 +269,9 @@ export function AlignmentLab({ headingLevel = "h2" }: { headingLevel?: "h2" | "h
                 className="mt-4 h-11 w-full cursor-pointer accent-red"
               />
               <div className="flex justify-between font-mono text-[0.6rem] tracking-widest text-mist uppercase">
-                <span>{mode === "spoor" ? "Toe-out" : "Negatief"}</span>
+                <span>{mode === "spoor" ? "Uitspoor" : "Negatief"}</span>
                 <span>0°</span>
-                <span>{mode === "spoor" ? "Toe-in" : "Positief"}</span>
+                <span>{mode === "spoor" ? "Toespoor" : "Positief"}</span>
               </div>
             </div>
 

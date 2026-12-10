@@ -25,7 +25,7 @@ export function Logo({ className, showMark = true }: { className?: string; showM
           Auto<span className="text-red">balans</span>
         </span>
         <span className="mt-1 font-mono text-[0.5rem] tracking-[0.42em] whitespace-nowrap text-mist uppercase md:text-[0.55rem]">
-          Precision in motion
+          Precisie in beweging
         </span>
       </span>
     </span>

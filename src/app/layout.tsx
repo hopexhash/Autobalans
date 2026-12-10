@@ -35,7 +35,7 @@ const jetbrains = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Autobalans | Autobanden & wieluitlijning – Precision in motion",
+    default: "Autobalans | Autobanden & wieluitlijning – Precisie in beweging",
     template: "%s | Autobalans",
   },
   description:

@@ -11,7 +11,7 @@ export function Faq({ items, title = "Veelgestelde vragen" }: { items: FaqItem[]
       <FaqJsonLd faqs={items} />
       <div className="container-wide grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <Eyebrow className="mb-8">FAQ</Eyebrow>
+          <Eyebrow className="mb-8">Vragen</Eyebrow>
           <RevealLines as="h2" id="faq-title" className="font-display text-h3" lines={[title]} />
         </div>
         <div className="border-t border-white/10 lg:col-span-8">

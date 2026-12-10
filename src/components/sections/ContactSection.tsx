@@ -23,9 +23,9 @@ export function ContactSection({ headingLevel = "h2" }: { headingLevel?: "h1" | 
             id="contact-title"
             className="font-display text-giga lg:col-span-12"
             lines={[
-              "Ready for",
+              "Klaar voor",
               <span key="l2">
-                the road<span className="text-red">?</span>
+                de weg<span className="text-red">?</span>
               </span>,
             ]}
           />

@@ -11,12 +11,12 @@ import { Pillars } from "@/components/sections/Pillars";
 import { ContactSection } from "@/components/sections/ContactSection";
 
 export const metadata: Metadata = {
-  title: { absolute: "Autobalans | Autobanden kopen & auto uitlijnen – Precision in motion" },
+  title: { absolute: "Autobalans | Autobanden kopen & auto uitlijnen – Precisie in beweging" },
   description:
     "Autobanden kopen of vervangen en uw auto laten uitlijnen bij Autobalans. Zomer-, winter- en all-seasonbanden, nauwkeurige wieluitlijning en persoonlijk advies.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Autobalans — Precision in motion",
+    title: "Autobalans — Precisie in beweging",
     description: "Kwalitatieve autobanden en nauwkeurige wieluitlijning. Alles voor optimale grip, controle en rijcomfort.",
     url: "/",
     images: [ogImage],
