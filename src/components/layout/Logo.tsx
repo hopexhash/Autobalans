@@ -16,7 +16,15 @@ export function LogoMark({ className }: { className?: string }) {
   );
 }
 
-export function Logo({ className, showMark = true }: { className?: string; showMark?: boolean }) {
+export function Logo({
+  className,
+  showMark = true,
+  showTagline = true,
+}: {
+  className?: string;
+  showMark?: boolean;
+  showTagline?: boolean;
+}) {
   return (
     <span className={cn("inline-flex items-center gap-3 text-white", className)}>
       {showMark && <LogoMark className="h-8 w-8 md:h-9 md:w-9" />}
@@ -24,9 +32,11 @@ export function Logo({ className, showMark = true }: { className?: string; showM
         <span className="font-display text-[1.05rem] tracking-[0.04em] md:text-[1.2rem]">
           Auto<span className="text-red">balans</span>
         </span>
-        <span className="mt-1 font-mono text-[0.5rem] tracking-[0.42em] whitespace-nowrap text-mist uppercase md:text-[0.55rem]">
-          Precisie in beweging
-        </span>
+        {showTagline && (
+          <span className="mt-1 font-mono text-[0.5rem] tracking-[0.42em] whitespace-nowrap text-mist uppercase md:text-[0.55rem]">
+            Precisie in beweging
+          </span>
+        )}
       </span>
     </span>
   );

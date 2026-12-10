@@ -12,9 +12,11 @@
   --color-red: #ff1f2e;
   --color-red-deep: #c40f1b;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-archivo), var(--font-inter), ui-sans-serif, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  /* One typeface everywhere. "mono" is kept as the token for the small
+     uppercase labels, but it is Poppins too. */
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-poppins), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-poppins), ui-sans-serif, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
@@ -48,7 +50,6 @@ body {
   background: var(--color-ink);
   color: var(--color-paper);
   font-family: var(--font-sans);
-  font-feature-settings: "ss01", "cv11";
   text-rendering: optimizeLegibility;
   overflow-x: clip;
 }
@@ -69,31 +70,27 @@ body {
 
 @utility font-display {
   font-family: var(--font-display);
-  font-stretch: 108%;
-  font-weight: 850;
-  letter-spacing: -0.025em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
-  @media (width >= 640px) {
-    font-stretch: 118%;
-  }
 }
 
 @utility font-display-narrow {
   font-family: var(--font-display);
-  font-stretch: 100%;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
   text-transform: uppercase;
 }
 
 /* Headline scale. Below 640px sizes are viewport based so that the longest
    single words ("EVERYTHING.", "ALIGNMENT.") always fit a 360px screen. */
+/* Sized for the two-line hero "PERFECT / IN BALANS." (longest line: 10 chars). */
 @utility text-hero {
-  font-size: 11vw;
-  line-height: 0.9;
+  font-size: 15vw;
+  line-height: 0.95;
   @media (width >= 640px) {
-    font-size: clamp(2.6rem, min(5.7vw, 10.5vh), 8.75rem);
-    line-height: 0.88;
+    font-size: clamp(3.5rem, min(8.6vw, 15vh), 12rem);
+    line-height: 0.92;
   }
 }
 

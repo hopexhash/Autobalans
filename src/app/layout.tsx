@@ -9,28 +9,17 @@ import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { LocalBusinessJsonLd } from "@/components/seo/JsonLd";
 import { ogImage, siteUrl } from "@/content/site";
 
-const archivo = localFont({
-  src: "../fonts/archivo-variable.woff2",
-  variable: "--font-archivo",
-  // Subset + instanced to the axes the design uses (wght 800–850, wdth 100–118%).
-  weight: "800 850",
+// Poppins is the site's only typeface (headings, body and labels).
+const poppins = localFont({
+  src: [
+    { path: "../fonts/poppins-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/poppins-500.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/poppins-600.woff2", weight: "600", style: "normal" },
+    { path: "../fonts/poppins-700.woff2", weight: "700", style: "normal" },
+    { path: "../fonts/poppins-800.woff2", weight: "800", style: "normal" },
+  ],
+  variable: "--font-poppins",
   display: "swap",
-  declarations: [{ prop: "font-stretch", value: "100% 118%" }],
-});
-
-const inter = localFont({
-  src: "../fonts/inter-variable.woff2",
-  variable: "--font-inter",
-  weight: "100 900",
-  display: "swap",
-});
-
-const jetbrains = localFont({
-  src: "../fonts/jetbrains-mono-variable.woff2",
-  variable: "--font-jetbrains",
-  weight: "100 800",
-  display: "swap",
-  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -61,7 +50,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="nl" className={`${archivo.variable} ${inter.variable} ${jetbrains.variable} antialiased`}>
+    <html lang="nl" className={`${poppins.variable} antialiased`}>
       <body>
         <a
           href="#main"

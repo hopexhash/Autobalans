@@ -59,7 +59,7 @@ src/
     forms/             ContactForm
     seo/               JSON-LD (LocalBusiness/AutoRepair, Service, BreadcrumbList, FAQPage)
   content/site.ts      business information + navigation
-  fonts/               self-hosted, subsetted variable fonts (Archivo, Inter, JetBrains Mono)
+  fonts/               self-hosted Poppins (Latin subset, weights 400–800)
 ```
 
 ## Art direction & imagery

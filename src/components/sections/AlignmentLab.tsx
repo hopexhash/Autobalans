@@ -82,7 +82,7 @@ function SpoorDiagram({ value }: { value: number }) {
   return (
     <svg viewBox="0 0 600 420" className="h-full w-full" aria-hidden="true" fill="none">
       <path d="M300 20V400" stroke="#ff1f2e" strokeDasharray="8 8" />
-      <text x="300" y="16" textAnchor="middle" fill="#8c929b" fontSize="12" fontFamily="var(--font-jetbrains)" letterSpacing="2">
+      <text x="300" y="16" textAnchor="middle" fill="#8c929b" fontSize="12" fontFamily="var(--font-mono)" letterSpacing="2">
         RIJRICHTING ↑
       </text>
       {/* axle and body outline */}

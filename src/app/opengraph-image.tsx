@@ -32,7 +32,6 @@ export default function OpengraphImage() {
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", fontSize: 96, fontWeight: 900, lineHeight: 0.95, letterSpacing: -2 }}>
-          <span>GEBOUWD VOOR DE WEG.</span>
           <span style={{ color: "#ff1f2e" }}>PERFECT IN BALANS.</span>
         </div>
         <div style={{ display: "flex", fontSize: 26, color: "#c9cdd3", letterSpacing: 6 }}>

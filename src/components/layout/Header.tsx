@@ -62,17 +62,17 @@ export function Header() {
       >
         <div className="container-wide flex h-[var(--header-h)] items-center justify-between gap-6">
           <Link href="/" className="relative z-10">
-            <Logo />
+            <Logo showTagline={false} />
           </Link>
 
           <nav aria-label="Hoofdnavigatie" className="hidden lg:block">
-            <ul className="flex items-center gap-1 xl:gap-2">
+            <ul className="flex items-center xl:gap-2">
               {navigation.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
-                    className="group relative block px-4 py-3 font-mono text-[0.72rem] font-medium tracking-[0.2em] uppercase text-silver transition-colors hover:text-white aria-[current=page]:text-white"
+                    className="group relative block px-2.5 py-3 font-mono text-[0.72rem] font-medium tracking-[0.14em] whitespace-nowrap uppercase text-silver xl:px-4 xl:tracking-[0.2em] transition-colors hover:text-white aria-[current=page]:text-white"
                   >
                     <span className="relative block overflow-hidden">
                       <span className="block transition-transform duration-500 ease-out-expo group-hover:-translate-y-full">

@@ -67,7 +67,7 @@ export function Statement() {
               <div className="absolute inset-y-0 right-0 w-1/3 bg-gradient-to-l from-red/25 to-transparent mix-blend-screen" />
               <div className="absolute inset-0 bg-gradient-to-b from-ink via-transparent to-ink" />
             </div>
-            <ul className="absolute inset-y-0 right-0 flex flex-col justify-around py-[12%] max-sm:pr-2 lg:-right-10 xl:-right-24">
+            <ul className="absolute inset-y-0 right-0 flex flex-col justify-around py-[12%] max-sm:pr-2 lg:-right-6 3xl:-right-16">
               {callouts.map((c, i) => (
                 <FadeIn as="li" key={c.label} delay={0.2 + i * 0.12} className="flex items-center gap-3">
                   <span className="h-2 w-2 rounded-full bg-red shadow-[0_0_12px_rgb(255_31_46)]" aria-hidden="true" />

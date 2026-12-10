@@ -120,7 +120,7 @@ export function Wheel({ className, rotate, lightX, lightY, spokes = 5, caliper =
             fontSize={25}
             fontWeight={800}
             letterSpacing={6}
-            style={{ fontFamily: "var(--font-display)", fontStretch: "118%" }}
+            style={{ fontFamily: "var(--font-display)" }}
           >
             <textPath href={`#${id("sidewall")}`} textLength={circumference * 0.985} lengthAdjust="spacing">
               {SIDEWALL_TEXT.repeat(3)}

@@ -93,7 +93,7 @@ export function AlignmentBlueprint({ progress }: { progress: MotionValue<number>
       ))}
 
       {/* Readouts */}
-      <g fontFamily="var(--font-jetbrains)" fontSize="15" fill={ink}>
+      <g fontFamily="var(--font-mono)" fontSize="15" fill={ink}>
         <text x="40" y="150" letterSpacing="2">VOOR · SPOOR</text>
         <motion.text x="40" y="176" fontSize="26" fontWeight="600">
           {front}

@@ -79,10 +79,6 @@ export function Hero() {
               delay={0.25}
               className="block font-display text-hero"
               lines={[
-                "Gebouwd voor",
-                <>
-                  de weg<span className="text-red">.</span>
-                </>,
                 <span key="b" className="text-red">Perfect</span>,
                 <>
                   in balans<span className="text-red">.</span>
