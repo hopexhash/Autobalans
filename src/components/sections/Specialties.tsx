@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { FadeIn, MaskReveal, RevealLines } from "@/components/ui/Reveal";
 import { Marquee } from "@/components/ui/Marquee";
+import { TOUCH_QUERY, useMediaQuery } from "@/lib/useMediaQuery";
 
 function TyresExperience() {
   const ref = useRef<HTMLDivElement>(null);
@@ -15,6 +16,7 @@ function TyresExperience() {
   const rotate = useTransform(scrollYProgress, [0, 1], [-60, 120]);
   const x = useTransform(scrollYProgress, [0, 1], ["8%", "-6%"]);
   const numberY = useTransform(scrollYProgress, [0, 1], ["30%", "-30%"]);
+  const touch = useMediaQuery(TOUCH_QUERY);
 
   return (
     <div ref={ref} className="grain relative isolate overflow-hidden bg-graphite">
@@ -23,18 +25,18 @@ function TyresExperience() {
       {/* Oversized tyre, cropped by the viewport */}
       <motion.div
         aria-hidden="true"
-        style={{ x }}
+        style={touch ? undefined : { x }}
         className="pointer-events-none absolute -z-10 top-1/2 right-[-60vw] w-[130vw] -translate-y-1/2 opacity-60
           sm:right-[-50vw] sm:w-[110vw] lg:right-[-34vw] lg:w-[78vw] lg:opacity-100 3xl:right-[-26vw] 3xl:w-[70vw]"
       >
-        <Wheel rotate={rotate} spokes={6} caliper={false} />
+        <Wheel rotate={rotate} autoSpin={touch} spokes={6} caliper={false} />
       </motion.div>
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-graphite via-graphite/85 to-transparent lg:via-graphite/60" />
 
       <div className="container-wide relative grid min-h-[100svh] items-center py-28 md:py-36 lg:grid-cols-12">
         <motion.span
           aria-hidden="true"
-          style={{ y: numberY }}
+          style={touch ? undefined : { y: numberY }}
           className="font-display text-outline pointer-events-none absolute top-[6%] left-[calc(var(--gutter)-0.06em)] text-[clamp(8rem,26vw,30rem)] leading-none text-white/[0.06]"
         >
           01

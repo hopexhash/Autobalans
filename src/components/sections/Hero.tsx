@@ -14,6 +14,7 @@ import { Wheel } from "@/components/visuals/Wheel";
 import { Button } from "@/components/ui/Button";
 import { RevealLines } from "@/components/ui/Reveal";
 import { appointmentHref } from "@/content/site";
+import { TOUCH_QUERY, useMediaQuery } from "@/lib/useMediaQuery";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -22,6 +23,8 @@ const trust = ["Kwalitatieve autobanden", "Professionele wieluitlijning", "Perso
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
+  // On touch screens all hero motion stays off the main thread (see TOUCH_QUERY).
+  const touch = useMediaQuery(TOUCH_QUERY);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
 
   // Pointer → light + tilt
@@ -37,7 +40,7 @@ export function Hero() {
   // Rotation = idle drift + scroll + pointer
   const drift = useMotionValue(0);
   useAnimationFrame((_, delta) => {
-    if (!reduce) drift.set(drift.get() + delta * 0.006);
+    if (!reduce && !touch) drift.set(drift.get() + delta * 0.006);
   });
   const scrollRot = useTransform(scrollYProgress, [0, 1], [0, 220]);
   const pointerRot = useTransform(sx, [0, 1], [-25, 25]);
@@ -75,8 +78,8 @@ export function Hero() {
       {/* Wheel */}
       <motion.div
         aria-hidden="true"
-        style={{ y: wheelY }}
-        className="pointer-events-none absolute -z-10 [perspective:1600px]
+        style={touch ? undefined : { y: wheelY }}
+        className="pointer-events-none absolute -z-10 lg:[perspective:1600px]
           right-[-46vw] bottom-[-30vw] w-[118vw]
           sm:right-[-30vw] sm:bottom-[-26vw] sm:w-[92vw]
           lg:top-1/2 lg:right-[-13vw] lg:bottom-auto lg:w-[min(62vw,112vh)] lg:-translate-y-1/2
@@ -87,9 +90,13 @@ export function Hero() {
           animate={{ scale: 1, rotate: 0 }}
           transition={{ duration: 2, ease: EASE, delay: 0.1 }}
         >
-          <motion.div style={{ rotateY: tiltY, rotateX: tiltX }} className="[transform-style:preserve-3d]">
-            <Wheel rotate={rotate} lightX={lightX} lightY={lightY} />
-          </motion.div>
+          {touch ? (
+            <Wheel autoSpin lightX={lightX} lightY={lightY} />
+          ) : (
+            <motion.div style={{ rotateY: tiltY, rotateX: tiltX }} className="[transform-style:preserve-3d]">
+              <Wheel rotate={rotate} lightX={lightX} lightY={lightY} />
+            </motion.div>
+          )}
         </motion.div>
 
         {/* Alignment laser */}
@@ -125,7 +132,7 @@ export function Hero() {
       {/* Mobile readability scrim */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-ink/30 via-ink/40 to-transparent lg:bg-gradient-to-r lg:from-ink/85 lg:via-ink/30 lg:to-transparent" />
 
-      <motion.div style={{ y: textY, opacity: fade }} className="container-wide relative flex flex-1 flex-col justify-center pt-10 pb-[52vw] sm:pb-14 lg:py-16">
+      <motion.div style={touch ? undefined : { y: textY, opacity: fade }} className="container-wide relative flex flex-1 flex-col justify-center pt-10 pb-[52vw] sm:pb-14 lg:py-16">
         <div className="max-w-[min(100%,62rem)] 3xl:max-w-[80rem]">
           <h1 id="hero-title">
             <span className="eyebrow animate-rise mb-7 flex items-center gap-3 text-silver [animation-delay:0.15s]">
