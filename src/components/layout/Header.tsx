@@ -16,14 +16,10 @@ export function Header() {
   const pathname = usePathname();
   const { scrollY } = useScroll();
   const [solid, setSolid] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
 
-  useMotionValueEvent(scrollY, "change", (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    setSolid(y > 40);
-    setHidden(y > 420 && y > prev && !open);
-  });
+  // The header is always visible (sticky); it only turns solid once the page scrolls.
+  useMotionValueEvent(scrollY, "change", (y) => setSolid(y > 40));
 
   // Close the menu when navigating.
   const [lastPath, setLastPath] = useState(pathname);
@@ -50,15 +46,13 @@ export function Header() {
 
   return (
     <>
-      <motion.header
+      <header
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,border-color] duration-500",
           solid && !open
             ? "border-b border-white/[0.06] bg-ink/75 backdrop-blur-xl"
             : "border-b border-transparent bg-transparent",
         )}
-        animate={{ y: hidden ? "-100%" : "0%" }}
-        transition={{ duration: 0.6, ease: EASE }}
       >
         <div className="container-wide flex h-[var(--header-h)] items-center justify-between gap-6">
           <Link href="/" className="relative z-10">
@@ -137,7 +131,7 @@ export function Header() {
             </button>
           </div>
         </div>
-      </motion.header>
+      </header>
 
       <AnimatePresence>
         {open && (
