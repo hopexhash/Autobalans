@@ -6,7 +6,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import workshop from "../../../public/images/autobalans-werkplaats.jpg";
 import { Button } from "@/components/ui/Button";
 import { RevealLines } from "@/components/ui/Reveal";
-import { appointmentHref, callHref } from "@/content/site";
+import { appointmentHref } from "@/content/site";
 import { TOUCH_QUERY, useMediaQuery } from "@/lib/useMediaQuery";
 
 const trust = ["Kwalitatieve autobanden", "Professionele wieluitlijning", "Persoonlijke service"];
@@ -94,17 +94,9 @@ export function Hero() {
 
           <div className="animate-rise mt-10 flex flex-col gap-3 [animation-delay:0.85s] sm:flex-row sm:flex-wrap sm:gap-4">
             <Button href="#diensten">Ontdek onze diensten</Button>
-            <Button href={appointmentHref} variant="ghost">
-              Maak een afspraak
+            <Button href={appointmentHref} variant="ghost" icon="phone">
+              Bel voor een afspraak
             </Button>
-            {/* On phones the floating call button takes over (see FloatingCall). */}
-            {callHref && (
-              <div className="max-lg:hidden">
-                <Button href={callHref} variant="ghost" icon="phone">
-                  Bel direct
-                </Button>
-              </div>
-            )}
           </div>
         </div>
       </motion.div>

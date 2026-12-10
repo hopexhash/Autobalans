@@ -6,11 +6,11 @@ import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 export const metadata: Metadata = {
   title: "Contact & afspraak maken",
   description:
-    "Neem contact op met Autobalans voor autobanden of het uitlijnen van uw auto. Maak een afspraak, bel ons of stuur een bericht via het contactformulier.",
+    "Bel Autobalans voor autobanden of het uitlijnen van uw auto. Afspraken maakt u telefonisch. Heining 85, Amsterdam.",
   alternates: { canonical: "/contact" },
   openGraph: {
     title: "Contact & afspraak maken | Autobalans",
-    description: "Maak een afspraak voor autobanden of het uitlijnen van uw auto, bel ons of stuur een bericht.",
+    description: "Bel ons voor een afspraak voor autobanden of het uitlijnen van uw auto.",
     url: "/contact",
     images: [ogImage],
   },

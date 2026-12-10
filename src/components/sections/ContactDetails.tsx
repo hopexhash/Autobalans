@@ -22,15 +22,6 @@ export function ContactDetails() {
           <Placeholder>Telefoonnummer volgt</Placeholder>
         )}
       </Row>
-      <Row label="E-mail">
-        {business.email ? (
-          <a href={`mailto:${business.email}`} className="break-all transition-colors hover:text-red">
-            {business.email}
-          </a>
-        ) : (
-          <Placeholder>E-mailadres volgt</Placeholder>
-        )}
-      </Row>
       <Row label="Adres">
         {fullAddress ? <address className="not-italic">{fullAddress}</address> : <Placeholder>Bedrijfsadres volgt</Placeholder>}
       </Row>

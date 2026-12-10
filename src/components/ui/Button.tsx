@@ -122,7 +122,13 @@ export function Button({
             {content}
           </Link>
         ) : (
-          <a href={href} className={cn(classes, "w-full")} onClick={onClick} {...rest}>
+          <a
+            href={href}
+            className={cn(classes, "w-full")}
+            onClick={onClick}
+            {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            {...rest}
+          >
             {content}
           </a>
         )

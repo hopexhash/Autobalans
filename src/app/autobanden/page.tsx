@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ogImage } from "@/content/site";
+import { ogImage, appointmentHref } from "@/content/site";
 import Link from "next/link";
 import { PageHero } from "@/components/sections/PageHero";
 import { InfoGrid } from "@/components/sections/InfoGrid";
@@ -71,7 +71,9 @@ export default function AutobandenPage() {
         imagePosition="50% 40%"
       >
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Button href="/contact?onderwerp=autobanden#formulier">Vraag een offerte aan</Button>
+          <Button href={appointmentHref} icon="phone">
+            Bel voor een offerte
+          </Button>
           <Button href="#bandentypes" variant="ghost">
             Bekijk bandentypes
           </Button>
@@ -129,9 +131,9 @@ export default function AutobandenPage() {
       <Faq items={faqs} />
       <CtaBand
         title="Op zoek naar nieuwe autobanden?"
-        text="Vertel ons welke auto u rijdt en waar u naar op zoek bent. Wij nemen contact met u op met een passend advies."
-        button="Vraag een offerte aan"
-        href="/contact?onderwerp=autobanden#formulier"
+        text="Bel ons en vertel welke auto u rijdt en waar u naar op zoek bent. Wij geven u direct een passend advies."
+        button="Bel voor een offerte"
+        href={appointmentHref}
       />
     </>
   );

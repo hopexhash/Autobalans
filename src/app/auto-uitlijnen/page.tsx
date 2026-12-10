@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ogImage } from "@/content/site";
+import { ogImage, appointmentHref } from "@/content/site";
 import { PageHero } from "@/components/sections/PageHero";
 import { InfoGrid } from "@/components/sections/InfoGrid";
 import { AlignmentLab } from "@/components/sections/AlignmentLab";
@@ -66,7 +66,9 @@ export default function UitlijnenPage() {
         imagePosition="45% 50%"
       >
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Button href="/contact?onderwerp=uitlijnen#formulier">Plan uw uitlijning</Button>
+          <Button href={appointmentHref} icon="phone">
+            Bel voor een afspraak
+          </Button>
           <Button href="#symptomen" variant="ghost">
             Herken de symptomen
           </Button>
@@ -104,9 +106,9 @@ export default function UitlijnenPage() {
       <Faq items={faqs} />
       <CtaBand
         title="Plan uw uitlijning."
-        text="Merkt u dat uw auto trekt, het stuur scheef staat of uw banden ongelijk slijten? Neem contact op en plan een afspraak."
-        button="Plan uw uitlijning"
-        href="/contact?onderwerp=uitlijnen#formulier"
+        text="Merkt u dat uw auto trekt, het stuur scheef staat of uw banden ongelijk slijten? Bel ons en plan direct een afspraak."
+        button="Bel voor een afspraak"
+        href={appointmentHref}
       />
     </>
   );

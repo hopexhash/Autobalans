@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ogImage } from "@/content/site";
+import { ogImage, appointmentHref } from "@/content/site";
 import { PageHero } from "@/components/sections/PageHero";
 import { InfoGrid } from "@/components/sections/InfoGrid";
 import { Pillars } from "@/components/sections/Pillars";
@@ -90,8 +90,8 @@ export default function OverOnsPage() {
       <CtaBand
         title="Kennismaken?"
         text="Heeft u een vraag over uw banden of de uitlijning van uw auto? Wij helpen u graag verder."
-        button="Neem contact op"
-        href="/contact"
+        button="Bel ons"
+        href={appointmentHref}
       />
     </>
   );

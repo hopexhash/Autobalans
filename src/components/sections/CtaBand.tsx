@@ -16,7 +16,7 @@ export function CtaBand({ title, text, button, href }: { title: string; text: st
           </FadeIn>
         </div>
         <FadeIn delay={0.25}>
-          <Button href={href} variant="dark">
+          <Button href={href} variant="dark" icon={href.startsWith("tel:") ? "phone" : "arrow"}>
             {button}
           </Button>
         </FadeIn>

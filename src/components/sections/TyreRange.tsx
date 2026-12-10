@@ -6,6 +6,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Button } from "@/components/ui/Button";
 import { FadeIn, RevealLines } from "@/components/ui/Reveal";
 import { cn } from "@/lib/cn";
+import { appointmentHref } from "@/content/site";
 
 const tyres: {
   kind: TreadKind;
@@ -133,7 +134,9 @@ export function TyreRange({ headingLevel = "h2" }: { headingLevel?: "h2" | "h1" 
             <strong className="font-semibold text-white">Twijfelt u welke band bij u past?</strong> Wij kijken samen
             met u naar uw auto, het gebruik en uw wensen – en geven een eerlijk advies.
           </p>
-          <Button href="/contact?onderwerp=autobanden#formulier">Vraag advies aan</Button>
+          <Button href={appointmentHref} icon="phone">
+            Bel voor advies
+          </Button>
         </FadeIn>
       </div>
     </section>

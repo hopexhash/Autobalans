@@ -93,18 +93,21 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
+            {/* Phones: compact call icon; larger screens: the full call-to-action */}
             {callHref && (
               <a
                 href={callHref}
                 aria-label={`Bel Autobalans: ${business.phone}`}
-                className="group relative z-10 flex h-12 items-center gap-3 px-3.5 font-mono text-[0.72rem] font-medium tracking-[0.18em] text-white uppercase ring-1 ring-white/20 ring-inset transition-colors hover:bg-white hover:text-ink sm:px-4"
+                className="group relative z-10 grid h-12 w-12 place-items-center ring-1 ring-white/20 ring-inset transition-colors hover:bg-white sm:hidden"
               >
-                <PhoneIcon className="h-[18px] w-[18px] text-red transition-colors group-hover:text-ink" />
-                <span className="hidden whitespace-nowrap xl:inline">{business.phone}</span>
+                <PhoneIcon className="h-[18px] w-[18px] text-red" />
               </a>
             )}
             <div className="hidden sm:block">
-              <Button href={appointmentHref}>Maak een afspraak</Button>
+              <Button href={appointmentHref} icon="phone">
+                <span className="xl:hidden">Bel voor een afspraak</span>
+                <span className="hidden xl:inline">Bel {business.phone}</span>
+              </Button>
             </div>
             <button
               type="button"
@@ -171,13 +174,11 @@ export function Header() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.6, ease: EASE }}
               >
-                <Button href={appointmentHref} className="w-full sm:w-auto">
-                  Maak een afspraak
+                <Button href={appointmentHref} icon="phone" className="w-full sm:w-auto">
+                  Bel {business.phone ?? "voor een afspraak"}
                 </Button>
                 <div className="flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs tracking-[0.14em] text-silver uppercase">
-                  {business.phoneE164 && <a href={`tel:${business.phoneE164}`}>{business.phone}</a>}
-                  {business.email && <a href={`mailto:${business.email}`}>{business.email}</a>}
-                  <Link href="/contact">Contactgegevens</Link>
+                  <Link href="/contact">Adres &amp; route</Link>
                 </div>
               </motion.div>
             </nav>

@@ -72,7 +72,9 @@ export function Workshop() {
               )}
             </p>
             <div className="mt-8">
-              <Button href={appointmentHref}>Maak een afspraak</Button>
+              <Button href={appointmentHref} icon="phone">
+                Bel voor een afspraak
+              </Button>
             </div>
           </FadeIn>
         </div>

@@ -6,6 +6,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Button } from "@/components/ui/Button";
 import { FadeIn, RevealLines } from "@/components/ui/Reveal";
 import { cn } from "@/lib/cn";
+import { appointmentHref } from "@/content/site";
 
 type Mode = "spoor" | "camber";
 
@@ -303,7 +304,9 @@ export function AlignmentLab({ headingLevel = "h2" }: { headingLevel?: "h2" | "h
               >
                 Uitlijnen naar 0°
               </Button>
-              <Button href="/contact?onderwerp=uitlijnen#formulier">Plan je uitlijning</Button>
+              <Button href={appointmentHref} icon="phone">
+                Bel voor een afspraak
+              </Button>
             </div>
             <p className="text-xs leading-relaxed text-mist">
               Fabriekswaarden en toleranties verschillen per auto. Bij een uitlijning worden de hoeken gemeten en

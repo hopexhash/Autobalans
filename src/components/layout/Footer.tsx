@@ -54,15 +54,6 @@ export function Footer() {
                 <Placeholder>Telefoonnummer volgt</Placeholder>
               )}
             </p>
-            <p>
-              {business.email ? (
-                <a href={`mailto:${business.email}`} className="hover:text-red">
-                  {business.email}
-                </a>
-              ) : (
-                <Placeholder>E-mailadres volgt</Placeholder>
-              )}
-            </p>
           </address>
           {business.social.length > 0 && (
             <ul className="mt-6 flex gap-5">

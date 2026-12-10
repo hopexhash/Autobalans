@@ -2,7 +2,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { FadeIn, RevealLines } from "@/components/ui/Reveal";
 
 const steps = [
-  { title: "Contact opnemen", text: "Neem contact met ons op voor informatie of een afspraak." },
+  { title: "Bel ons", text: "Bel ons voor informatie of om een afspraak te maken." },
   { title: "Advies", text: "Wij bekijken uw wensen en adviseren over de juiste oplossing." },
   { title: "Service", text: "Wij voeren de afgesproken werkzaamheden professioneel uit." },
   { title: "Veilig op weg", text: "Uw auto is klaar voor de volgende kilometers." },

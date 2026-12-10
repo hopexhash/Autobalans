@@ -4,7 +4,7 @@ import { business, fullAddress, ogImage } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Privacyverklaring",
-  description: "Lees hoe Autobalans omgaat met uw persoonsgegevens, bijvoorbeeld wanneer u het contactformulier gebruikt.",
+  description: "Lees hoe Autobalans omgaat met uw persoonsgegevens en welke rechten u heeft.",
   alternates: { canonical: "/privacyverklaring" },
   openGraph: { title: "Privacyverklaring | Autobalans", url: "/privacyverklaring", images: [ogImage] },
 };
@@ -32,13 +32,14 @@ export default function PrivacyPage() {
           <br />
           KvK-nummer: {business.kvk ?? <Placeholder>KvK-nummer volgt</Placeholder>}
           <br />
-          E-mail: {business.email ?? <Placeholder>E-mailadres volgt</Placeholder>}
+          Telefoon: {business.phone ?? <Placeholder>Telefoonnummer volgt</Placeholder>}
         </p>
 
         <H2>Welke gegevens wij verwerken</H2>
         <p>
-          Wanneer u het contactformulier invult, verwerken wij de gegevens die u zelf opgeeft: uw naam, e-mailadres,
-          (optioneel) telefoonnummer, het onderwerp van uw vraag en uw bericht.
+          Deze website heeft geen contactformulier en verzamelt geen persoonsgegevens via formulieren. Wanneer u ons
+          belt voor een afspraak, noteren wij alleen wat daarvoor nodig is, zoals uw naam, telefoonnummer en de
+          gegevens van uw auto.
         </p>
 
         <H2>Waarvoor wij uw gegevens gebruiken</H2>
@@ -50,9 +51,9 @@ export default function PrivacyPage() {
 
         <H2>Delen met derden</H2>
         <p>
-          Berichten uit het contactformulier worden per e-mail bij ons afgeleverd via een e-maildienstverlener die
-          hiervoor als verwerker optreedt. Wij verkopen uw gegevens nooit aan derden. De kaart op de contactpagina
-          wordt pas geladen wanneer u daar zelf op klikt; op dat moment worden gegevens met Google gedeeld.
+          Wij verkopen uw gegevens nooit aan derden. De kaart op de contactpagina wordt pas geladen wanneer u daar
+          zelf op klikt, en de knop &lsquo;Plan uw route&rsquo; opent Google Maps; op die momenten worden gegevens met
+          Google gedeeld.
         </p>
 
         <H2>Bewaartermijn</H2>

@@ -20,9 +20,8 @@ receive unverified information.
 
 | Field | Used for |
 | --- | --- |
-| `phone`, `phoneE164` | "Bel ons" buttons (`tel:` links), header menu, footer, JSON-LD |
-| `email` | "Stuur een bericht" (`mailto:`), footer, privacy statement |
-| `address` | Contact page, Google Maps embed + route link, JSON-LD |
+| `phone`, `phoneE164` | Every appointment/call button (`tel:` links), header, floating mobile call button, footer, JSON-LD |
+| `address` | Contact page, Google Maps embed + "Plan uw route" link, JSON-LD |
 | `openingHours` | Opening hours table + `openingHoursSpecification` |
 | `legalName`, `kvk` | Footer and privacy statement |
 | `social` | Footer links (only rendered when provided) |
@@ -34,29 +33,23 @@ Copy `.env.example` to `.env.local` (or set them in your hosting provider):
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical domain, e.g. `https://www.autobalans.nl` — used for canonical URLs, sitemap, robots and Open Graph |
-| `RESEND_API_KEY` | API key from [Resend](https://resend.com) |
-| `CONTACT_TO_EMAIL` | Where enquiries are delivered (comma-separate multiple addresses) |
-| `CONTACT_FROM_EMAIL` | Verified sender, e.g. `Autobalans <website@uwdomein.nl>` |
 
-### Contact form
+### Contact
 
-`POST /api/contact` validates input (shared rules in `src/lib/contact.ts`), filters bots with a
-honeypot, rate-limits per IP and sends the enquiry via Resend with `reply_to` set to the visitor.
-**Until the three e-mail variables are set the endpoint returns `503` and the form shows an
-honest error message — it never fakes a successful submission.**
+Autobalans is reached **by phone only**: there is no contact form and no e-mail address.
+All appointment buttons dial the number from `site.ts`.
 
 ## Structure
 
 ```
 src/
   app/                 routes: / · /autobanden · /auto-uitlijnen · /over-ons · /contact · /privacyverklaring
-                       + sitemap.ts, robots.ts, manifest.ts, opengraph-image.tsx, icon.svg, api/contact
+                       + sitemap.ts, robots.ts, manifest.ts, opengraph-image.tsx, icon.svg
   components/
-    layout/            Header (transparent → solid, hide on scroll, mobile menu), Footer, Logo, smooth scroll, page transition
+    layout/            Header (sticky, transparent → solid, mobile menu), FloatingCall, Footer, Logo, smooth scroll, page transition
     sections/          Hero, Statement, Specialties, WheelLab, AlignmentLab, TyreRange, BrandStatement, Pillars, Contact, …
     visuals/           Wheel (layered SVG alloy wheel), Tread patterns, AlignmentBlueprint
     ui/                Button (magnetic), Reveal animations, Eyebrow, Marquee, Placeholder
-    forms/             ContactForm
     seo/               JSON-LD (LocalBusiness/AutoRepair, Service, BreadcrumbList, FAQPage)
   content/site.ts      business information + navigation
   fonts/               self-hosted Poppins (Latin subset, weights 400–800)

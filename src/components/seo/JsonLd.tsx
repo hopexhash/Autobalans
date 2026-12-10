@@ -35,7 +35,6 @@ export function LocalBusinessJsonLd() {
   };
   if (business.legalName) data.legalName = business.legalName;
   if (business.phoneE164) data.telephone = business.phoneE164;
-  if (business.email) data.email = business.email;
   if (hasAddress) {
     data.address = {
       "@type": "PostalAddress",
