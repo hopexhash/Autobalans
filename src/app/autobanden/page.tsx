@@ -8,7 +8,7 @@ import { Process } from "@/components/sections/Process";
 import { Faq, type FaqItem } from "@/components/sections/Faq";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Button } from "@/components/ui/Button";
-import { Wheel } from "@/components/visuals/Wheel";
+import bandenopslag from "../../../public/images/autobalans-bandenopslag.jpg";
 import { ServiceJsonLd } from "@/components/seo/JsonLd";
 
 const description =
@@ -67,7 +67,8 @@ export default function AutobandenPage() {
             veiligheid en rijcomfort staan centraal.
           </p>
         }
-        visual={<Wheel spokes={6} />}
+        image={bandenopslag}
+        imagePosition="50% 40%"
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <Button href="/contact?onderwerp=autobanden#formulier">Vraag een offerte aan</Button>

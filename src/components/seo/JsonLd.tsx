@@ -23,7 +23,11 @@ export function LocalBusinessJsonLd() {
     url: siteUrl,
     description: business.description,
     logo: `${siteUrl}/icon.svg`,
-    image: [`${siteUrl}/images/autobalans-werkplaats.jpg`, `${siteUrl}/opengraph-image`],
+    image: [
+      `${siteUrl}/images/autobalans-pand.jpg`,
+      `${siteUrl}/images/autobalans-werkplaats.jpg`,
+      `${siteUrl}/opengraph-image`,
+    ],
     makesOffer: [
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Autobanden", url: `${siteUrl}/autobanden` } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Auto uitlijnen", url: `${siteUrl}/auto-uitlijnen` } },

@@ -7,7 +7,7 @@ import { Process } from "@/components/sections/Process";
 import { Faq, type FaqItem } from "@/components/sections/Faq";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Button } from "@/components/ui/Button";
-import { Wheel } from "@/components/visuals/Wheel";
+import uitlijncomputer from "../../../public/images/autobalans-uitlijncomputer.jpg";
 import { ServiceJsonLd } from "@/components/seo/JsonLd";
 
 const description =
@@ -62,7 +62,8 @@ export default function UitlijnenPage() {
             voorkomen. Wij zorgen ervoor dat uw auto nauwkeurig wordt uitgelijnd.
           </p>
         }
-        visual={<Wheel />}
+        image={uitlijncomputer}
+        imagePosition="45% 50%"
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <Button href="/contact?onderwerp=uitlijnen#formulier">Plan uw uitlijning</Button>

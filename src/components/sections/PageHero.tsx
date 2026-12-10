@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -13,6 +14,8 @@ export function PageHero({
   intro,
   crumbs,
   visual,
+  image,
+  imagePosition = "50% 50%",
   children,
 }: {
   eyebrow: string;
@@ -20,6 +23,10 @@ export function PageHero({
   intro: ReactNode;
   crumbs: Crumb[];
   visual?: ReactNode;
+  /** Decorative background photo; replaces `visual` when given. */
+  image?: StaticImageData;
+  /** CSS object-position for the photo crop. */
+  imagePosition?: string;
   children?: ReactNode;
 }) {
   const all = [{ name: "Home", path: "/" }, ...crumbs];
@@ -30,7 +37,27 @@ export function PageHero({
         <div className="tech-grid absolute inset-0 [mask-image:radial-gradient(ellipse_70%_80%_at_70%_30%,#000,transparent_75%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_60%_at_80%_40%,rgb(255_31_46/0.14),transparent_70%)]" />
       </div>
-      {visual && (
+      {image && (
+        <div aria-hidden="true" className="absolute inset-0 -z-10">
+          <div className="absolute inset-0 lg:left-auto lg:w-[52%] lg:[mask-image:linear-gradient(90deg,transparent,#000_35%)]">
+            <Image
+              src={image}
+              alt=""
+              fill
+              priority
+              sizes="(min-width: 1024px) 52vw, 100vw"
+              quality={90}
+              placeholder="blur"
+              className="animate-[hero-zoom_2.4s_var(--ease-out-expo)_both] object-cover"
+              style={{ objectPosition: imagePosition }}
+            />
+          </div>
+          <div className="absolute inset-0 max-lg:bg-ink/65 lg:bg-[linear-gradient(90deg,var(--color-ink)_44%,rgb(6_7_9/0.7)_60%,rgb(6_7_9/0.2)_85%,rgb(6_7_9/0.1))]" />
+          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/70 to-transparent" />
+        </div>
+      )}
+      {visual && !image && (
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -z-10 top-[calc(var(--header-h)+2rem)] right-[-40vw] w-[100vw] opacity-40 sm:right-[-30vw] sm:w-[80vw] lg:top-1/2 lg:right-[-20vw] lg:w-[min(50vw,96vh)] lg:-translate-y-1/2 lg:opacity-100 2xl:right-[-14vw]"

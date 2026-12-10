@@ -9,6 +9,7 @@ import { TyreRange } from "@/components/sections/TyreRange";
 import { BrandStatement } from "@/components/sections/BrandStatement";
 import { Pillars } from "@/components/sections/Pillars";
 import { ContactSection } from "@/components/sections/ContactSection";
+import { Workshop } from "@/components/sections/Workshop";
 
 export const metadata: Metadata = {
   title: { absolute: "Autobalans | Autobanden kopen & auto uitlijnen – Precisie in beweging" },
@@ -34,6 +35,7 @@ export default function HomePage() {
       <TyreRange />
       <BrandStatement />
       <Pillars />
+      <Workshop />
       <ContactSection />
     </>
   );

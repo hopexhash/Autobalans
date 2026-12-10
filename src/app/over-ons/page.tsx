@@ -7,7 +7,7 @@ import { Process } from "@/components/sections/Process";
 import { BrandStatement } from "@/components/sections/BrandStatement";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { TextLink } from "@/components/ui/Button";
-import { Wheel } from "@/components/visuals/Wheel";
+import pand from "../../../public/images/autobalans-pand.jpg";
 
 const description =
   "Maak kennis met Autobalans: uw partner voor kwalitatieve autobanden en professionele wieluitlijning, met persoonlijke service en aandacht voor iedere auto.";
@@ -45,7 +45,8 @@ export default function OverOnsPage() {
             </p>
           </>
         }
-        visual={<Wheel spokes={6} />}
+        image={pand}
+        imagePosition="55% 50%"
       />
 
       <InfoGrid
