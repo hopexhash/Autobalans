@@ -58,7 +58,7 @@ src/
 ## Art direction & imagery
 
 The visual identity is rendered in code — a layered alloy wheel with a fixed red caliper,
-reactive studio lighting, tyre tread patterns and
+reactive studio lighting and
 a CSS 3D night road. This keeps the site extremely fast and fully on-brand.
 
 To add real photography later (for example of the workshop), place optimised images in
