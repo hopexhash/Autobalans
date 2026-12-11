@@ -11,6 +11,29 @@ export function getLenis() {
   return lenis;
 }
 
+function headerOffset() {
+  return parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 80;
+}
+
+/**
+ * Scroll to an in-page anchor such as "#contact", below the fixed header.
+ * Works on every tap, also when the URL already ends in that hash (a plain
+ * hash link does nothing then).
+ */
+export function scrollToHash(hash: string) {
+  const el = document.querySelector<HTMLElement>(hash);
+  if (!el) return false;
+  if (lenis) {
+    lenis.scrollTo(el, { offset: -headerOffset() });
+  } else {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const top = el.getBoundingClientRect().top + window.scrollY - headerOffset();
+    window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+  }
+  if (window.location.hash !== hash) history.pushState(history.state, "", hash);
+  return true;
+}
+
 /**
  * Inertia-based smooth scrolling for mouse and trackpad. Phones and tablets
  * keep their native scrolling and never download the library; it is also
@@ -27,7 +50,7 @@ export function SmoothScroll() {
       lenis = new LenisClass({
         autoRaf: true,
         lerp: 0.11,
-        anchors: { offset: -80 },
+        anchors: { offset: -headerOffset() },
         smoothWheel: true,
       });
     });
@@ -44,7 +67,7 @@ export function SmoothScroll() {
     if (hash) {
       const el = document.querySelector(hash);
       if (el) {
-        if (lenis) lenis.scrollTo(el as HTMLElement, { offset: -80, immediate: true });
+        if (lenis) lenis.scrollTo(el as HTMLElement, { offset: -headerOffset(), immediate: true });
         else el.scrollIntoView();
         return;
       }

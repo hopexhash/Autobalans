@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { scrollToHash } from "@/components/layout/SmoothScroll";
 
 type Variant = "primary" | "ghost" | "light" | "dark" | "logo";
 
@@ -114,7 +115,19 @@ export function Button({
       className={cn("inline-flex transition-transform duration-500 ease-out-expo", className)}
     >
       {href ? (
-        href.startsWith("/") || href.startsWith("#") ? (
+        href.startsWith("#") ? (
+          <a
+            href={href}
+            className={cn(classes, "w-full")}
+            onClick={(e) => {
+              if (scrollToHash(href)) e.preventDefault();
+              onClick?.();
+            }}
+            {...rest}
+          >
+            {content}
+          </a>
+        ) : href.startsWith("/") ? (
           <Link href={href} className={cn(classes, "w-full")} onClick={onClick} {...rest}>
             {content}
           </Link>
