@@ -147,7 +147,13 @@ export function KentekenCheck() {
 
   return (
     <section id="kenteken" aria-labelledby="kenteken-title" className="bg-ink py-16 md:py-24">
-      <div className="container-wide grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+      {/* Desktop: the plate sits level with the headline block; once a car is
+          shown, both columns align to the top so the result reads downwards. */}
+      <div
+        className={`container-wide grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16 ${
+          state.status === "done" ? "lg:items-start" : "lg:items-center"
+        }`}
+      >
         <div className="min-w-0 lg:col-span-5">
           <Eyebrow>Kenteken-check</Eyebrow>
           <RevealLines
