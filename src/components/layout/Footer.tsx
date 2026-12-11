@@ -81,6 +81,13 @@ export function Footer() {
           <p>
             © <CurrentYear /> {business.legalName ?? business.name}
             {business.kvk && <> · KvK {business.kvk}</>}
+            <span aria-hidden="true"> · </span>
+            <span className="whitespace-nowrap">
+              Gebouwd door{" "}
+              <a href="https://wearehopi.nl" target="_blank" rel="noopener" className="text-silver underline-offset-4 hover:text-white hover:underline">
+                wearehopi.nl
+              </a>
+            </span>
           </p>
           <div className="flex gap-6">
             <Link href="/privacyverklaring" className="hover:text-white">
