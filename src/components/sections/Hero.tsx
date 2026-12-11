@@ -28,7 +28,7 @@ export function Hero() {
     <section
       ref={ref}
       aria-labelledby="hero-title"
-      className="grain relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink pt-[var(--header-h)]"
+      className="theme-dark grain relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink pt-[var(--header-h)]"
     >
       {/* Background photo: the Autobalans workshop */}
       <motion.div
@@ -50,8 +50,8 @@ export function Hero() {
 
       {/* Darkening for legibility + brand lighting */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-ink/35 lg:bg-ink/15" />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/60 via-ink/45 to-ink lg:bg-[linear-gradient(90deg,var(--color-ink)_44%,rgb(255_255_255/0.72)_58%,rgb(255_255_255/0.2)_80%,rgb(255_255_255/0.05))] 3xl:bg-[linear-gradient(90deg,var(--color-ink)_52%,rgb(255_255_255/0.7)_64%,rgb(255_255_255/0.15)_85%,rgb(255_255_255/0.05))]" />
+        <div className="absolute inset-0 bg-ink/25 lg:bg-ink/10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/35 to-ink lg:bg-[linear-gradient(90deg,var(--color-ink)_44%,rgb(6_7_9/0.55)_58%,rgb(6_7_9/0.12)_80%,transparent)] 3xl:bg-[linear-gradient(90deg,var(--color-ink)_52%,rgb(6_7_9/0.55)_64%,rgb(6_7_9/0.1)_85%,transparent)]" />
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink via-ink/60 to-transparent" />
         <div className="tech-grid absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_70%_70%_at_30%_45%,#000,transparent_75%)]" />
       </div>

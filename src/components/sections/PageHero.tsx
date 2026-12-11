@@ -31,7 +31,7 @@ export function PageHero({
 }) {
   const all = [{ name: "Home", path: "/" }, ...crumbs];
   return (
-    <section className="grain relative isolate overflow-hidden bg-ink pt-[calc(var(--header-h)+3rem)] pb-20 md:pt-[calc(var(--header-h)+5rem)] md:pb-28">
+    <section className="theme-dark grain relative isolate overflow-hidden bg-ink pt-[calc(var(--header-h)+3rem)] pb-20 md:pt-[calc(var(--header-h)+5rem)] md:pb-28">
       <BreadcrumbJsonLd items={all} />
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <div className="tech-grid absolute inset-0 [mask-image:radial-gradient(ellipse_70%_80%_at_70%_30%,#000,transparent_75%)]" />
@@ -52,7 +52,7 @@ export function PageHero({
               style={{ objectPosition: imagePosition }}
             />
           </div>
-          <div className="absolute inset-0 max-lg:bg-ink/65 lg:bg-[linear-gradient(90deg,var(--color-ink)_44%,rgb(255_255_255/0.7)_60%,rgb(255_255_255/0.2)_85%,rgb(255_255_255/0.1))]" />
+          <div className="absolute inset-0 max-lg:bg-ink/60 lg:bg-[linear-gradient(90deg,var(--color-ink)_44%,rgb(6_7_9/0.55)_60%,rgb(6_7_9/0.12)_85%,transparent)]" />
           <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink to-transparent" />
         </div>
       )}
