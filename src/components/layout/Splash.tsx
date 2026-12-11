@@ -31,7 +31,6 @@ export function Splash() {
             </span>
           </span>
         </div>
-        <span className="splash-line mt-6 block h-[3px] w-full bg-red" />
       </div>
     </div>
   );
