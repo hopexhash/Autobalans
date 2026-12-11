@@ -171,17 +171,17 @@ export function KentekenCheck() {
         </div>
 
         <FadeIn delay={0.15} className="min-w-0 lg:col-span-7">
-          <form onSubmit={onSubmit} noValidate className="mx-auto flex max-w-[20rem] flex-col gap-3 sm:max-w-xl sm:flex-row lg:mx-0">
+          <form onSubmit={onSubmit} noValidate className="mx-auto flex max-w-[20rem] flex-col gap-3 sm:max-w-xl sm:flex-row lg:mx-0 lg:max-w-[46rem] lg:flex-col lg:gap-5">
             <label htmlFor={inputId} className="sr-only">
               Kenteken
             </label>
-            <div className="flex h-14 min-w-0 shrink-0 overflow-hidden rounded-md border-[3px] border-[#0b0c0f] bg-[#e4b53f] focus-within:ring-2 focus-within:ring-[#0b0c0f]/30 focus-within:ring-offset-2 sm:h-16 sm:flex-1">
+            <div className="flex h-14 min-w-0 shrink-0 overflow-hidden rounded-md border-[3px] border-[#0b0c0f] bg-[#e4b53f] focus-within:ring-2 focus-within:ring-[#0b0c0f]/30 focus-within:ring-offset-2 sm:h-16 sm:flex-1 lg:h-28 lg:flex-none lg:rounded-lg lg:border-4 xl:h-32">
               {/* EU band, as on a Dutch number plate */}
-              <span aria-hidden="true" className="flex w-10 shrink-0 flex-col items-center justify-between bg-[#334a98] pt-1.5 pb-1 sm:w-12">
-                <svg viewBox="0 0 20 16" className="w-7 sm:w-8" fill="#f1c232">
+              <span aria-hidden="true" className="flex w-10 shrink-0 flex-col items-center justify-between bg-[#334a98] pt-1.5 pb-1 sm:w-12 lg:w-16 lg:pt-2.5 lg:pb-2 xl:w-20">
+                <svg viewBox="0 0 20 16" className="w-7 sm:w-8 lg:w-11 xl:w-13" fill="#f1c232">
                   <path d="M10.00 0.80l.29.9h.95l-.77.56.3.9-.77-.56-.77.56.3-.9-.77-.56h.95z" /><path d="M13.10 1.63l.29.9h.95l-.77.56.3.9-.77-.56-.77.56.3-.9-.77-.56h.95z" /><path d="M15.37 3.90l.29.9h.95l-.77.56.3.9-.77-.56-.77.56.3-.9-.77-.56h.95z" /><path d="M16.20 7.00l.29.9h.95l-.77.56.3.9-.77-.56-.77.56.3-.9-.77-.56h.95z" /><path d="M15.37 10.10l.29.9h.95l-.77.56.3.9-.77-.56-.77.56.3-.9-.77-.56h.95z" /><path d="M13.10 12.37l.29.9h.95l-.77.56.3.9-.77-.56-.77.56.3-.9-.77-.56h.95z" /><path d="M10.00 13.20l.29.9h.95l-.77.56.3.9-.77-.56-.77.56.3-.9-.77-.56h.95z" /><path d="M6.90 12.37l.29.9h.95l-.77.56.3.9-.77-.56-.77.56.3-.9-.77-.56h.95z" /><path d="M4.63 10.10l.29.9h.95l-.77.56.3.9-.77-.56-.77.56.3-.9-.77-.56h.95z" /><path d="M3.80 7.00l.29.9h.95l-.77.56.3.9-.77-.56-.77.56.3-.9-.77-.56h.95z" /><path d="M4.63 3.90l.29.9h.95l-.77.56.3.9-.77-.56-.77.56.3-.9-.77-.56h.95z" /><path d="M6.90 1.63l.29.9h.95l-.77.56.3.9-.77-.56-.77.56.3-.9-.77-.56h.95z" />
                 </svg>
-                <span className="font-sans text-[0.95rem] leading-none font-medium text-snow sm:text-[1.1rem]">NL</span>
+                <span className="font-sans text-[0.95rem] leading-none font-medium text-snow sm:text-[1.1rem] lg:text-[1.6rem] xl:text-[1.9rem]">NL</span>
               </span>
               <input
                 id={inputId}
@@ -195,10 +195,10 @@ export function KentekenCheck() {
                 size={1}
                 aria-describedby={statusId}
                 aria-invalid={state.status === "invalid" || undefined}
-                className="w-full min-w-0 flex-1 bg-transparent px-4 text-center font-display text-2xl tracking-[0.12em] text-[#0b0c0f] uppercase placeholder:text-[#0b0c0f]/30 focus:outline-none sm:text-3xl"
+                className="w-full min-w-0 flex-1 bg-transparent px-4 text-center font-display text-2xl tracking-[0.12em] text-[#0b0c0f] uppercase placeholder:text-[#0b0c0f]/30 focus:outline-none sm:text-3xl lg:text-6xl xl:text-7xl"
               />
             </div>
-            <Button type="submit" icon="arrow" disabled={state.status === "loading"} className="h-14 sm:h-16">
+            <Button type="submit" icon="arrow" disabled={state.status === "loading"} className="h-14 sm:h-16 lg:h-20 lg:w-80 lg:self-start">
               {state.status === "loading" ? "Zoeken…" : "Zoek mijn auto"}
             </Button>
           </form>
