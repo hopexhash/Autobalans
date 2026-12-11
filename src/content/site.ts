@@ -59,7 +59,12 @@ export const business: BusinessInfo = {
     country: "NL",
   },
   kvk: null,
-  openingHours: null,
+  // Source: Google Business profile, supplied by the owner (Dec 2026).
+  openingHours: [
+    { label: "Maandag – vrijdag", hours: "09:00 – 17:30", days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "17:30" },
+    { label: "Zaterdag", hours: "09:00 – 17:00", days: ["Saturday"], opens: "09:00", closes: "17:00" },
+    { label: "Zondag", hours: "Gesloten", days: ["Sunday"], opens: null, closes: null },
+  ],
   // Only add social profiles that actually exist.
   social: [],
 };
