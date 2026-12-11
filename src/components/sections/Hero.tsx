@@ -57,10 +57,9 @@ export function Hero() {
 
 
       <motion.div style={touch ? undefined : { y: textY, opacity: fade }} className="container-wide relative flex flex-1 flex-col justify-center pt-10 pb-14 max-sm:pt-8 max-sm:pb-8 lg:py-16">
-        <div className="max-w-[min(100%,62rem)] max-sm:flex max-sm:flex-1 max-sm:flex-col 3xl:max-w-[80rem]">
+        <div className="max-w-[min(100%,62rem)] max-sm:flex max-sm:flex-1 max-sm:flex-col max-sm:text-center 3xl:max-w-[80rem]">
           <h1 id="hero-title" className="max-sm:mt-auto">
-            <span className="eyebrow animate-rise mb-7 flex items-center gap-3 text-silver [animation-delay:0.15s]">
-              <span className="h-px w-8 bg-red" aria-hidden="true" />
+            <span className="eyebrow animate-rise mb-7 flex items-center gap-3 max-sm:justify-center text-silver [animation-delay:0.15s]">
               <span className="max-sm:hidden">Precisie op de weg</span>
               <span className="text-red max-sm:hidden" aria-hidden="true">
                 /
@@ -83,7 +82,7 @@ export function Hero() {
             />
           </h1>
 
-          <p className="animate-rise mt-6 max-w-[30rem] font-sans text-[1.0625rem] leading-relaxed font-normal text-silver [animation-delay:0.7s] md:mt-8 md:text-xl">
+          <p className="animate-rise mt-6 max-w-[30rem] max-sm:mx-auto font-sans text-[1.0625rem] leading-relaxed font-normal text-silver [animation-delay:0.7s] md:mt-8 md:text-xl">
             Van hoogwaardige autobanden tot nauwkeurige wieluitlijning. Alles voor optimale grip, controle en
             rijcomfort.
           </p>
