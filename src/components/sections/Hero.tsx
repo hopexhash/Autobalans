@@ -76,7 +76,7 @@ export function Hero() {
               lines={[
                 <span key="b" className="inline-flex items-center gap-[0.18em]">
                   <span className="text-red">Perfect</span>
-                  <LogoMark className="h-[0.72em] w-[0.72em] text-white" />
+                  <LogoMark className="h-[0.72em] w-[0.72em] animate-[spin_14s_linear_infinite] text-white motion-reduce:animate-none" />
                 </span>,
                 <>
                   in balans<span className="text-red">.</span>
