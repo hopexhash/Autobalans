@@ -54,10 +54,11 @@ export function Hero() {
               className="block font-display text-hero"
               lines={[
                 <span key="a" className="text-red">
-                  Rijd met
+                  <span className="text-logo">Rijd</span> met
                 </span>,
                 <>
-                  perfecte grip<span className="text-red">.</span>
+                  perfecte <span className="text-logo">grip</span>
+                  <span className="text-red">.</span>
                 </>,
               ]}
             />
