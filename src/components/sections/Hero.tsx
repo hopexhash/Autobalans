@@ -28,7 +28,7 @@ export function Hero() {
           sizes="(min-width: 1024px) 54vw, 100vw"
           quality={90}
           placeholder="blur"
-          className="animate-[hero-zoom_2.4s_var(--ease-out-expo)_both] object-cover object-[62%_18%] lg:object-[50%_6%]"
+          className="object-cover lg:animate-[hero-zoom_2.4s_var(--ease-out-expo)_both] object-[62%_18%] lg:object-[50%_6%]"
         />
       </div>
 
