@@ -169,7 +169,7 @@ export function KentekenCheck() {
             <label htmlFor={inputId} className="sr-only">
               Kenteken
             </label>
-            <div className="flex h-16 min-w-0 flex-1 overflow-hidden rounded-xl ring-2 ring-white ring-inset">
+            <div className="flex h-16 min-w-0 flex-1 overflow-hidden rounded-xl border-2 border-white">
               <span
                 aria-hidden="true"
                 className="grid w-12 shrink-0 place-items-center bg-[#f7c300] font-sans text-sm font-bold text-[#0b0c0f]"
