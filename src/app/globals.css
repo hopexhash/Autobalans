@@ -23,7 +23,7 @@
   --color-red-deep: #2e3238;
   --color-on-red: #ffffff;
   /* The real red of the garage-door sign. Only used for the active menu item. */
-  --color-brand: #d92a3c;
+  --color-brand: #e03a4c; /* garage-door red, a touch lighter for legible text on black (WCAG AA) */
 
   /* One typeface everywhere. "mono" is kept as the token for the small
      uppercase labels, but it is Poppins too. */
@@ -311,6 +311,12 @@ body {
 }
 .splash {
   animation: splash-out 0.5s var(--ease-in-out-quart) 1.3s forwards;
+}
+/* While the opening screen covers the homepage, the headline's line-up
+   animation would play unseen underneath it. Paint the headline in place
+   instead, so the page's main content is rendered from the first frame. */
+body:has(.splash) .hero-line {
+  animation: none;
 }
 .splash-logo {
   animation: splash-logo-in 0.7s var(--ease-out-expo) 0.1s both;

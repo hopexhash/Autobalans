@@ -84,7 +84,7 @@ export function Footer() {
             <span aria-hidden="true"> · </span>
             <span className="whitespace-nowrap">
               Gebouwd door{" "}
-              <a href="https://wearehopi.nl" target="_blank" rel="noopener" className="text-silver underline-offset-4 hover:text-white hover:underline">
+              <a href="https://wearehopi.nl" target="_blank" rel="noopener" className="text-silver underline decoration-1 underline-offset-4 hover:text-white">
                 wearehopi.nl
               </a>
             </span>

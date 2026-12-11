@@ -44,7 +44,8 @@ export function PageHero({
               src={image}
               alt=""
               fill
-              priority
+              preload
+              fetchPriority="high"
               sizes="(min-width: 1024px) 52vw, 100vw"
               quality={90}
               placeholder="blur"

@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "motion/react";
+import { m, useScroll, useTransform } from "motion/react";
 import workshop from "../../../public/images/autobalans-werkplaats.jpg";
 import { Button } from "@/components/ui/Button";
 import { RevealLines } from "@/components/ui/Reveal";
@@ -30,7 +30,7 @@ export function Hero() {
       className="theme-dark grain relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink pt-[var(--header-h)]"
     >
       {/* Background photo: the Autobalans workshop */}
-      <motion.div
+      <m.div
         aria-hidden="true"
         style={touch ? undefined : { y: photoY }}
         className="absolute inset-0 -z-20 lg:top-[var(--header-h)] lg:left-auto lg:w-[54%] lg:[mask-image:linear-gradient(90deg,transparent,#000_35%)] 3xl:w-[46%]"
@@ -39,13 +39,14 @@ export function Hero() {
           src={workshop}
           alt=""
           fill
-          priority
+          preload
+          fetchPriority="high"
           sizes="(min-width: 1024px) 54vw, 100vw"
           quality={90}
           placeholder="blur"
           className="animate-[hero-zoom_2.4s_var(--ease-out-expo)_both] object-cover object-[62%_18%] lg:object-[50%_6%]"
         />
-      </motion.div>
+      </m.div>
 
       {/* Darkening for legibility + brand lighting */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">
@@ -56,7 +57,7 @@ export function Hero() {
       </div>
 
 
-      <motion.div style={touch ? undefined : { y: textY, opacity: fade }} className="container-wide relative flex flex-1 flex-col justify-center pt-10 pb-14 max-sm:pt-8 max-sm:pb-8 lg:py-16">
+      <m.div style={touch ? undefined : { y: textY, opacity: fade }} className="container-wide relative flex flex-1 flex-col justify-center pt-10 pb-14 max-sm:pt-8 max-sm:pb-8 lg:py-16">
         <div className="max-w-[min(100%,62rem)] max-sm:flex max-sm:flex-1 max-sm:flex-col max-sm:text-center 3xl:max-w-[80rem]">
           <h1 id="hero-title" className="max-sm:mt-auto">
             <span className="eyebrow animate-rise mb-7 flex items-center gap-3 max-sm:justify-center text-silver [animation-delay:0.15s]">
@@ -71,6 +72,7 @@ export function Hero() {
               immediate
               delay={0.25}
               className="block font-display text-hero"
+              lineClassName="hero-line"
               lines={[
                 <span key="b" className="text-red">
                   Perfect in
@@ -96,10 +98,10 @@ export function Hero() {
             </Button>
           </div>
         </div>
-      </motion.div>
+      </m.div>
 
       {/* Trust bar */}
-      <motion.div
+      <m.div
         className="relative border-t border-white/[0.08] bg-ink/40 backdrop-blur-md"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -129,7 +131,7 @@ export function Hero() {
             </span>
           </a>
         </div>
-      </motion.div>
+      </m.div>
     </section>
   );
 }

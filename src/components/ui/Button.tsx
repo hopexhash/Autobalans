@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef, type ReactNode } from "react";
-import { motion, useMotionValue, useSpring } from "motion/react";
+import { m, useMotionValue, useSpring } from "motion/react";
 import { cn } from "@/lib/cn";
 
 type Variant = "primary" | "ghost" | "light" | "dark";
@@ -108,7 +108,7 @@ export function Button({
   );
 
   return (
-    <motion.span
+    <m.span
       ref={ref}
       style={{ x, y }}
       onPointerMove={onMove}
@@ -136,7 +136,7 @@ export function Button({
           {content}
         </button>
       )}
-    </motion.span>
+    </m.span>
   );
 }
 

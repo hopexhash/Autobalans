@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { MotionConfig } from "motion/react";
+import { MotionProvider } from "@/components/layout/MotionProvider";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { FloatingCall } from "@/components/layout/FloatingCall";
@@ -53,10 +53,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="nl" className={`${poppins.variable} antialiased`}>
       <head>
-        {/* Warm up the Google Maps embed so the map is ready before it is scrolled to */}
-        <link rel="preconnect" href="https://www.google.com" />
-        <link rel="preconnect" href="https://maps.gstatic.com" crossOrigin="" />
-        <link rel="preconnect" href="https://maps.googleapis.com" crossOrigin="" />
+        {/* The Google Maps embed starts loading once the page itself has loaded;
+            resolve its hosts early without competing with critical requests. */}
+        <link rel="dns-prefetch" href="https://www.google.com" />
+        <link rel="dns-prefetch" href="https://maps.gstatic.com" />
+        <link rel="dns-prefetch" href="https://maps.googleapis.com" />
       </head>
       <body>
         <Splash />
@@ -66,13 +67,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Naar de inhoud
         </a>
-        <MotionConfig reducedMotion="user">
+        <MotionProvider>
           <SmoothScroll />
           <Header />
           <main id="main">{children}</main>
           <Footer />
           <FloatingCall />
-        </MotionConfig>
+        </MotionProvider>
         <LocalBusinessJsonLd />
       </body>
     </html>

@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect } from "react";
-import Lenis from "lenis";
+import type Lenis from "lenis";
 import { usePathname } from "next/navigation";
+import { TOUCH_QUERY } from "@/lib/useMediaQuery";
 
 let lenis: Lenis | null = null;
 
@@ -10,19 +11,28 @@ export function getLenis() {
   return lenis;
 }
 
-/** Inertia-based smooth scrolling (disabled for reduced motion & touch). */
+/**
+ * Inertia-based smooth scrolling for mouse and trackpad. Phones and tablets
+ * keep their native scrolling and never download the library; it is also
+ * skipped for reduced motion.
+ */
 export function SmoothScroll() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    lenis = new Lenis({
-      autoRaf: true,
-      lerp: 0.11,
-      anchors: { offset: -80 },
-      smoothWheel: true,
+    if (window.matchMedia(`(prefers-reduced-motion: reduce), ${TOUCH_QUERY}`).matches) return;
+    let cancelled = false;
+    import("lenis").then(({ default: LenisClass }) => {
+      if (cancelled) return;
+      lenis = new LenisClass({
+        autoRaf: true,
+        lerp: 0.11,
+        anchors: { offset: -80 },
+        smoothWheel: true,
+      });
     });
     return () => {
+      cancelled = true;
       lenis?.destroy();
       lenis = null;
     };

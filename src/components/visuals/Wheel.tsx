@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { motion, type MotionValue, useTransform } from "motion/react";
+import { m, type MotionValue, useTransform } from "motion/react";
 import { cn } from "@/lib/cn";
 
 type WheelProps = {
@@ -88,7 +88,7 @@ export function Wheel({ className, rotate, lightX, lightY, spokes = 5, caliper =
   return (
     <div className={cn("relative aspect-square select-none", className)} aria-hidden="true">
       {/* BACK: tyre, barrel and brake disc */}
-      <motion.div className={spinClass} style={spin}>
+      <m.div className={spinClass} style={spin}>
         <svg viewBox={`${-R} ${-R} ${R * 2} ${R * 2}`} className="h-full w-full">
           <defs>
             <radialGradient id={id("tyre")} r="0.5">
@@ -137,7 +137,7 @@ export function Wheel({ className, rotate, lightX, lightY, spokes = 5, caliper =
           <circle r={246} fill="none" stroke="#0c0d10" strokeWidth={11} strokeLinecap="round" strokeDasharray={`0 ${(2 * Math.PI * 246) / 30}`} />
           <circle r={150} fill="#202328" stroke="#0a0b0d" strokeWidth={6} />
         </svg>
-      </motion.div>
+      </m.div>
 
       {/* STATIC: brake caliper */}
       {caliper && (
@@ -161,7 +161,7 @@ export function Wheel({ className, rotate, lightX, lightY, spokes = 5, caliper =
       )}
 
       {/* FRONT: spokes, rim lip and hub */}
-      <motion.div className={spinClass} style={spin}>
+      <m.div className={spinClass} style={spin}>
         <svg viewBox={`${-R} ${-R} ${R * 2} ${R * 2}`} className="h-full w-full drop-shadow-[0_20px_30px_rgba(0,0,0,0.6)]">
           <defs>
             <linearGradient id={id("spoke")} x1="0" y1="0" x2="1" y2="0">
@@ -212,14 +212,14 @@ export function Wheel({ className, rotate, lightX, lightY, spokes = 5, caliper =
             <path d="M17 0.5h6l-3 7z" fill="currentColor" />
           </g>
         </svg>
-      </motion.div>
+      </m.div>
 
       {/* LIGHT: specular highlight that follows the light source */}
-      <motion.div
+      <m.div
         className="pointer-events-none absolute inset-[4%] rounded-full mix-blend-overlay"
         style={{ backgroundImage: specular }}
       />
-      <motion.div
+      <m.div
         className="pointer-events-none absolute inset-0 rounded-full opacity-70 mix-blend-soft-light"
         style={{
           backgroundImage: rim,

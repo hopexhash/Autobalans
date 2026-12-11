@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { m, useScroll, useTransform } from "motion/react";
 import { RevealLines } from "@/components/ui/Reveal";
 
 /** Full-screen campaign moment: a night road rushing towards the viewer. */
@@ -18,11 +18,11 @@ export function BrandStatement() {
       className="theme-dark grain relative isolate flex min-h-[100svh] items-center overflow-hidden bg-ink py-32"
     >
       {/* Sky + horizon glow */}
-      <motion.div aria-hidden="true" style={{ scale: horizon }} className="absolute inset-0 -z-20">
+      <m.div aria-hidden="true" style={{ scale: horizon }} className="absolute inset-0 -z-20">
         <div className="absolute inset-0 bg-[linear-gradient(180deg,#040506_0%,#0b0d12_45%,#14161a_58%,#060709_62%)]" />
         <div className="absolute inset-x-0 top-[57%] h-px bg-gradient-to-r from-transparent via-white/40 to-transparent shadow-[0_0_40px_6px_rgb(255_255_255/0.12)]" />
         <div className="absolute left-1/2 top-[57%] h-[30vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-white/5 blur-3xl" />
-      </motion.div>
+      </m.div>
 
       {/* Road plane */}
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-[43%] [perspective:420px] [perspective-origin:50%_0%]">
@@ -43,7 +43,7 @@ export function BrandStatement() {
 
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgb(0_0_0/0.75))]" />
 
-      <motion.div style={{ y: textY }} className="container-wide relative text-center">
+      <m.div style={{ y: textY }} className="container-wide relative text-center">
         <RevealLines
           as="h2"
           id="brand-title"
@@ -58,7 +58,7 @@ export function BrandStatement() {
           ]}
         />
         <p className="eyebrow mt-10 text-silver">Autobalans — Autobanden &amp; wieluitlijning</p>
-      </motion.div>
+      </m.div>
     </section>
   );
 }

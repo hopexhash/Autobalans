@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { Logo } from "./Logo";
 import { Button } from "@/components/ui/Button";
 import { appointmentHref, business, callHref, navigation } from "@/content/site";
@@ -128,7 +128,7 @@ export function Header() {
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             id="mobile-menu"
             className="theme-dark fixed inset-0 z-40 flex flex-col overflow-y-auto bg-ink lg:hidden"
             initial={{ clipPath: "inset(0% 0% 100% 0%)" }}
@@ -141,7 +141,7 @@ export function Header() {
               <ul className="space-y-1">
                 {navigation.map((item, i) => (
                   <li key={item.href} className="overflow-hidden">
-                    <motion.div
+                    <m.div
                       initial={{ y: "110%" }}
                       animate={{ y: "0%" }}
                       transition={{ duration: 0.9, delay: 0.25 + i * 0.06, ease: EASE }}
@@ -154,11 +154,11 @@ export function Header() {
                         <span className="font-mono text-xs tracking-[0.2em] text-mist">0{i + 1}</span>
                         {item.label}
                       </Link>
-                    </motion.div>
+                    </m.div>
                   </li>
                 ))}
               </ul>
-              <motion.div
+              <m.div
                 className="mt-10 flex flex-col gap-6 border-t border-white/10 pt-8"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -170,9 +170,9 @@ export function Header() {
                 <div className="flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs tracking-[0.14em] text-silver uppercase">
                   <Link href="/contact">Adres &amp; route</Link>
                 </div>
-              </motion.div>
+              </m.div>
             </nav>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

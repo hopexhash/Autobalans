@@ -1,10 +1,33 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { fullAddress } from "@/content/site";
 import { Placeholder } from "@/components/ui/Placeholder";
 
-/** Google Maps embed. Loads with the page (not lazily) so it is ready by the time you scroll to it. */
+/**
+ * Google Maps embed. The map is heavy (around 1 MB of scripts and tiles), so
+ * it starts loading right after the page itself has finished loading: it does
+ * not compete with the page's own content, and it is still ready long before
+ * it is scrolled to.
+ */
 export function MapEmbed() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let idle = 0;
+    const start = () => {
+      idle = window.requestIdleCallback
+        ? window.requestIdleCallback(() => setReady(true), { timeout: 1500 })
+        : window.setTimeout(() => setReady(true), 200);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      window.removeEventListener("load", start);
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
+    };
+  }, []);
+
   const backdrop = (
     <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden="true">
       <rect width="400" height="260" fill="#0f1013" />
@@ -36,12 +59,15 @@ export function MapEmbed() {
   const q = encodeURIComponent(fullAddress);
   return (
     <div className="relative aspect-[16/10] overflow-hidden bg-graphite ring-1 ring-white/10">
-      <iframe
-        title={`Kaart: Autobalans, ${fullAddress}`}
-        src={`https://www.google.com/maps?q=${q}&output=embed`}
-        className="absolute inset-0 h-full w-full"
-        referrerPolicy="no-referrer-when-downgrade"
-      />
+      {backdrop}
+      {ready && (
+        <iframe
+          title={`Kaart: Autobalans, ${fullAddress}`}
+          src={`https://www.google.com/maps?q=${q}&output=embed`}
+          className="absolute inset-0 h-full w-full"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
+      )}
       <a
         href={`https://www.google.com/maps/search/?api=1&query=${q}`}
         target="_blank"
