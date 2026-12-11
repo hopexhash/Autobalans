@@ -1,16 +1,10 @@
 "use client";
 
-import { useState } from "react";
 import { fullAddress } from "@/content/site";
 import { Placeholder } from "@/components/ui/Placeholder";
 
-/**
- * Google Maps, loaded only after the visitor's click (privacy-friendly and
- * keeps third-party JavaScript off the initial page load).
- */
+/** Google Maps embed, loaded lazily when it scrolls into view. */
 export function MapEmbed() {
-  const [loaded, setLoaded] = useState(false);
-
   const backdrop = (
     <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden="true">
       <rect width="400" height="260" fill="#0f1013" />
@@ -41,30 +35,14 @@ export function MapEmbed() {
 
   const q = encodeURIComponent(fullAddress);
   return (
-    <div className="theme-dark relative aspect-[16/10] overflow-hidden ring-1 ring-white/10">
-      {loaded ? (
-        <iframe
-          title={`Kaart: Autobalans, ${fullAddress}`}
-          src={`https://www.google.com/maps?q=${q}&output=embed`}
-          className="absolute inset-0 h-full w-full grayscale invert-[.92] hue-rotate-180"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-        />
-      ) : (
-        <>
-          {backdrop}
-          <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 bg-gradient-to-t from-ink to-transparent p-5 sm:flex-row sm:items-end sm:justify-between">
-            <button
-              type="button"
-              onClick={() => setLoaded(true)}
-              className="min-h-11 bg-white px-5 font-mono text-[0.7rem] tracking-[0.16em] text-ink uppercase transition-colors hover:bg-red hover:text-white"
-            >
-              Kaart laden
-            </button>
-            <p className="text-xs text-mist">Bij het laden deelt u gegevens met Google.</p>
-          </div>
-        </>
-      )}
+    <div className="relative aspect-[16/10] overflow-hidden bg-graphite ring-1 ring-white/10">
+      <iframe
+        title={`Kaart: Autobalans, ${fullAddress}`}
+        src={`https://www.google.com/maps?q=${q}&output=embed`}
+        className="absolute inset-0 h-full w-full"
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+      />
       <a
         href={`https://www.google.com/maps/search/?api=1&query=${q}`}
         target="_blank"

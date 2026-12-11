@@ -19,6 +19,8 @@ type WheelProps = {
    * Used on touch devices, where JS-driven rotation stutters while scrolling.
    */
   autoSpin?: boolean;
+  /** Seconds per turn when `autoSpin` is on */
+  spinSeconds?: number;
 };
 
 const R = 500;
@@ -51,7 +53,7 @@ function caliperPath(rIn: number, rOut: number, start: number, end: number) {
   return `M ${ox1} ${oy1} A ${rOut} ${rOut} 0 0 1 ${ox2} ${oy2} Q ${polar(rOut - 6, end + 6).join(" ")} ${ix2} ${iy2} A ${rIn} ${rIn} 0 0 0 ${ix1} ${iy1} Q ${polar(rOut - 6, start - 6).join(" ")} ${ox1} ${oy1} Z`;
 }
 
-export function Wheel({ className, rotate, lightX, lightY, spokes = 5, caliper = true, autoSpin = false }: WheelProps) {
+export function Wheel({ className, rotate, lightX, lightY, spokes = 5, caliper = true, autoSpin = false, spinSeconds = 60 }: WheelProps) {
   const uid = useId().replace(/[:«»]/g, "");
   const id = (name: string) => `${name}-${uid}`;
 
@@ -77,7 +79,7 @@ export function Wheel({ className, rotate, lightX, lightY, spokes = 5, caliper =
   const lugs = Array.from({ length: 5 }, (_, i) => polar(66, i * 72));
   const circumference = 2 * Math.PI * 432;
 
-  const spin = rotate && !autoSpin ? { rotate } : undefined;
+  const spin = rotate && !autoSpin ? { rotate } : autoSpin ? { animationDuration: `${spinSeconds}s` } : undefined;
   const spinClass = cn(
     "absolute inset-0 will-change-transform",
     autoSpin && "animate-[spin_60s_linear_infinite] motion-reduce:animate-none",

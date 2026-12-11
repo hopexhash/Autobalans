@@ -51,9 +51,9 @@ export default function PrivacyPage() {
 
         <H2>Delen met derden</H2>
         <p>
-          Wij verkopen uw gegevens nooit aan derden. De kaart op de contactpagina wordt pas geladen wanneer u daar
-          zelf op klikt, en de knop &lsquo;Plan uw route&rsquo; opent Google Maps; op die momenten worden gegevens met
-          Google gedeeld.
+          Wij verkopen uw gegevens nooit aan derden. Op de homepage en de contactpagina staat een kaart van Google Maps,
+          en de knop &lsquo;Plan uw route&rsquo; opent Google Maps. Wanneer de kaart wordt getoond of u Google Maps
+          opent, worden gegevens (zoals uw IP-adres) met Google gedeeld.
         </p>
 
         <H2>Bewaartermijn</H2>
