@@ -83,11 +83,6 @@ export function Hero() {
             />
           </h1>
 
-          <p className="text-lead animate-rise mt-8 max-w-[34rem] text-silver [animation-delay:0.7s] md:mt-10">
-            Van hoogwaardige autobanden tot nauwkeurige wieluitlijning. Alles voor optimale grip, controle en
-            rijcomfort.
-          </p>
-
           <div className="animate-rise mt-10 flex flex-col gap-3 [animation-delay:0.85s] sm:flex-row sm:flex-wrap sm:gap-4">
             <Button href={appointmentHref} icon="phone">
               Bel voor een afspraak
