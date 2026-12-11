@@ -169,7 +169,7 @@ export function KentekenCheck() {
             <label htmlFor={inputId} className="sr-only">
               Kenteken
             </label>
-            <div className="flex h-16 min-w-0 flex-1 overflow-hidden rounded-xl border-2 border-white">
+            <div className="flex h-14 min-w-0 shrink-0 overflow-hidden sm:h-16 sm:flex-1 rounded-xl border-2 border-white">
               <span
                 aria-hidden="true"
                 className="grid w-12 shrink-0 place-items-center bg-[#f7c300] font-sans text-sm font-bold text-[#0b0c0f]"
@@ -191,12 +191,12 @@ export function KentekenCheck() {
                 className="w-full min-w-0 flex-1 bg-transparent px-4 font-display text-2xl tracking-[0.12em] text-white uppercase placeholder:text-mist/60 focus:outline-none sm:text-3xl"
               />
             </div>
-            <Button type="submit" icon="arrow" disabled={state.status === "loading"} className="sm:h-16">
+            <Button type="submit" icon="arrow" disabled={state.status === "loading"} className="h-14 sm:h-16">
               {state.status === "loading" ? "Zoeken…" : "Zoek mijn auto"}
             </Button>
           </form>
 
-          <div id={statusId} aria-live="polite" className="mt-6">
+          <div id={statusId} aria-live="polite" className="mt-6 empty:hidden">
             {state.status === "invalid" && (
               <p className="text-silver">Vul een geldig Nederlands kenteken in, bijvoorbeeld AB-123-C.</p>
             )}
