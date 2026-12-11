@@ -118,11 +118,11 @@ body {
    single words ("EVERYTHING.", "ALIGNMENT.") always fit a 360px screen. */
 /* Sized for the two-line hero "PERFECT / IN BALANS." (longest line: 10 chars). */
 @utility text-hero {
-  /* As large as fits: "IN BALANS." is about 5.4× the font size wide */
-  font-size: calc((100vw - 2 * var(--gutter)) * 0.18);
+  /* As large as fits: on mobile the widest line, "BALANS.", is about 4.2× the font size */
+  font-size: calc((100vw - 2 * var(--gutter)) * 0.23);
   line-height: 0.95;
   @media (width >= 640px) {
-    font-size: clamp(3.5rem, min(8.6vw, 15vh), 12rem);
+    font-size: clamp(3.5rem, min(10vw, 17vh), 14rem);
     line-height: 0.92;
   }
 }

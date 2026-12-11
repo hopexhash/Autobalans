@@ -77,7 +77,7 @@ export function Hero() {
                   Perfect
                 </span>,
                 <>
-                  in balans<span className="text-red">.</span>
+                  <span className="max-sm:block">in</span> balans<span className="text-red">.</span>
                 </>,
               ]}
             />
