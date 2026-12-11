@@ -65,7 +65,7 @@ export default function UitlijnenPage() {
         image={uitlijncomputer}
         imagePosition="45% 50%"
       >
-        <div className="flex w-fit flex-col gap-3 sm:w-auto sm:flex-row">
+        <div className="flex flex-col gap-3 sm:flex-row">
           <Button href={appointmentHref} icon="phone">
             Bel voor een afspraak
           </Button>

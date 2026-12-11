@@ -58,16 +58,15 @@ export function Hero() {
 
 
       <motion.div style={touch ? undefined : { y: textY, opacity: fade }} className="container-wide relative flex flex-1 flex-col justify-center pt-10 pb-14 lg:py-16">
-        <div className="max-w-[min(100%,62rem)] max-lg:mx-auto max-lg:text-center 3xl:max-w-[80rem]">
+        <div className="max-w-[min(100%,62rem)] 3xl:max-w-[80rem]">
           <h1 id="hero-title">
-            <span className="eyebrow animate-rise mb-7 flex items-center gap-3 max-lg:justify-center text-silver [animation-delay:0.15s]">
+            <span className="eyebrow animate-rise mb-7 flex items-center gap-3 text-silver [animation-delay:0.15s]">
               <span className="h-px w-8 bg-red" aria-hidden="true" />
               <span className="max-sm:hidden">Precisie op de weg</span>
               <span className="text-red max-sm:hidden" aria-hidden="true">
                 /
               </span>
               Autobanden &amp; wieluitlijning
-              <span className="h-px w-8 bg-red lg:hidden" aria-hidden="true" />
             </span>
             <RevealLines
               as="span"
@@ -86,12 +85,12 @@ export function Hero() {
             />
           </h1>
 
-          <p className="text-lead animate-rise mt-8 max-w-[34rem] max-lg:mx-auto text-silver [animation-delay:0.7s] md:mt-10">
+          <p className="text-lead animate-rise mt-8 max-w-[34rem] text-silver [animation-delay:0.7s] md:mt-10">
             Van hoogwaardige autobanden tot nauwkeurige wieluitlijning. Alles voor optimale grip, controle en
             rijcomfort.
           </p>
 
-          <div className="animate-rise mt-10 flex w-fit flex-col gap-3 max-lg:mx-auto sm:w-auto [animation-delay:0.85s] sm:flex-row sm:flex-wrap sm:gap-4 max-lg:sm:justify-center">
+          <div className="animate-rise mt-10 flex flex-col gap-3 [animation-delay:0.85s] sm:flex-row sm:flex-wrap sm:gap-4">
             <Button href={appointmentHref} icon="phone">
               Bel voor een afspraak
             </Button>
@@ -110,7 +109,7 @@ export function Hero() {
         transition={{ duration: 1.2, delay: 1.3 }}
       >
         <div className="container-wide flex items-stretch">
-          <ul className="flex flex-1 flex-wrap gap-x-5 gap-y-2 py-4 max-sm:justify-center sm:grid sm:grid-cols-3 sm:gap-0 sm:py-0">
+          <ul className="flex flex-1 flex-wrap gap-x-5 gap-y-2 py-4 sm:grid sm:grid-cols-3 sm:gap-0 sm:py-0">
             {trust.map((item, i) => (
               <li
                 key={item}
