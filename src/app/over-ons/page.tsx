@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { ogImage, appointmentHref } from "@/content/site";
 import { PageHero } from "@/components/sections/PageHero";
 import { InfoGrid } from "@/components/sections/InfoGrid";
-import { Pillars } from "@/components/sections/Pillars";
 import { Process } from "@/components/sections/Process";
 import { BrandStatement } from "@/components/sections/BrandStatement";
 import { CtaBand } from "@/components/sections/CtaBand";
@@ -84,7 +83,6 @@ export default function OverOnsPage() {
         ]}
       />
 
-      <Pillars />
       <BrandStatement />
       <Process />
       <CtaBand

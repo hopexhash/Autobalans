@@ -5,7 +5,6 @@ import { Statement } from "@/components/sections/Statement";
 import { Specialties } from "@/components/sections/Specialties";
 import { TyreRange } from "@/components/sections/TyreRange";
 import { BrandStatement } from "@/components/sections/BrandStatement";
-import { Pillars } from "@/components/sections/Pillars";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { Workshop } from "@/components/sections/Workshop";
 
@@ -30,7 +29,6 @@ export default function HomePage() {
       <Specialties />
       <TyreRange />
       <BrandStatement />
-      <Pillars />
       <Workshop />
       <ContactSection />
     </>

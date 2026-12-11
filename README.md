@@ -47,7 +47,7 @@ src/
                        + sitemap.ts, robots.ts, manifest.ts, opengraph-image.tsx, icon.svg
   components/
     layout/            Header (sticky, transparent → solid, mobile menu), FloatingCall, Footer, Logo, smooth scroll, page transition
-    sections/          Hero, Statement, Specialties, WheelLab, AlignmentLab, TyreRange, BrandStatement, Pillars, Contact, …
+    sections/          Hero, Statement, Specialties, TyreRange, BrandStatement, Workshop, Contact, …
     visuals/           Wheel (layered SVG alloy wheel), Tread patterns, AlignmentBlueprint
     ui/                Button (magnetic), Reveal animations, Eyebrow, Marquee, Placeholder
     seo/               JSON-LD (LocalBusiness/AutoRepair, Service, BreadcrumbList, FAQPage)
@@ -58,7 +58,7 @@ src/
 ## Art direction & imagery
 
 The visual identity is rendered in code — a layered alloy wheel with a fixed red caliper,
-reactive studio lighting, tyre tread patterns, an engineering blueprint of an alignment rig and
+reactive studio lighting, tyre tread patterns and
 a CSS 3D night road. This keeps the site extremely fast and fully on-brand.
 
 To add real photography later (for example of the workshop), place optimised images in
