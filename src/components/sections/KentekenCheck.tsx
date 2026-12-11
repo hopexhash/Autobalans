@@ -169,12 +169,13 @@ export function KentekenCheck() {
             <label htmlFor={inputId} className="sr-only">
               Kenteken
             </label>
-            <div className="flex h-14 min-w-0 shrink-0 overflow-hidden sm:h-16 sm:flex-1 rounded-xl border-2 border-white">
-              <span
-                aria-hidden="true"
-                className="grid w-12 shrink-0 place-items-center bg-[#f7c300] font-sans text-sm font-bold text-[#0b0c0f]"
-              >
-                NL
+            <div className="flex h-14 min-w-0 shrink-0 overflow-hidden rounded-md border-[3px] border-[#0b0c0f] bg-[#e4b53f] focus-within:ring-2 focus-within:ring-[#0b0c0f]/30 focus-within:ring-offset-2 sm:h-16 sm:flex-1">
+              {/* EU band, as on a Dutch number plate */}
+              <span aria-hidden="true" className="flex w-10 shrink-0 flex-col items-center justify-between bg-[#334a98] pt-1.5 pb-1 sm:w-12">
+                <svg viewBox="0 0 20 16" className="w-7 sm:w-8" fill="#f1c232">
+                  <path d="M10.00 0.80l.29.9h.95l-.77.56.3.9-.77-.56-.77.56.3-.9-.77-.56h.95z" /><path d="M13.10 1.63l.29.9h.95l-.77.56.3.9-.77-.56-.77.56.3-.9-.77-.56h.95z" /><path d="M15.37 3.90l.29.9h.95l-.77.56.3.9-.77-.56-.77.56.3-.9-.77-.56h.95z" /><path d="M16.20 7.00l.29.9h.95l-.77.56.3.9-.77-.56-.77.56.3-.9-.77-.56h.95z" /><path d="M15.37 10.10l.29.9h.95l-.77.56.3.9-.77-.56-.77.56.3-.9-.77-.56h.95z" /><path d="M13.10 12.37l.29.9h.95l-.77.56.3.9-.77-.56-.77.56.3-.9-.77-.56h.95z" /><path d="M10.00 13.20l.29.9h.95l-.77.56.3.9-.77-.56-.77.56.3-.9-.77-.56h.95z" /><path d="M6.90 12.37l.29.9h.95l-.77.56.3.9-.77-.56-.77.56.3-.9-.77-.56h.95z" /><path d="M4.63 10.10l.29.9h.95l-.77.56.3.9-.77-.56-.77.56.3-.9-.77-.56h.95z" /><path d="M3.80 7.00l.29.9h.95l-.77.56.3.9-.77-.56-.77.56.3-.9-.77-.56h.95z" /><path d="M4.63 3.90l.29.9h.95l-.77.56.3.9-.77-.56-.77.56.3-.9-.77-.56h.95z" /><path d="M6.90 1.63l.29.9h.95l-.77.56.3.9-.77-.56-.77.56.3-.9-.77-.56h.95z" />
+                </svg>
+                <span className="font-sans text-[0.95rem] leading-none font-medium text-snow sm:text-[1.1rem]">NL</span>
               </span>
               <input
                 id={inputId}
@@ -188,7 +189,7 @@ export function KentekenCheck() {
                 size={1}
                 aria-describedby={statusId}
                 aria-invalid={state.status === "invalid" || undefined}
-                className="w-full min-w-0 flex-1 bg-transparent px-4 font-display text-2xl tracking-[0.12em] text-white uppercase placeholder:text-mist/60 focus:outline-none sm:text-3xl"
+                className="w-full min-w-0 flex-1 bg-transparent px-4 text-center font-display text-2xl tracking-[0.12em] text-[#0b0c0f] uppercase placeholder:text-[#0b0c0f]/30 focus:outline-none sm:text-3xl"
               />
             </div>
             <Button type="submit" icon="arrow" disabled={state.status === "loading"} className="h-14 sm:h-16">
