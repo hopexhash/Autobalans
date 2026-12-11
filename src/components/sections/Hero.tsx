@@ -7,7 +7,6 @@ import workshop from "../../../public/images/autobalans-werkplaats.jpg";
 import { Button } from "@/components/ui/Button";
 import { RevealLines } from "@/components/ui/Reveal";
 import { appointmentHref } from "@/content/site";
-import { Wheel } from "@/components/visuals/Wheel";
 import { TOUCH_QUERY, useMediaQuery } from "@/lib/useMediaQuery";
 
 const trust = ["Kwalitatieve autobanden", "Professionele wieluitlijning", "Persoonlijke service"];
@@ -74,9 +73,8 @@ export function Hero() {
               delay={0.25}
               className="block font-display text-hero"
               lines={[
-                <span key="b" className="inline-flex items-center gap-[0.18em]">
-                  <span className="text-red">Perfect</span>
-                  <Wheel autoSpin spinSeconds={14} caliper={false} className="w-[0.72em] [&_svg]:[filter:none]" />
+                <span key="b" className="text-red">
+                  Perfect
                 </span>,
                 <>
                   in balans<span className="text-red">.</span>

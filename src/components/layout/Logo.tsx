@@ -24,13 +24,16 @@ export function LogoWordmark({ className }: { className?: string }) {
 export function Logo({
   className,
   showMark = true,
+  mark,
 }: {
   className?: string;
   showMark?: boolean;
+  /** Replaces the static brand mark (e.g. with the spinning wheel in the header). */
+  mark?: React.ReactNode;
 }) {
   return (
     <span className={cn("inline-flex items-center gap-3 text-white max-[374px]:gap-2.5", className)}>
-      {showMark && <LogoMark className="h-11 w-11 max-[374px]:h-10 max-[374px]:w-10" />}
+      {showMark && (mark ?? <LogoMark className="h-11 w-11 max-[374px]:h-10 max-[374px]:w-10" />)}
       <LogoWordmark className="h-[15px] max-[374px]:h-[13px]" />
       <span className="sr-only">Autobalans</span>
     </span>
