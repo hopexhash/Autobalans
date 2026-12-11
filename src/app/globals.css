@@ -360,7 +360,7 @@ body {
   }
 }
 @supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) and (width >= 1024px) {
     .parallax-hero-photo,
     .parallax-hero-text {
       animation: linear both;
