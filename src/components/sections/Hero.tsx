@@ -12,12 +12,12 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="theme-dark grain relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink pt-[var(--header-h)]"
+      className="theme-dark grain relative isolate flex min-h-[var(--screen-h,100svh)] flex-col overflow-hidden bg-ink pt-[var(--header-h)]"
     >
       {/* Background photo: the Autobalans workshop */}
       <div
         aria-hidden="true"
-        className="parallax-hero-photo absolute inset-x-0 top-0 -z-20 h-[100lvh] min-h-full lg:inset-y-0 lg:top-[var(--header-h)] lg:h-auto lg:min-h-0 lg:left-auto lg:w-[54%] lg:[mask-image:linear-gradient(90deg,transparent,#000_35%)] 3xl:w-[46%]"
+        className="parallax-hero-photo absolute inset-x-0 top-0 -z-20 bottom-0 lg:top-[var(--header-h)] lg:left-auto lg:w-[54%] lg:[mask-image:linear-gradient(90deg,transparent,#000_35%)] 3xl:w-[46%]"
       >
         <Image
           src={workshop}

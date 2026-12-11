@@ -5,7 +5,7 @@ export function BrandStatement() {
   return (
     <section
       aria-labelledby="brand-title"
-      className="parallax-brand theme-dark grain relative isolate flex min-h-[100svh] items-center overflow-hidden bg-ink py-32"
+      className="parallax-brand theme-dark grain relative isolate flex min-h-[var(--screen-h,100svh)] items-center overflow-hidden bg-ink py-32"
     >
       {/* Sky + horizon glow */}
       <div aria-hidden="true" className="parallax-brand-horizon absolute inset-0 -z-20">

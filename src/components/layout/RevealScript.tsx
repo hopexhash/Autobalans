@@ -9,7 +9,13 @@
  *   navigation.
  */
 
-const revealFlag = `document.documentElement.setAttribute("data-js","")`;
+// Also stores the screen height once as --screen-h. Full-height sections use it
+// instead of svh/lvh, which mobile browsers change while their address bar
+// slides in and out; that made the hero photo rescale (jitter) while scrolling.
+// It is only updated when the width changes (rotation, window resize).
+const revealFlag = `(function(){var r=document.documentElement,w=0;r.setAttribute("data-js","");
+function s(){if(innerWidth!==w){w=innerWidth;r.style.setProperty("--screen-h",innerHeight+"px")}}
+s();addEventListener("resize",s)})()`;
 
 const revealObserver = `(function(){
 var d=document,r=d.documentElement;
