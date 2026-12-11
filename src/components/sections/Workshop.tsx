@@ -1,6 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { FadeIn, MaskReveal, RevealLines } from "@/components/ui/Reveal";
+import { FadeIn, RevealLines } from "@/components/ui/Reveal";
 import { fullAddress } from "@/content/site";
 import pand from "../../../public/images/autobalans-pand.jpg";
 import opslag from "../../../public/images/autobalans-bandenopslag.jpg";
@@ -13,7 +13,6 @@ function Photo({
   caption,
   sizes,
   className,
-  delay = 0,
 }: {
   src: StaticImageData;
   alt: string;
@@ -21,11 +20,10 @@ function Photo({
   caption: string;
   sizes: string;
   className?: string;
-  delay?: number;
 }) {
   return (
     <figure className={className}>
-      <MaskReveal delay={delay} className="group relative h-full overflow-hidden bg-graphite">
+      <FadeIn y={32} duration={0.5} className="group relative h-full overflow-hidden bg-graphite">
         <Image
           src={src}
           alt={alt}
@@ -40,7 +38,7 @@ function Photo({
           <span className="h-px w-6 bg-snow/60" aria-hidden="true" />
           <span className="eyebrow text-snow">{caption}</span>
         </figcaption>
-      </MaskReveal>
+      </FadeIn>
     </figure>
   );
 }
@@ -89,7 +87,6 @@ export function Workshop() {
             caption="Wieluitlijning"
             sizes="(min-width: 768px) 41vw, 100vw"
             className="aspect-[4/3] md:col-span-5"
-            delay={0.12}
           />
           <Photo
             src={opslag}
@@ -98,7 +95,6 @@ export function Workshop() {
             caption="Bandenopslag"
             sizes="(min-width: 768px) 41vw, 100vw"
             className="aspect-[4/3] md:col-span-5"
-            delay={0.24}
           />
         </div>
       </div>
