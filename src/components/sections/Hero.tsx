@@ -92,9 +92,11 @@ export function Hero() {
           </p>
 
           <div className="animate-rise mt-10 flex flex-col gap-3 [animation-delay:0.85s] sm:flex-row sm:flex-wrap sm:gap-4">
-            <Button href="#diensten">Ontdek onze diensten</Button>
-            <Button href={appointmentHref} variant="ghost" icon="phone">
+            <Button href={appointmentHref} icon="phone">
               Bel voor een afspraak
+            </Button>
+            <Button href="#contact" variant="ghost">
+              Openingstijden & route
             </Button>
           </div>
         </div>
@@ -122,7 +124,7 @@ export function Hero() {
             ))}
           </ul>
           <a
-            href="#statement"
+            href="#werkplaats"
             className="hidden items-center gap-4 border-l border-white/[0.08] pl-8 font-mono text-[0.7rem] tracking-[0.2em] text-mist uppercase transition-colors hover:text-white lg:flex"
           >
             Ontdek

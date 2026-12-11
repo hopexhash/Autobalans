@@ -47,7 +47,7 @@ src/
                        + sitemap.ts, robots.ts, manifest.ts, opengraph-image.tsx, icon.svg
   components/
     layout/            Header (sticky, transparent → solid, mobile menu), FloatingCall, Footer, Logo, smooth scroll, page transition
-    sections/          Hero, Statement, Specialties, TyreRange, BrandStatement, Workshop, Contact, …
+    sections/          Hero, Workshop, Contact (homepage); TyreRange, BrandStatement, … (subpages)
     visuals/           Wheel (layered SVG alloy wheel), Tread patterns, AlignmentBlueprint
     ui/                Button (magnetic), Reveal animations, Eyebrow, Marquee, Placeholder
     seo/               JSON-LD (LocalBusiness/AutoRepair, Service, BreadcrumbList, FAQPage)

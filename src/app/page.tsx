@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
 import { ogImage } from "@/content/site";
 import { Hero } from "@/components/sections/Hero";
-import { Statement } from "@/components/sections/Statement";
-import { Specialties } from "@/components/sections/Specialties";
-import { TyreRange } from "@/components/sections/TyreRange";
-import { BrandStatement } from "@/components/sections/BrandStatement";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { Workshop } from "@/components/sections/Workshop";
 
@@ -25,10 +21,6 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Statement />
-      <Specialties />
-      <TyreRange />
-      <BrandStatement />
       <Workshop />
       <ContactSection />
     </>

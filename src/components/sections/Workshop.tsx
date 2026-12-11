@@ -1,8 +1,7 @@
 import Image, { type StaticImageData } from "next/image";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { FadeIn, MaskReveal, RevealLines } from "@/components/ui/Reveal";
-import { Button } from "@/components/ui/Button";
-import { appointmentHref, fullAddress } from "@/content/site";
+import { fullAddress } from "@/content/site";
 import pand from "../../../public/images/autobalans-pand.jpg";
 import opslag from "../../../public/images/autobalans-bandenopslag.jpg";
 import uitlijn from "../../../public/images/autobalans-uitlijncomputer.jpg";
@@ -49,11 +48,11 @@ function Photo({
 /** Real photos of the Autobalans premises: building, tyre storage and alignment equipment. */
 export function Workshop() {
   return (
-    <section id="werkplaats" aria-labelledby="werkplaats-title" className="grain relative isolate overflow-hidden bg-ink py-24 md:py-36">
+    <section id="werkplaats" aria-labelledby="werkplaats-title" className="grain relative isolate overflow-hidden bg-ink py-16 md:py-24">
       <div className="container-wide">
-        <div className="mb-14 grid gap-10 md:mb-20 lg:grid-cols-12 lg:items-end">
+        <div className="mb-10 grid gap-6 md:mb-14 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <Eyebrow className="mb-8">De werkplaats</Eyebrow>
+            <Eyebrow className="mb-6">De werkplaats</Eyebrow>
             <RevealLines
               as="h2"
               id="werkplaats-title"
@@ -71,11 +70,6 @@ export function Workshop() {
                 </>
               )}
             </p>
-            <div className="mt-8">
-              <Button href={appointmentHref} icon="phone">
-                Bel voor een afspraak
-              </Button>
-            </div>
           </FadeIn>
         </div>
 
