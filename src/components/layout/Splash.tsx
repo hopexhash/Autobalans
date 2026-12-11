@@ -1,9 +1,9 @@
 import { LogoMark } from "./Logo";
 
 /**
- * Opening screen with the Autobalans name, shown on every full page load
- * (including a reload). Pure CSS, so it never blocks the page: it plays for
- * about 1.5 s and then fades away. Client-side navigation does not replay it.
+ * Opening screen with the Autobalans name, shown on every page load, reload
+ * and page change (it is mounted from app/template.tsx). Pure CSS, so it never
+ * blocks the page: it plays for about 1.5 s and then fades away.
  */
 export function Splash() {
   return (
