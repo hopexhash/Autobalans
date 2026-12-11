@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Logo } from "./Logo";
-import { Wheel } from "@/components/visuals/Wheel";
 import { Button } from "@/components/ui/Button";
 import { appointmentHref, business, callHref, navigation } from "@/content/site";
 import { cn } from "@/lib/cn";
@@ -47,11 +46,7 @@ export function Header() {
       >
         <div className="container-wide flex h-[var(--header-h)] items-center justify-between gap-6 max-[374px]:gap-3">
           <Link href="/" className="relative z-10 flex items-center">
-            <Logo
-              mark={
-                <Wheel autoSpin spinSeconds={14} caliper={false} className="w-11 shrink-0 max-[374px]:w-10 [&_svg]:[filter:none]" />
-              }
-            />
+            <Logo />
           </Link>
 
           <nav aria-label="Hoofdnavigatie" className="hidden lg:block">
