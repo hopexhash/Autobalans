@@ -17,15 +17,15 @@ type ButtonProps = {
   onClick?: () => void;
   /** Disable the magnetic hover effect */
   still?: boolean;
-  icon?: "arrow" | "phone" | "mail" | "none";
+  icon?: "arrow" | "phone" | "none";
   "aria-describedby"?: string;
 };
 
 const variants: Record<Variant, string> = {
-  primary: "bg-red text-white before:bg-white hover:text-ink",
+  primary: "bg-red text-snow before:bg-white hover:text-ink",
   ghost: "text-white ring-1 ring-inset ring-white/25 before:bg-white hover:text-ink hover:ring-white",
-  light: "bg-white text-ink before:bg-red hover:text-white",
-  dark: "bg-ink text-white before:bg-red",
+  light: "bg-white text-ink before:bg-red hover:text-snow",
+  dark: "bg-ink text-white before:bg-red hover:text-snow",
 };
 
 function Icon({ name }: { name: ButtonProps["icon"] }) {
@@ -34,7 +34,6 @@ function Icon({ name }: { name: ButtonProps["icon"] }) {
     arrow: "M4 12h15m-6-6 6 6-6 6",
     phone:
       "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2",
-    mail: "M3 6h18v12H3zM3 7l9 6 9-6",
   } as const;
   return (
     <span className="relative grid h-5 w-5 place-items-center overflow-hidden">

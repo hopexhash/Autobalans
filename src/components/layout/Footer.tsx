@@ -6,7 +6,7 @@ import { business, fullAddress, navigation, services } from "@/content/site";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-white/[0.06] bg-night">
+    <footer className="theme-dark relative overflow-hidden border-t border-white/[0.06] bg-night">
       <div className="container-wide grid gap-14 pt-20 pb-12 md:grid-cols-2 md:pt-28 xl:grid-cols-12">
         <div className="xl:col-span-4">
           <Link href="/">

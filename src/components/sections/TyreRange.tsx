@@ -79,7 +79,7 @@ export function TyreRange({ headingLevel = "h2" }: { headingLevel?: "h2" | "h1" 
                 onMouseEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}
                 className={cn(
-                  "group relative min-h-[520px] overflow-hidden bg-graphite transition-[flex-grow] duration-700 ease-out-expo lg:min-h-0",
+                  "theme-dark group relative min-h-[520px] overflow-hidden bg-graphite transition-[flex-grow] duration-700 ease-out-expo lg:min-h-0",
                   isActive ? "lg:grow-[2.2]" : "lg:grow",
                   "lg:basis-0",
                 )}

@@ -15,7 +15,7 @@ export function BrandStatement() {
     <section
       ref={ref}
       aria-labelledby="brand-title"
-      className="grain relative isolate flex min-h-[100svh] items-center overflow-hidden bg-ink py-32"
+      className="theme-dark grain relative isolate flex min-h-[100svh] items-center overflow-hidden bg-ink py-32"
     >
       {/* Sky + horizon glow */}
       <motion.div aria-hidden="true" style={{ scale: horizon }} className="absolute inset-0 -z-20">

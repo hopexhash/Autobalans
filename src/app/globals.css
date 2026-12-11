@@ -1,16 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #060709;
-  --color-night: #0b0c0f;
-  --color-graphite: #131519;
-  --color-steel: #1d2025;
-  --color-iron: #2a2e35;
-  --color-silver: #c9cdd3;
-  --color-mist: #8c929b;
-  --color-paper: #eef0f2;
-  --color-red: #ff1f2e;
-  --color-red-deep: #c40f1b;
+  /* Light theme. The token names come from the original dark design and are
+     kept so every component keeps working: "ink/night/graphite" are now the
+     (near-)white surfaces and "white" is the main text colour. Use "snow" for
+     text that must stay white (on red buttons and on photos), and wrap a
+     section in `theme-dark` to give it the dark palette. */
+  --color-ink: #ffffff;
+  --color-night: #f6f7f8;
+  --color-graphite: #eef0f2;
+  --color-steel: #e2e5e9;
+  --color-iron: #cdd2d8;
+  --color-silver: #474c55;
+  --color-mist: #6a707a;
+  --color-paper: #0f1114;
+  --color-white: #0b0c0f;
+  --color-snow: #ffffff;
+  --color-red: #e3101f;
+  --color-red-deep: #b30d18;
 
   /* One typeface everywhere. "mono" is kept as the token for the small
      uppercase labels, but it is Poppins too. */
@@ -27,7 +34,24 @@
 :root {
   --gutter: clamp(1.25rem, 4vw, 5rem);
   --header-h: 76px;
+  color-scheme: light;
+}
+
+/* Original dark palette, for sections that stay dark (footer, red band, road scene) */
+@utility theme-dark {
   color-scheme: dark;
+  --color-ink: #060709;
+  --color-night: #0b0c0f;
+  --color-graphite: #131519;
+  --color-steel: #1d2025;
+  --color-iron: #2a2e35;
+  --color-silver: #c9cdd3;
+  --color-mist: #8c929b;
+  --color-paper: #eef0f2;
+  --color-white: #ffffff;
+  --color-red: #ff1f2e;
+  --color-red-deep: #c40f1b;
+  color: var(--color-paper);
 }
 
 html {
@@ -48,7 +72,7 @@ html.lenis body {
 
 body {
   background: var(--color-ink);
-  color: var(--color-paper);
+  color: var(--color-white);
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
   overflow-x: clip;
@@ -56,7 +80,7 @@ body {
 
 ::selection {
   background: var(--color-red);
-  color: #fff;
+  color: var(--color-snow);
 }
 
 :focus-visible {
@@ -169,8 +193,8 @@ body {
 
 @utility tech-grid {
   background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--color-white) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-white) 5%, transparent) 1px, transparent 1px);
   background-size: clamp(48px, 6vw, 112px) clamp(48px, 6vw, 112px);
 }
 

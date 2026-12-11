@@ -4,7 +4,7 @@ import { Wheel } from "@/components/visuals/Wheel";
 
 export function CtaBand({ title, text, button, href }: { title: string; text: string; button: string; href: string }) {
   return (
-    <section className="grain relative isolate overflow-hidden bg-red py-24 md:py-32">
+    <section className="theme-dark grain relative isolate overflow-hidden bg-red py-24 md:py-32">
       <div aria-hidden="true" className="absolute -z-10 top-1/2 right-[-25vw] w-[70vw] -translate-y-1/2 opacity-25 mix-blend-multiply md:right-[-12vw] md:w-[46vw]">
         <Wheel caliper={false} />
       </div>

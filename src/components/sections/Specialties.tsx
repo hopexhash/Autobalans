@@ -45,7 +45,7 @@ function TyresExperience() {
 
 function AlignmentExperience() {
   return (
-    <div className="relative overflow-hidden bg-paper text-ink">
+    <div className="relative overflow-hidden bg-night">
       <div className="container-wide grid items-center gap-16 py-28 md:py-36 lg:grid-cols-12 lg:gap-8 3xl:py-44">
         <div className="order-2 lg:order-1 lg:col-span-6 xl:col-span-5">
           <MaskReveal className="relative mx-auto aspect-[4/5] w-full max-w-[560px] overflow-hidden bg-ink shadow-[0_40px_100px_-40px_rgb(0_0_0/0.35)] 3xl:max-w-[640px]">
@@ -61,7 +61,7 @@ function AlignmentExperience() {
         </div>
 
         <div className="order-1 lg:order-2 lg:col-span-6 lg:pl-8 xl:col-span-6 xl:col-start-7">
-          <Eyebrow index="02" className="mb-10" tone="dark">
+          <Eyebrow index="02" className="mb-10">
             Wieluitlijning
           </Eyebrow>
           <RevealLines
@@ -76,13 +76,13 @@ function AlignmentExperience() {
             ]}
           />
           <FadeIn className="mt-10 max-w-xl" delay={0.15}>
-            <p className="text-lead text-ink/70">
+            <p className="text-lead text-silver">
               Een nauwkeurige wieluitlijning draagt bij aan een stabiele wegligging, optimaal rijcomfort en
               gelijkmatige bandenslijtage.
             </p>
           </FadeIn>
           <FadeIn className="mt-10" delay={0.25}>
-            <Button href="/auto-uitlijnen" variant="dark">
+            <Button href="/auto-uitlijnen">
               Ontdek uitlijnen
             </Button>
           </FadeIn>

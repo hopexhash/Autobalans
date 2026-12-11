@@ -35,11 +35,11 @@ function Photo({
           placeholder="blur"
           className="h-full w-full object-cover transition-transform duration-[1.6s] ease-out-expo group-hover:scale-[1.04]"
         />
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink/80 to-transparent" />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/75 to-transparent" />
         <figcaption className="absolute bottom-0 left-0 flex items-center gap-3 p-5 md:p-6">
           <span className="eyebrow text-red">{index}</span>
-          <span className="h-px w-6 bg-white/40" aria-hidden="true" />
-          <span className="eyebrow text-white">{caption}</span>
+          <span className="h-px w-6 bg-snow/60" aria-hidden="true" />
+          <span className="eyebrow text-snow">{caption}</span>
         </figcaption>
       </MaskReveal>
     </figure>

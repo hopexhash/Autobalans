@@ -41,7 +41,7 @@ export function MapEmbed() {
 
   const q = encodeURIComponent(fullAddress);
   return (
-    <div className="relative aspect-[16/10] overflow-hidden ring-1 ring-white/10">
+    <div className="theme-dark relative aspect-[16/10] overflow-hidden ring-1 ring-white/10">
       {loaded ? (
         <iframe
           title={`Kaart: Autobalans, ${fullAddress}`}

@@ -52,7 +52,7 @@ export function PageHero({
               style={{ objectPosition: imagePosition }}
             />
           </div>
-          <div className="absolute inset-0 max-lg:bg-ink/65 lg:bg-[linear-gradient(90deg,var(--color-ink)_44%,rgb(6_7_9/0.7)_60%,rgb(6_7_9/0.2)_85%,rgb(6_7_9/0.1))]" />
+          <div className="absolute inset-0 max-lg:bg-ink/65 lg:bg-[linear-gradient(90deg,var(--color-ink)_44%,rgb(255_255_255/0.7)_60%,rgb(255_255_255/0.2)_85%,rgb(255_255_255/0.1))]" />
           <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink to-transparent" />
           <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/70 to-transparent" />
         </div>

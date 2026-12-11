@@ -98,9 +98,9 @@ export function Header() {
               <a
                 href={callHref}
                 aria-label={`Bel Autobalans: ${business.phone}`}
-                className="group relative z-10 grid h-12 w-12 place-items-center ring-1 ring-white/20 ring-inset transition-colors hover:bg-white sm:hidden"
+                className="group relative z-10 grid h-12 w-12 place-items-center bg-red transition-colors hover:bg-red-deep sm:hidden"
               >
-                <PhoneIcon className="h-[18px] w-[18px] text-red" />
+                <PhoneIcon className="h-[18px] w-[18px] text-snow" />
               </a>
             )}
             <div className="hidden sm:block">

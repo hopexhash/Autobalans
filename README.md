@@ -62,7 +62,7 @@ reactive studio lighting, tyre tread patterns, an engineering blueprint of an al
 a CSS 3D night road. This keeps the site extremely fast and fully on-brand.
 
 To add real photography later (for example of the workshop), place optimised images in
-`public/images/` and render them with `next/image`; the dark, high-contrast art direction works
+`public/images/` and render them with `next/image`; the light, high-contrast art direction works
 best with low-key, dramatically lit photos.
 
 ## Quality

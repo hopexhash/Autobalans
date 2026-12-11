@@ -60,7 +60,7 @@ export default function OverOnsPage() {
             text: (
               <>
                 <p>Advies over zomer-, winter- en all-seasonbanden die passen bij uw auto, rijstijl en budget.</p>
-                <TextLink href="/autobanden" className="mt-6 text-ink">
+                <TextLink href="/autobanden" className="mt-6">
                   Meer over autobanden
                 </TextLink>
               </>
@@ -71,7 +71,7 @@ export default function OverOnsPage() {
             text: (
               <>
                 <p>Nauwkeurig meten en afstellen van spoor, camber en caster volgens de specificaties van uw auto.</p>
-                <TextLink href="/auto-uitlijnen" className="mt-6 text-ink">
+                <TextLink href="/auto-uitlijnen" className="mt-6">
                   Meer over uitlijnen
                 </TextLink>
               </>

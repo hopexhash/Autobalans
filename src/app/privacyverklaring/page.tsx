@@ -18,7 +18,7 @@ export default function PrivacyPage() {
     <article className="bg-ink pt-[calc(var(--header-h)+4rem)] pb-28">
       <div className="container-wide max-w-4xl leading-relaxed text-silver">
         <p className="eyebrow mb-6 text-mist">Juridisch</p>
-        <h1 className="font-display text-h2 text-white">Privacyverklaring</h1>
+        <h1 className="font-display text-h2 text-white max-sm:text-[8vw]">Privacyverklaring</h1>
         <p className="mt-10 text-lead">
           {business.name} respecteert uw privacy. In deze verklaring leggen wij uit welke persoonsgegevens wij
           verwerken, waarom wij dat doen en welke rechten u heeft.
