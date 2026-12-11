@@ -10,7 +10,7 @@ export function Footer() {
       <div className="container-wide grid gap-14 pt-20 pb-12 md:grid-cols-2 md:pt-28 xl:grid-cols-12">
         <div className="xl:col-span-4">
           <Link href="/">
-            <Logo />
+            <Logo showMark={false} />
           </Link>
           <p className="mt-8 max-w-sm text-[0.95rem] leading-relaxed text-mist">{business.description}</p>
         </div>
