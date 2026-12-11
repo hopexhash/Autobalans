@@ -1,11 +1,22 @@
+"use client";
+
+import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { LogoMark } from "./Logo";
 
 /**
- * Opening screen with the Autobalans name, shown on every page load, reload
- * and page change (it is mounted from app/template.tsx). Pure CSS, so it never
- * blocks the page: it plays for about 1.5 s and then fades away.
+ * Opening screen with the Autobalans name. Shown only when the homepage is
+ * loaded or reloaded (not on other pages, and not when navigating back to the
+ * homepage inside the site). The animation is pure CSS and is part of the
+ * server HTML, so it plays immediately and never blocks the page.
  */
 export function Splash() {
+  const pathname = usePathname();
+  // Decided once, on the first render: the layout stays mounted while
+  // navigating, so the screen does not come back on later page changes.
+  const [show] = useState(pathname === "/");
+  if (!show) return null;
+
   return (
     <div
       aria-hidden="true"
