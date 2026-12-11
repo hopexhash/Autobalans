@@ -26,7 +26,7 @@ export function Splash() {
         <div className="splash-logo flex items-center gap-4 text-white sm:gap-5">
           <LogoMark className="splash-mark h-12 w-12 sm:h-16 sm:w-16" />
           <span className="font-display text-[clamp(2.2rem,9vw,4.5rem)] leading-none tracking-[0.04em]">
-            Auto<span className="text-red">balans</span>
+            Autobalans
           </span>
         </div>
         <span className="splash-line mt-6 block h-[3px] w-full bg-red" />
