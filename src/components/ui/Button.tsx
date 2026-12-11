@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useRef, type ReactNode } from "react";
-import { m, useMotionValue, useSpring } from "motion/react";
 import { cn } from "@/lib/cn";
 
 type Variant = "primary" | "ghost" | "light" | "dark";
@@ -78,18 +77,17 @@ export function Button({
   ...rest
 }: ButtonProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const x = useSpring(useMotionValue(0), { stiffness: 220, damping: 18, mass: 0.4 });
-  const y = useSpring(useMotionValue(0), { stiffness: 220, damping: 18, mass: 0.4 });
-
+  // Magnetic pull: a CSS transform with an eased transition (no animation library).
   function onMove(e: React.PointerEvent) {
-    if (still || e.pointerType !== "mouse" || !ref.current) return;
-    const r = ref.current.getBoundingClientRect();
-    x.set(((e.clientX - r.left) / r.width - 0.5) * 14);
-    y.set(((e.clientY - r.top) / r.height - 0.5) * 12);
+    const el = ref.current;
+    if (still || e.pointerType !== "mouse" || !el) return;
+    const r = el.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width - 0.5) * 14;
+    const y = ((e.clientY - r.top) / r.height - 0.5) * 12;
+    el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
   }
   function onLeave() {
-    x.set(0);
-    y.set(0);
+    if (ref.current) ref.current.style.transform = "";
   }
 
   const classes = cn(
@@ -108,12 +106,11 @@ export function Button({
   );
 
   return (
-    <m.span
+    <span
       ref={ref}
-      style={{ x, y }}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      className={cn("inline-flex", className)}
+      className={cn("inline-flex transition-transform duration-500 ease-out-expo", className)}
     >
       {href ? (
         href.startsWith("/") || href.startsWith("#") ? (
@@ -136,7 +133,7 @@ export function Button({
           {content}
         </button>
       )}
-    </m.span>
+    </span>
   );
 }
 

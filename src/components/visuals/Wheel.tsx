@@ -1,23 +1,15 @@
-"use client";
-
 import { useId } from "react";
-import { m, type MotionValue, useTransform } from "motion/react";
 import { cn } from "@/lib/cn";
 
 type WheelProps = {
   className?: string;
-  /** Rotation in degrees. The caliper stays fixed, like on a real car. */
-  rotate?: MotionValue<number>;
   /** Light position (0–100 %) for the specular highlight. */
-  lightX?: MotionValue<number>;
-  lightY?: MotionValue<number>;
+  lightX?: number;
+  lightY?: number;
   spokes?: 5 | 6;
   /** Show the red brake caliper */
   caliper?: boolean;
-  /**
-   * Spin with a compositor-only CSS animation instead of `rotate`.
-   * Used on touch devices, where JS-driven rotation stutters while scrolling.
-   */
+  /** Spin slowly with a compositor-only CSS animation (the caliper stays fixed, like on a real car). */
   autoSpin?: boolean;
   /** Seconds per turn when `autoSpin` is on */
   spinSeconds?: number;
@@ -53,24 +45,12 @@ function caliperPath(rIn: number, rOut: number, start: number, end: number) {
   return `M ${ox1} ${oy1} A ${rOut} ${rOut} 0 0 1 ${ox2} ${oy2} Q ${polar(rOut - 6, end + 6).join(" ")} ${ix2} ${iy2} A ${rIn} ${rIn} 0 0 0 ${ix1} ${iy1} Q ${polar(rOut - 6, start - 6).join(" ")} ${ox1} ${oy1} Z`;
 }
 
-export function Wheel({ className, rotate, lightX, lightY, spokes = 5, caliper = true, autoSpin = false, spinSeconds = 60 }: WheelProps) {
+export function Wheel({ className, lightX = 30, lightY = 22, spokes = 5, caliper = true, autoSpin = false, spinSeconds = 60 }: WheelProps) {
   const uid = useId().replace(/[:«»]/g, "");
   const id = (name: string) => `${name}-${uid}`;
 
-  const fallbackX = useTransform(() => 30);
-  const fallbackY = useTransform(() => 22);
-  const lx = lightX ?? fallbackX;
-  const ly = lightY ?? fallbackY;
-  const specular = useTransform(
-    [lx, ly] as MotionValue<number>[],
-    ([x, y]: number[]) =>
-      `radial-gradient(circle at ${x}% ${y}%, rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.08) 28%, transparent 52%)`,
-  );
-  const rim = useTransform(
-    [lx, ly] as MotionValue<number>[],
-    ([x, y]: number[]) =>
-      `conic-gradient(from ${Math.atan2(y - 50, x - 50) * (180 / Math.PI) + 90}deg at 50% 50%, rgb(255 255 255 / 0.5), transparent 18%, transparent 82%, rgb(255 255 255 / 0.5))`,
-  );
+  const specular = `radial-gradient(circle at ${lightX}% ${lightY}%, rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.08) 28%, transparent 52%)`;
+  const rim = `conic-gradient(from ${Math.atan2(lightY - 50, lightX - 50) * (180 / Math.PI) + 90}deg at 50% 50%, rgb(255 255 255 / 0.5), transparent 18%, transparent 82%, rgb(255 255 255 / 0.5))`;
 
   const pairs = spokes;
   const step = 360 / pairs;
@@ -79,16 +59,16 @@ export function Wheel({ className, rotate, lightX, lightY, spokes = 5, caliper =
   const lugs = Array.from({ length: 5 }, (_, i) => polar(66, i * 72));
   const circumference = 2 * Math.PI * 432;
 
-  const spin = rotate && !autoSpin ? { rotate } : autoSpin ? { animationDuration: `${spinSeconds}s` } : undefined;
+  const spin = autoSpin ? { animationDuration: `${spinSeconds}s` } : undefined;
   const spinClass = cn(
-    "absolute inset-0 will-change-transform",
+    "absolute inset-0",
     autoSpin && "animate-[spin_60s_linear_infinite] motion-reduce:animate-none",
   );
 
   return (
     <div className={cn("relative aspect-square select-none", className)} aria-hidden="true">
       {/* BACK: tyre, barrel and brake disc */}
-      <m.div className={spinClass} style={spin}>
+      <div className={spinClass} style={spin}>
         <svg viewBox={`${-R} ${-R} ${R * 2} ${R * 2}`} className="h-full w-full">
           <defs>
             <radialGradient id={id("tyre")} r="0.5">
@@ -137,7 +117,7 @@ export function Wheel({ className, rotate, lightX, lightY, spokes = 5, caliper =
           <circle r={246} fill="none" stroke="#0c0d10" strokeWidth={11} strokeLinecap="round" strokeDasharray={`0 ${(2 * Math.PI * 246) / 30}`} />
           <circle r={150} fill="#202328" stroke="#0a0b0d" strokeWidth={6} />
         </svg>
-      </m.div>
+      </div>
 
       {/* STATIC: brake caliper */}
       {caliper && (
@@ -161,7 +141,7 @@ export function Wheel({ className, rotate, lightX, lightY, spokes = 5, caliper =
       )}
 
       {/* FRONT: spokes, rim lip and hub */}
-      <m.div className={spinClass} style={spin}>
+      <div className={spinClass} style={spin}>
         <svg viewBox={`${-R} ${-R} ${R * 2} ${R * 2}`} className="h-full w-full drop-shadow-[0_20px_30px_rgba(0,0,0,0.6)]">
           <defs>
             <linearGradient id={id("spoke")} x1="0" y1="0" x2="1" y2="0">
@@ -212,14 +192,14 @@ export function Wheel({ className, rotate, lightX, lightY, spokes = 5, caliper =
             <path d="M17 0.5h6l-3 7z" fill="currentColor" />
           </g>
         </svg>
-      </m.div>
+      </div>
 
       {/* LIGHT: specular highlight that follows the light source */}
-      <m.div
+      <div
         className="pointer-events-none absolute inset-[4%] rounded-full mix-blend-overlay"
         style={{ backgroundImage: specular }}
       />
-      <m.div
+      <div
         className="pointer-events-none absolute inset-0 rounded-full opacity-70 mix-blend-soft-light"
         style={{
           backgroundImage: rim,

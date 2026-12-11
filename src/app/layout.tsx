@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { MotionProvider } from "@/components/layout/MotionProvider";
+import { RevealFlag, RevealObserver } from "@/components/layout/RevealScript";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { FloatingCall } from "@/components/layout/FloatingCall";
@@ -52,8 +52,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="nl" className={`${poppins.variable} antialiased`}>
       <head>
-        {/* The Google Maps embed starts loading once the page itself has loaded;
-            resolve its hosts early without competing with critical requests. */}
+        <RevealFlag />
+        {/* The Google Maps embed loads on the first scroll or tap; resolve its
+            hosts early without competing with the page's own requests. */}
         <link rel="dns-prefetch" href="https://www.google.com" />
         <link rel="dns-prefetch" href="https://maps.gstatic.com" />
         <link rel="dns-prefetch" href="https://maps.googleapis.com" />
@@ -65,14 +66,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Naar de inhoud
         </a>
-        <MotionProvider>
-          <SmoothScroll />
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
-          <FloatingCall />
-        </MotionProvider>
+        <SmoothScroll />
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        <FloatingCall />
         <LocalBusinessJsonLd />
+        <RevealObserver />
       </body>
     </html>
   );

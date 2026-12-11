@@ -1,39 +1,23 @@
-"use client";
-
-import { useRef } from "react";
 import Image from "next/image";
-import { m, useScroll, useTransform } from "motion/react";
 import workshop from "../../../public/images/autobalans-werkplaats.jpg";
 import { Button } from "@/components/ui/Button";
 import { RevealLines } from "@/components/ui/Reveal";
 import { appointmentHref } from "@/content/site";
-import { TOUCH_QUERY, useMediaQuery } from "@/lib/useMediaQuery";
 
 const trust = ["Kwalitatieve autobanden", "Professionele wieluitlijning", "Persoonlijke service"];
 
 export function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  // Touch screens scroll on the compositor; scroll-linked JS transforms would
-  // lag behind there, so the hero stays static on touch devices.
-  const touch = useMediaQuery(TOUCH_QUERY);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-
-  // Parallax on scroll (desktop only)
-  const photoY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-  const textY = useTransform(scrollYProgress, [0, 1], ["0%", "-30%"]);
-  const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
-
+  // Parallax while scrolling past the hero is pure CSS (scroll-driven
+  // animations, see .parallax-* in globals.css): desktop pointers only.
   return (
     <section
-      ref={ref}
       aria-labelledby="hero-title"
       className="theme-dark grain relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink pt-[var(--header-h)]"
     >
       {/* Background photo: the Autobalans workshop */}
-      <m.div
+      <div
         aria-hidden="true"
-        style={touch ? undefined : { y: photoY }}
-        className="absolute inset-0 -z-20 lg:top-[var(--header-h)] lg:left-auto lg:w-[54%] lg:[mask-image:linear-gradient(90deg,transparent,#000_35%)] 3xl:w-[46%]"
+        className="parallax-hero-photo absolute inset-0 -z-20 lg:top-[var(--header-h)] lg:left-auto lg:w-[54%] lg:[mask-image:linear-gradient(90deg,transparent,#000_35%)] 3xl:w-[46%]"
       >
         <Image
           src={workshop}
@@ -46,7 +30,7 @@ export function Hero() {
           placeholder="blur"
           className="animate-[hero-zoom_2.4s_var(--ease-out-expo)_both] object-cover object-[62%_18%] lg:object-[50%_6%]"
         />
-      </m.div>
+      </div>
 
       {/* Darkening for legibility + brand lighting */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">
@@ -57,7 +41,7 @@ export function Hero() {
       </div>
 
 
-      <m.div style={touch ? undefined : { y: textY, opacity: fade }} className="container-wide relative flex flex-1 flex-col justify-center pt-10 pb-14 max-sm:pt-8 max-sm:pb-8 lg:py-16">
+      <div className="parallax-hero-text container-wide relative flex flex-1 flex-col justify-center pt-10 pb-14 max-sm:pt-8 max-sm:pb-8 lg:py-16">
         <div className="max-w-[min(100%,62rem)] max-sm:flex max-sm:flex-1 max-sm:flex-col max-sm:text-center 3xl:max-w-[80rem]">
           <h1 id="hero-title" className="max-sm:mt-auto">
             <span className="eyebrow animate-rise mb-7 flex items-center gap-3 max-sm:justify-center text-silver [animation-delay:0.15s]">
@@ -97,15 +81,10 @@ export function Hero() {
             </Button>
           </div>
         </div>
-      </m.div>
+      </div>
 
       {/* Trust bar */}
-      <m.div
-        className="relative border-t border-white/[0.08] bg-ink/40 backdrop-blur-md"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1.2, delay: 0.7 }}
-      >
+      <div className="relative animate-[fade-in_1.2s_ease-out_0.7s_both] border-t border-white/[0.08] bg-ink/40 backdrop-blur-md">
         <div className="container-wide flex items-stretch">
           <ul className="flex flex-1 flex-wrap gap-x-5 gap-y-2 py-4 max-sm:flex-col max-sm:items-center sm:grid sm:grid-cols-3 sm:gap-0 sm:py-0">
             {trust.map((item, i) => (
@@ -130,7 +109,7 @@ export function Hero() {
             </span>
           </a>
         </div>
-      </m.div>
+      </div>
     </section>
   );
 }

@@ -3,14 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AnimatePresence, m } from "motion/react";
 import { Logo } from "./Logo";
 import { Button } from "@/components/ui/Button";
 import { appointmentHref, business, callHref, navigation } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { getLenis } from "./SmoothScroll";
-
-const EASE = [0.16, 1, 0.3, 1] as const;
 
 export function Header() {
   const pathname = usePathname();
@@ -126,55 +123,41 @@ export function Header() {
         </div>
       </header>
 
-      <AnimatePresence>
-        {open && (
-          <m.div
-            id="mobile-menu"
-            className="theme-dark fixed inset-0 z-40 flex flex-col overflow-y-auto bg-ink lg:hidden"
-            initial={{ clipPath: "inset(0% 0% 100% 0%)" }}
-            animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
-            exit={{ clipPath: "inset(0% 0% 100% 0%)" }}
-            transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
-          >
-            <div className="tech-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
-            <nav aria-label="Mobiele navigatie" className="container-wide relative flex flex-1 flex-col justify-center pt-[var(--header-h)] pb-8">
-              <ul className="space-y-1">
-                {navigation.map((item, i) => (
-                  <li key={item.href} className="overflow-hidden">
-                    <m.div
-                      initial={{ y: "110%" }}
-                      animate={{ y: "0%" }}
-                      transition={{ duration: 0.9, delay: 0.25 + i * 0.06, ease: EASE }}
-                    >
-                      <Link
-                        href={item.href}
-                        aria-current={isActive(item.href) ? "page" : undefined}
-                        className="group flex items-baseline gap-4 py-2 font-display text-[clamp(2.1rem,9.4vw,4.5rem)] leading-none text-white aria-[current=page]:text-brand"
-                      >
-                        <span className="font-mono text-xs tracking-[0.2em] text-mist">0{i + 1}</span>
-                        {item.label}
-                      </Link>
-                    </m.div>
-                  </li>
-                ))}
-              </ul>
-              <m.div
-                className="mt-10 flex flex-col gap-6 border-t border-white/10 pt-8"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.6, ease: EASE }}
-              >
-                <Button href={appointmentHref} icon="phone" className="w-full sm:w-auto">
-                  Bel {business.phone ?? "voor een afspraak"}
-                </Button>
-                <div className="flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs tracking-[0.14em] text-silver uppercase">
-                  <Link href="/contact">Adres &amp; route</Link>
+      {/* Always in the page; opened and closed with CSS transitions (.menu-* in globals.css). */}
+      <div
+        id="mobile-menu"
+        data-open={open || undefined}
+        inert={!open}
+        className="menu-panel theme-dark fixed inset-0 z-40 flex flex-col overflow-y-auto bg-ink lg:hidden"
+      >
+        <div className="tech-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+        <nav aria-label="Mobiele navigatie" className="container-wide relative flex flex-1 flex-col justify-center pt-[var(--header-h)] pb-8">
+          <ul className="space-y-1">
+            {navigation.map((item, i) => (
+              <li key={item.href} className="overflow-hidden">
+                <div className="menu-item" style={{ "--menu-delay": `${0.25 + i * 0.06}s` } as React.CSSProperties}>
+                  <Link
+                    href={item.href}
+                    aria-current={isActive(item.href) ? "page" : undefined}
+                    className="group flex items-baseline gap-4 py-2 font-display text-[clamp(2.1rem,9.4vw,4.5rem)] leading-none text-white aria-[current=page]:text-brand"
+                  >
+                    <span className="font-mono text-xs tracking-[0.2em] text-mist">0{i + 1}</span>
+                    {item.label}
+                  </Link>
                 </div>
-              </m.div>
-            </nav>
-          </m.div>
-        )}
-      </AnimatePresence>
+              </li>
+            ))}
+          </ul>
+          <div className="menu-extra mt-10 flex flex-col gap-6 border-t border-white/10 pt-8">
+            <Button href={appointmentHref} icon="phone" className="w-full sm:w-auto">
+              Bel {business.phone ?? "voor een afspraak"}
+            </Button>
+            <div className="flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs tracking-[0.14em] text-silver uppercase">
+              <Link href="/contact">Adres &amp; route</Link>
+            </div>
+          </div>
+        </nav>
+      </div>
     </>
   );
 }

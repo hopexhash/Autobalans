@@ -1,22 +1,15 @@
-"use client";
-
-import { m, type Variants } from "motion/react";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-const EASE = [0.16, 1, 0.3, 1] as const;
+/*
+ * Scroll reveals in plain HTML + CSS. Elements carry `data-reveal`; one small
+ * script (see RevealScript) marks them `data-in` when they scroll into view,
+ * and the CSS in globals.css animates them. No React state or animation
+ * library is involved, so these render on the server and add nothing to
+ * hydration.
+ */
 
-const tags = {
-  h1: m.h1,
-  h2: m.h2,
-  h3: m.h3,
-  p: m.p,
-  span: m.span,
-  div: m.div,
-  li: m.li,
-} as const;
-
-type Tag = keyof typeof tags;
+type Tag = "h1" | "h2" | "h3" | "p" | "span" | "div" | "li";
 
 /**
  * Masked line-by-line text reveal. Pass each visual line as an array item;
@@ -37,52 +30,30 @@ export function RevealLines({
   className?: string;
   lineClassName?: string;
   delay?: number;
-  /** Animate on mount instead of when scrolled into view */
+  /** Animate on page load instead of when scrolled into view */
   immediate?: boolean;
 }) {
-  const parent: Variants = {
-    hidden: {},
-    show: { transition: { staggerChildren: 0.09, delayChildren: delay } },
-  };
-  const child: Variants = {
-    hidden: { y: "105%" },
-    show: { y: "0%", transition: { duration: 1.1, ease: EASE } },
-  };
-  if (immediate) {
-    // Above-the-fold headlines animate with pure CSS so they start on first
-    // paint, before hydration (better LCP).
-    const Plain = Tag;
-    return (
-      <Plain id={id} className={className}>
-        {lines.map((line, i) => (
-          <span key={i} className="-mb-[0.08em] block overflow-x-visible overflow-y-clip pb-[0.08em]">
-            <span
-              className={cn("block animate-[line-up_1.1s_var(--ease-out-expo)_both]", lineClassName)}
-              style={{ animationDelay: `${delay + i * 0.09}s` }}
-            >
-              {line}{" "}
-            </span>
-          </span>
-        ))}
-      </Plain>
-    );
-  }
-
-  const MotionTag = tags[Tag] as typeof m.div;
-  const trigger = immediate
-    ? { animate: "show" }
-    : { whileInView: "show", viewport: { once: true, margin: "0px 0px -12% 0px" } };
-
   return (
-    <MotionTag id={id} className={className} variants={parent} initial="hidden" {...trigger}>
+    <Tag id={id} className={className} {...(immediate ? {} : { "data-reveal": "lines" })}>
       {lines.map((line, i) => (
         <span key={i} className="-mb-[0.08em] block overflow-x-visible overflow-y-clip pb-[0.08em]">
-          <m.span className={cn("block", lineClassName)} variants={child}>
+          <span
+            className={cn(
+              "block",
+              immediate ? "animate-[line-up_1.1s_var(--ease-out-expo)_both]" : "reveal-line",
+              lineClassName,
+            )}
+            style={
+              immediate
+                ? { animationDelay: `${delay + i * 0.09}s` }
+                : ({ "--reveal-delay": `${delay + i * 0.09}s` } as CSSProperties)
+            }
+          >
             {line}{" "}
-          </m.span>
+          </span>
         </span>
       ))}
-    </MotionTag>
+    </Tag>
   );
 }
 
@@ -102,31 +73,14 @@ export function FadeIn({
   duration?: number;
   as?: Tag;
 }) {
-  const MotionTag = tags[Tag] as typeof m.div;
+  const style = {
+    "--reveal-y": `${y}px`,
+    "--reveal-delay": `${delay}s`,
+    "--reveal-duration": `${duration}s`,
+  } as CSSProperties;
   return (
-    <MotionTag
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ duration, delay, ease: EASE }}
-    >
+    <Tag data-reveal="fade" className={className} style={style}>
       {children}
-    </MotionTag>
-  );
-}
-
-/** Image/visual mask wipe from bottom to top. */
-export function MaskReveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
-  return (
-    <m.div
-      className={className}
-      initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
-      whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ duration: 1.3, delay, ease: [0.76, 0, 0.24, 1] }}
-    >
-      {children}
-    </m.div>
+    </Tag>
   );
 }
