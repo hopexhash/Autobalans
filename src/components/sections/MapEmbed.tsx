@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { fullAddress } from "@/content/site";
 import { Placeholder } from "@/components/ui/Placeholder";
+import { RouteChooser } from "@/components/ui/RouteChooser";
 
 /**
  * Google Maps embed. The map brings around 1 MB of Google scripts that keep
@@ -78,14 +79,12 @@ export function MapEmbed() {
           referrerPolicy="no-referrer-when-downgrade"
         />
       )}
-      <a
-        href={`https://www.google.com/maps/search/?api=1&query=${q}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="absolute top-4 right-4 rounded-full bg-ink/80 px-4 py-2 font-mono text-[0.65rem] tracking-[0.16em] text-white uppercase backdrop-blur hover:bg-red"
+      <RouteChooser
+        variant="plain"
+        className="absolute top-4 right-4 rounded-full bg-ink/80 px-4 py-2 font-mono text-[0.65rem] tracking-[0.16em] text-white uppercase backdrop-blur transition-transform hover:bg-red active:scale-95"
       >
         Routebeschrijving ↗
-      </a>
+      </RouteChooser>
     </div>
   );
 }

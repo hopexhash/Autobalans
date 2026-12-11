@@ -42,7 +42,7 @@ export function RouteChooser({
   className,
   children,
 }: {
-  variant?: "address" | "button";
+  variant?: "address" | "button" | "plain";
   className?: string;
   children?: ReactNode;
 }) {
@@ -82,6 +82,10 @@ export function RouteChooser({
         <Button variant="ghost" onClick={open} className={className}>
           {children ?? "Plan uw route"}
         </Button>
+      ) : variant === "plain" ? (
+        <button type="button" onClick={open} aria-haspopup="dialog" className={className}>
+          {children}
+        </button>
       ) : (
         <button
           type="button"
@@ -93,6 +97,9 @@ export function RouteChooser({
           )}
         >
           <span>{children ?? fullAddress}</span>
+          <span className="mt-[0.2em] shrink-0 opacity-60 transition-opacity group-hover:opacity-100">
+            <PinIcon />
+          </span>
           <span className="sr-only"> (route plannen)</span>
         </button>
       )}
