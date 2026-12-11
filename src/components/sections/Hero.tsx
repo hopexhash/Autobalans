@@ -105,7 +105,7 @@ export function Hero() {
         className="relative border-t border-white/[0.08] bg-ink/40 backdrop-blur-md"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1.2, delay: 1.3 }}
+        transition={{ duration: 1.2, delay: 0.7 }}
       >
         <div className="container-wide flex items-stretch">
           <ul className="flex flex-1 flex-wrap gap-x-5 gap-y-2 py-4 max-sm:flex-col max-sm:items-center sm:grid sm:grid-cols-3 sm:gap-0 sm:py-0">

@@ -310,7 +310,7 @@ body {
   }
 }
 .splash {
-  animation: splash-out 0.5s var(--ease-in-out-quart) 1.3s forwards;
+  animation: splash-out 0.35s var(--ease-in-out-quart) 0.6s forwards;
 }
 /* While the opening screen covers the homepage, the headline's line-up
    animation would play unseen underneath it. Paint the headline in place
@@ -319,7 +319,7 @@ body:has(.splash) .hero-line {
   animation: none;
 }
 .splash-logo {
-  animation: splash-logo-in 0.7s var(--ease-out-expo) 0.1s both;
+  animation: splash-logo-in 0.5s var(--ease-out-expo) 0.05s both;
 }
 
 @media (prefers-reduced-motion: reduce) {
