@@ -86,9 +86,6 @@ export function Footer() {
             <Link href="/privacyverklaring" className="hover:text-white">
               Privacyverklaring
             </Link>
-            <Link href="/sitemap.xml" className="hover:text-white" prefetch={false}>
-              Sitemap
-            </Link>
           </div>
         </div>
       </div>
