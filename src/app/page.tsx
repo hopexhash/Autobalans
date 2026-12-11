@@ -11,8 +11,8 @@ export const metadata: Metadata = {
     "Autobanden kopen of vervangen en uw auto laten uitlijnen bij Autobalans. Zomer-, winter- en all-seasonbanden, nauwkeurige wieluitlijning en persoonlijk advies.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Autobalans — Autobanden & wieluitlijning in Amsterdam",
-    description: "Kwalitatieve autobanden en nauwkeurige wieluitlijning. Alles voor optimale grip, controle en rijcomfort.",
+    title: "Autobalans — Autobanden vervangen & uitlijnen in Amsterdam",
+    description: "Autobanden kopen, autobanden vervangen en uitlijnen. Alles voor optimale grip, controle en rijcomfort.",
     url: "/",
     images: [ogImage],
   },

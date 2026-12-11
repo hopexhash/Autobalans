@@ -44,8 +44,8 @@ export function Hero() {
       <div className="parallax-hero-text container-wide relative flex flex-1 flex-col justify-center pt-10 pb-14 max-sm:pt-8 max-sm:pb-8 lg:py-16">
         <div className="max-w-[min(100%,62rem)] max-sm:flex max-sm:flex-1 max-sm:flex-col max-sm:text-center 3xl:max-w-[80rem]">
           <h1 id="hero-title" className="max-sm:mt-auto">
-            <span className="eyebrow animate-rise mb-7 flex items-center gap-3 max-sm:justify-center text-silver [animation-delay:0.15s]">
-              Autobanden &amp; professioneel uitlijnen
+            <span className="eyebrow animate-rise mb-7 max-[374px]:tracking-[0.2em] flex items-center gap-3 max-sm:justify-center text-silver [animation-delay:0.15s]">
+              Autobanden vervangen &amp; uitlijnen
             </span>
             <RevealLines
               as="span"

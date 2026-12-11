@@ -9,7 +9,7 @@ import { TextLink } from "@/components/ui/Button";
 import pand from "../../../public/images/autobalans-pand.jpg";
 
 const description =
-  "Maak kennis met Autobalans: uw partner voor kwalitatieve autobanden en professionele wieluitlijning, met persoonlijke service en aandacht voor iedere auto.";
+  "Maak kennis met Autobalans: uw partner voor autobanden kopen, autobanden vervangen en uitlijnen, met persoonlijke service en aandacht voor iedere auto.";
 
 export const metadata: Metadata = {
   title: "Over Autobalans",
@@ -28,7 +28,7 @@ export default function OverOnsPage() {
           "Autobalans.",
           "Uw partner voor",
           <span key="l3" className="text-red">
-            banden en uitlijning.
+            banden vervangen & uitlijnen.
           </span>,
         ]}
         intro={

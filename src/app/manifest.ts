@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Autobalans — Autobanden & wieluitlijning",
+    name: "Autobalans — Autobanden vervangen & uitlijnen",
     short_name: "Autobalans",
     start_url: "/",
     display: "standalone",

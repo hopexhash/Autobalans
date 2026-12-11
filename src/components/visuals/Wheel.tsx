@@ -16,7 +16,7 @@ type WheelProps = {
 };
 
 const R = 500;
-const SIDEWALL_TEXT = "AUTOBALANS — AUTOBANDEN & WIELUITLIJNING — ";
+const SIDEWALL_TEXT = "AUTOBALANS — AUTOBANDEN VERVANGEN & UITLIJNEN — ";
 const TREAD_GAP = (2 * Math.PI * (R - 9)) / 96 - 10;
 
 function polar(r: number, deg: number) {
