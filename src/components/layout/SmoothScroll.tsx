@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import type Lenis from "lenis";
 import { usePathname } from "next/navigation";
 import { TOUCH_QUERY } from "@/lib/useMediaQuery";
@@ -61,8 +61,14 @@ export function SmoothScroll() {
     };
   }, []);
 
-  // Start every new page at the top (or at its hash target).
+  // Start every newly navigated page at the top (or at its hash target). The
+  // first page load is left to the browser, so a refresh keeps its position.
+  const firstRender = useRef(true);
   useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
     const hash = window.location.hash;
     if (hash) {
       const el = document.querySelector(hash);
