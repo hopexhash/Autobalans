@@ -16,11 +16,14 @@
   --color-paper: #0f1114;
   --color-white: #0b0c0f;
   --color-snow: #ffffff;
-  /* Accent: the red of the Autobalans sign on the garage door.
+  /* "red" is the accent token (the design started red). It is
+     monochrome: black on the light theme, white inside theme-dark.
      "on-red" is the text colour that sits on top of it. */
-  --color-red: #d92a3c;
-  --color-red-deep: #b01f2f;
+  --color-red: #0b0c0f;
+  --color-red-deep: #2e3238;
   --color-on-red: #ffffff;
+  /* The real red of the garage-door sign. Only used for the active menu item. */
+  --color-brand: #d92a3c;
 
   /* One typeface everywhere. "mono" is kept as the token for the small
      uppercase labels, but it is Poppins too. */
@@ -52,9 +55,9 @@
   --color-mist: #8c929b;
   --color-paper: #eef0f2;
   --color-white: #ffffff;
-  --color-red: #d92a3c;
-  --color-red-deep: #b01f2f;
-  --color-on-red: #ffffff;
+  --color-red: #ffffff;
+  --color-red-deep: #d5d8dd;
+  --color-on-red: #0b0c0f;
   color: var(--color-paper);
 }
 

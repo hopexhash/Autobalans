@@ -56,7 +56,7 @@ export function Header() {
                   <Link
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
-                    className="group relative block px-2.5 py-3 font-mono text-[0.72rem] font-medium tracking-[0.14em] whitespace-nowrap uppercase text-silver xl:px-4 xl:tracking-[0.2em] transition-colors hover:text-white aria-[current=page]:text-white"
+                    className="group relative block px-2.5 py-3 font-mono text-[0.72rem] font-medium tracking-[0.14em] whitespace-nowrap uppercase text-silver xl:px-4 xl:tracking-[0.2em] transition-colors hover:text-white aria-[current=page]:text-brand"
                   >
                     <span className="relative block overflow-hidden">
                       <span className="block transition-transform duration-500 ease-out-expo group-hover:-translate-y-full">
@@ -72,7 +72,7 @@ export function Header() {
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "absolute bottom-0 left-1/2 h-[3px] w-[3px] -translate-x-1/2 rounded-full bg-red transition-opacity",
+                        "absolute bottom-0 left-1/2 h-[3px] w-[3px] -translate-x-1/2 rounded-full bg-brand transition-opacity",
                         isActive(item.href) ? "opacity-100" : "opacity-0",
                       )}
                     />
@@ -149,7 +149,7 @@ export function Header() {
                       <Link
                         href={item.href}
                         aria-current={isActive(item.href) ? "page" : undefined}
-                        className="group flex items-baseline gap-4 py-2 font-display text-[clamp(2.1rem,9.4vw,4.5rem)] leading-none text-white aria-[current=page]:text-red"
+                        className="group flex items-baseline gap-4 py-2 font-display text-[clamp(2.1rem,9.4vw,4.5rem)] leading-none text-white aria-[current=page]:text-brand"
                       >
                         <span className="font-mono text-xs tracking-[0.2em] text-mist">0{i + 1}</span>
                         {item.label}
