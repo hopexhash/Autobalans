@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { Logo } from "./Logo";
 import { Button } from "@/components/ui/Button";
 import { appointmentHref, business, callHref, navigation } from "@/content/site";
@@ -14,12 +14,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 export function Header() {
   const pathname = usePathname();
-  const { scrollY } = useScroll();
-  const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
-
-  // The header is always visible (sticky); it only turns solid once the page scrolls.
-  useMotionValueEvent(scrollY, "change", (y) => setSolid(y > 40));
 
   // Close the menu when navigating.
   const [lastPath, setLastPath] = useState(pathname);
@@ -47,12 +42,7 @@ export function Header() {
   return (
     <>
       <header
-        className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,border-color] duration-500",
-          solid && !open
-            ? "border-b border-white/[0.06] bg-ink/75 backdrop-blur-xl"
-            : "border-b border-transparent bg-transparent",
-        )}
+        className="theme-dark fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-ink"
       >
         <div className="container-wide flex h-[var(--header-h)] items-center justify-between gap-6">
           <Link href="/" className="relative z-10">
@@ -140,7 +130,7 @@ export function Header() {
         {open && (
           <motion.div
             id="mobile-menu"
-            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-ink lg:hidden"
+            className="theme-dark fixed inset-0 z-40 flex flex-col overflow-y-auto bg-ink lg:hidden"
             initial={{ clipPath: "inset(0% 0% 100% 0%)" }}
             animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
             exit={{ clipPath: "inset(0% 0% 100% 0%)" }}

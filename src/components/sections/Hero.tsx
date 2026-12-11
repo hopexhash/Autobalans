@@ -52,13 +52,8 @@ export function Hero() {
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-ink/35 lg:bg-ink/15" />
         <div className="absolute inset-0 bg-gradient-to-b from-ink/60 via-ink/45 to-ink lg:bg-[linear-gradient(90deg,var(--color-ink)_44%,rgb(255_255_255/0.72)_58%,rgb(255_255_255/0.2)_80%,rgb(255_255_255/0.05))] 3xl:bg-[linear-gradient(90deg,var(--color-ink)_52%,rgb(255_255_255/0.7)_64%,rgb(255_255_255/0.15)_85%,rgb(255_255_255/0.05))]" />
-        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/70 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink via-ink/60 to-transparent" />
         <div className="tech-grid absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_70%_70%_at_30%_45%,#000,transparent_75%)]" />
-        {/* Alignment laser */}
-        <div className="absolute inset-x-0 top-[62%] h-px max-lg:hidden">
-          <div className="h-px w-full animate-[laser-sweep_9s_var(--ease-in-out-quart)_infinite] bg-gradient-to-r from-transparent via-red to-transparent shadow-[0_0_18px_2px_rgb(255_31_46/0.65)]" />
-        </div>
       </div>
 
 
