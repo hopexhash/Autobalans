@@ -4,6 +4,7 @@ import { MotionConfig } from "motion/react";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { FloatingCall } from "@/components/layout/FloatingCall";
+import { Splash } from "@/components/layout/Splash";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { LocalBusinessJsonLd } from "@/components/seo/JsonLd";
@@ -44,14 +45,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
-  colorScheme: "dark",
+  themeColor: "#060709",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="nl" className={`${poppins.variable} antialiased`}>
+    <html lang="nl" className={`${poppins.variable} antialiased`} suppressHydrationWarning>
       <body>
+        <Splash />
         <a
           href="#main"
           className="fixed top-3 left-3 z-[100] -translate-y-24 bg-red px-4 py-3 font-mono text-xs tracking-widest text-white uppercase focus:translate-y-0"
