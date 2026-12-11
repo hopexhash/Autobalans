@@ -83,7 +83,7 @@ export function Hero() {
             />
           </h1>
 
-          <p className="animate-rise mt-6 max-w-[30rem] font-clean text-[1.0625rem] leading-relaxed font-normal tracking-[-0.005em] text-silver [animation-delay:0.7s] md:mt-8 md:text-xl">
+          <p className="animate-rise mt-6 max-w-[30rem] font-sans text-[1.0625rem] leading-relaxed font-normal text-silver [animation-delay:0.7s] md:mt-8 md:text-xl">
             Van hoogwaardige autobanden tot nauwkeurige wieluitlijning. Alles voor optimale grip, controle en
             rijcomfort.
           </p>

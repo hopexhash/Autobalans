@@ -10,7 +10,7 @@ import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { LocalBusinessJsonLd } from "@/components/seo/JsonLd";
 import { ogImage, siteUrl } from "@/content/site";
 
-// Poppins for headings, body and labels; Inter for the hero intro line.
+// Poppins is the site's only typeface (headings, body and labels).
 const poppins = localFont({
   src: [
     { path: "../fonts/poppins-400.woff2", weight: "400", style: "normal" },
@@ -20,13 +20,6 @@ const poppins = localFont({
     { path: "../fonts/poppins-800.woff2", weight: "800", style: "normal" },
   ],
   variable: "--font-poppins",
-  display: "swap",
-});
-
-const inter = localFont({
-  src: "../fonts/inter-var.woff2",
-  weight: "100 900",
-  variable: "--font-inter",
   display: "swap",
 });
 
@@ -58,7 +51,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="nl" className={`${poppins.variable} ${inter.variable} antialiased`}>
+    <html lang="nl" className={`${poppins.variable} antialiased`}>
       <head>
         {/* Warm up the Google Maps embed so the map is ready before it is scrolled to */}
         <link rel="preconnect" href="https://www.google.com" />
