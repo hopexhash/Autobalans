@@ -25,7 +25,7 @@ const poppins = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Autobalans | Autobanden & wieluitlijning – Precisie in beweging",
+    default: "Autobalans | Autobanden & wieluitlijning in Amsterdam",
     template: "%s | Autobalans",
   },
   description:

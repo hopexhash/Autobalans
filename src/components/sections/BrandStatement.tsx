@@ -57,7 +57,7 @@ export function BrandStatement() {
             "de weg raakt.",
           ]}
         />
-        <p className="eyebrow mt-10 text-silver">Autobalans — Precisie in beweging</p>
+        <p className="eyebrow mt-10 text-silver">Autobalans — Autobanden &amp; wieluitlijning</p>
       </motion.div>
     </section>
   );

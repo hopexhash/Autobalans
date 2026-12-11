@@ -2,7 +2,7 @@ import { cn } from "@/lib/cn";
 
 /**
  * Autobalans brand mark: a wheel with a level "balance" axis and a red
- * calibration notch at twelve o'clock — precision in motion.
+ * calibration notch at twelve o'clock.
  */
 export function LogoMark({ className }: { className?: string }) {
   return (
@@ -19,11 +19,9 @@ export function LogoMark({ className }: { className?: string }) {
 export function Logo({
   className,
   showMark = true,
-  showTagline = true,
 }: {
   className?: string;
   showMark?: boolean;
-  showTagline?: boolean;
 }) {
   return (
     <span className={cn("inline-flex items-center gap-3 text-white", className)}>
@@ -32,11 +30,6 @@ export function Logo({
         <span className="font-display text-[1.3rem] tracking-[0.04em] max-[374px]:text-[1.1rem]">
           Auto<span className="text-red">balans</span>
         </span>
-        {showTagline && (
-          <span className="mt-1 font-mono text-[0.5rem] tracking-[0.42em] whitespace-nowrap text-mist uppercase md:text-[0.55rem]">
-            Precisie in beweging
-          </span>
-        )}
       </span>
     </span>
   );

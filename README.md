@@ -1,4 +1,4 @@
-# Autobalans — Precisie in beweging
+# Autobalans
 
 Website for **Autobalans**: autobanden (car tyres) and wieluitlijning (wheel alignment).
 Built with Next.js 16 (App Router, Cache Components), React 19, Tailwind CSS 4 and Motion.
