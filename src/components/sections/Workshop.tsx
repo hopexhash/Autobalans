@@ -9,14 +9,12 @@ import uitlijn from "../../../public/images/autobalans-uitlijncomputer.jpg";
 function Photo({
   src,
   alt,
-  index,
   caption,
   sizes,
   className,
 }: {
   src: StaticImageData;
   alt: string;
-  index: string;
   caption: string;
   sizes: string;
   className?: string;
@@ -33,9 +31,7 @@ function Photo({
           className="h-full w-full object-cover transition-transform duration-[1.6s] ease-out-expo group-hover:scale-[1.04]"
         />
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/75 to-transparent" />
-        <figcaption className="absolute bottom-0 left-0 flex items-center gap-3 p-5 md:p-6">
-          <span className="eyebrow text-red">{index}</span>
-          <span className="h-px w-6 bg-snow/60" aria-hidden="true" />
+        <figcaption className="absolute bottom-0 left-0 p-5 md:p-6">
           <span className="eyebrow text-snow">{caption}</span>
         </figcaption>
       </FadeIn>
@@ -75,7 +71,6 @@ export function Workshop() {
           <Photo
             src={pand}
             alt="Het pand van Autobalans aan de Heining 85 in Amsterdam, met de open werkplaatsdeur en een vlag met 'Banden'"
-            index="01"
             caption="Het pand"
             sizes="(min-width: 768px) 33vw, 100vw"
             className="aspect-[4/3]"
@@ -83,7 +78,6 @@ export function Workshop() {
           <Photo
             src={uitlijn}
             alt="Uitlijncomputer in de werkplaats van Autobalans"
-            index="02"
             caption="Wieluitlijning"
             sizes="(min-width: 768px) 33vw, 100vw"
             className="aspect-[4/3]"
@@ -91,7 +85,6 @@ export function Workshop() {
           <Photo
             src={opslag}
             alt="Bandenopslag van Autobalans: nieuwe banden op de bovenverdieping en stellingen met banden eronder"
-            index="03"
             caption="Bandenopslag"
             sizes="(min-width: 768px) 33vw, 100vw"
             className="aspect-[4/3]"
