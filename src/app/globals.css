@@ -324,9 +324,6 @@ body {
   transform-origin: left;
   animation: splash-line-grow 0.8s var(--ease-in-out-quart) 0.35s both;
 }
-html[data-splash="seen"] .splash {
-  display: none;
-}
 
 @media (prefers-reduced-motion: reduce) {
   *,
