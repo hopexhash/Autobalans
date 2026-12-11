@@ -14,8 +14,8 @@ export function LogoWordmark({ className }: { className?: string }) {
 export function Logo({ className }: { className?: string }) {
   return (
     <span className={cn("relative inline-flex pr-3", className ?? "text-white")}>
-      <LogoWordmark className="h-[18px] max-[374px]:h-[15px]" />
-      <span aria-hidden="true" className="absolute -top-1.5 right-0 font-sans text-[0.6rem] leading-none font-semibold">
+      <LogoWordmark className="h-[18px] max-[374px]:h-[15px] lg:h-[22px] 2xl:h-6" />
+      <span aria-hidden="true" className="absolute -top-1.5 right-0 font-sans text-[0.6rem] lg:text-[0.7rem] leading-none font-semibold">
         ©
       </span>
       <span className="sr-only">Autobalans</span>

@@ -41,6 +41,29 @@
   --gutter: clamp(1.25rem, 4vw, 5rem);
   --header-h: 76px;
   color-scheme: light;
+  @media (width >= 1024px) {
+    --header-h: 92px;
+  }
+}
+
+/* Route chooser sheet: slides up on phones, fades in when centred. */
+.route-sheet[open] {
+  animation: route-in 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.route-sheet[open]::backdrop {
+  animation: fade-in 0.3s ease-out;
+}
+@keyframes route-in {
+  from {
+    transform: translate3d(0, 24px, 0);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-sheet[open],
+  .route-sheet[open]::backdrop {
+    animation: none;
+  }
 }
 
 /* Original dark palette, for sections that stay dark (footer, red band, road scene) */

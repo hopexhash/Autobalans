@@ -1,4 +1,5 @@
 import { Placeholder } from "@/components/ui/Placeholder";
+import { RouteChooser } from "@/components/ui/RouteChooser";
 import { business, fullAddress } from "@/content/site";
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
@@ -14,7 +15,7 @@ export function ContactDetails() {
   return (
     <dl id="contactgegevens" className="scroll-mt-28 border-t border-white/10">
       <Row label="Adres">
-        {fullAddress ? <address className="not-italic">{fullAddress}</address> : <Placeholder>Bedrijfsadres volgt</Placeholder>}
+        {fullAddress ? <address className="not-italic"><RouteChooser /></address> : <Placeholder>Bedrijfsadres volgt</Placeholder>}
       </Row>
       <Row label="Openingstijden">
         {business.openingHours ? (

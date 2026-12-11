@@ -1,3 +1,4 @@
+import { RouteChooser } from "@/components/ui/RouteChooser";
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { CurrentYear } from "./CurrentYear";
@@ -44,7 +45,7 @@ export function Footer() {
         <div className="xl:col-span-3">
           <h2 className="eyebrow mb-6 text-white">Contact</h2>
           <address className="space-y-3 text-[0.95rem] not-italic text-silver">
-            <p>{fullAddress ?? <Placeholder>Adres volgt</Placeholder>}</p>
+            <div>{fullAddress ? <RouteChooser className="hover:text-white" /> : <Placeholder>Adres volgt</Placeholder>}</div>
             <p>
               {business.phoneE164 ? (
                 <a href={`tel:${business.phoneE164}`} className="hover:text-red">

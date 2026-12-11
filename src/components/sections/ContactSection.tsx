@@ -3,7 +3,8 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { FadeIn, RevealLines } from "@/components/ui/Reveal";
 import { ContactDetails } from "./ContactDetails";
 import { MapEmbed } from "./MapEmbed";
-import { business, callHref, directionsHref } from "@/content/site";
+import { RouteChooser } from "@/components/ui/RouteChooser";
+import { business, callHref } from "@/content/site";
 
 /** Contact: Autobalans is reached by phone only (no e-mail, no contact form). */
 export function ContactSection({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) {
@@ -42,11 +43,7 @@ export function ContactSection({ headingLevel = "h2" }: { headingLevel?: "h1" | 
                 Bel voor een afspraak
               </Button>
             )}
-            {directionsHref && (
-              <Button href={directionsHref} variant="ghost">
-                Plan uw route
-              </Button>
-            )}
+            <RouteChooser variant="button" />
           </FadeIn>
           <div className="mt-12">
             <ContactDetails />

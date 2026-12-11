@@ -53,7 +53,7 @@ export function Header() {
                   <Link
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
-                    className="group relative block px-2.5 py-3 font-mono text-[0.72rem] font-medium tracking-[0.14em] whitespace-nowrap uppercase text-silver xl:px-4 xl:tracking-[0.2em] transition-colors hover:text-white aria-[current=page]:text-brand"
+                    className="group relative block px-2.5 py-3 font-mono text-[0.72rem] font-medium tracking-[0.14em] xl:text-[0.8rem] whitespace-nowrap uppercase text-silver xl:px-4 xl:tracking-[0.2em] transition-colors hover:text-white aria-[current=page]:text-brand"
                   >
                     <span className="relative block overflow-hidden">
                       <span className="block transition-transform duration-500 ease-out-expo group-hover:-translate-y-full">
