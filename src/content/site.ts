@@ -50,7 +50,7 @@ export const business: BusinessInfo = {
     "Autobalans is gespecialiseerd in kwalitatieve autobanden en professionele wieluitlijning. Persoonlijk advies, nauwkeurig vakwerk en aandacht voor iedere auto.",
   // Source: Google Bedrijfsprofiel (address) and multiple business
   // directories plus the company's own Marktplaats ad (phone), Dec 2026.
-  phone: "06 22 37 34 47",
+  phone: "+31 6 22 37 34 47",
   phoneE164: "+31622373447",
   address: {
     street: "Heining 85",
