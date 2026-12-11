@@ -23,6 +23,8 @@
   --color-red-deep: #2e3238;
   --color-on-red: #ffffff;
   /* The real red of the garage-door sign. Only used for the active menu item. */
+  --color-logo: #e8383c; /* red of the Autobalans sign on the building */
+  --color-logo-deep: #c4242b;
   --color-brand: #e03a4c; /* garage-door red, a touch lighter for legible text on black (WCAG AA) */
 
   /* One typeface everywhere. "mono" is kept as the token for the small

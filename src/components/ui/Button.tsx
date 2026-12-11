@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-type Variant = "primary" | "ghost" | "light" | "dark";
+type Variant = "primary" | "ghost" | "light" | "dark" | "logo";
 
 type ButtonProps = {
   href?: string;
@@ -25,6 +25,7 @@ const variants: Record<Variant, string> = {
   ghost: "text-white ring-1 ring-inset ring-white/25 before:bg-white hover:text-ink hover:ring-white",
   light: "bg-white text-ink before:bg-red-deep",
   dark: "bg-ink text-white before:bg-red hover:text-on-red",
+  logo: "bg-logo text-snow before:bg-logo-deep shadow-[0_10px_30px_-12px_rgb(232_56_60/0.6)]",
 };
 
 function Icon({ name }: { name: ButtonProps["icon"] }) {

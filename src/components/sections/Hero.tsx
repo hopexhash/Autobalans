@@ -69,7 +69,7 @@ export function Hero() {
           </p>
 
           <div className="animate-rise mt-10 flex flex-col gap-3 max-sm:mt-8 [animation-delay:0.85s] sm:flex-row sm:flex-wrap sm:gap-4">
-            <Button href={appointmentHref} icon="arrow">
+            <Button href={appointmentHref} icon="arrow" variant="logo">
               Bel direct voor een afspraak
             </Button>
             <Button href="#contact" variant="ghost">
