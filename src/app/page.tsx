@@ -3,6 +3,7 @@ import { ogImage } from "@/content/site";
 import { Hero } from "@/components/sections/Hero";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { Workshop } from "@/components/sections/Workshop";
+import { KentekenCheck } from "@/components/sections/KentekenCheck";
 
 export const metadata: Metadata = {
   title: { absolute: "Autobalans | Autobanden kopen & auto uitlijnen in Amsterdam" },
@@ -21,6 +22,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <KentekenCheck />
       <Workshop />
       <ContactSection />
     </>

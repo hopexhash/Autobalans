@@ -4,6 +4,7 @@ import Link from "next/link";
 import { PageHero } from "@/components/sections/PageHero";
 import { InfoGrid } from "@/components/sections/InfoGrid";
 import { TyreRange } from "@/components/sections/TyreRange";
+import { KentekenCheck } from "@/components/sections/KentekenCheck";
 import { Process } from "@/components/sections/Process";
 import { Faq, type FaqItem } from "@/components/sections/Faq";
 import { CtaBand } from "@/components/sections/CtaBand";
@@ -79,6 +80,8 @@ export default function AutobandenPage() {
           </Button>
         </div>
       </PageHero>
+
+      <KentekenCheck />
 
       <InfoGrid
         id="waarom"

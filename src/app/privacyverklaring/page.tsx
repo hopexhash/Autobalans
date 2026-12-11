@@ -55,6 +55,11 @@ export default function PrivacyPage() {
           en de knop &lsquo;Plan uw route&rsquo; opent Google Maps. Wanneer de kaart wordt getoond of u Google Maps
           opent, worden gegevens (zoals uw IP-adres) met Google gedeeld.
         </p>
+        <p>
+          Gebruikt u de kenteken-check, dan wordt het kenteken dat u invult vanuit uw browser opgezocht in de openbare
+          voertuiggegevens van de RDW (opendata.rdw.nl). Daarbij ziet de RDW uw IP-adres. Wij slaan het kenteken niet
+          op.
+        </p>
 
         <H2>Bewaartermijn</H2>
         <p>
