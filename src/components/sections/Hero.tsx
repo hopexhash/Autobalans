@@ -72,7 +72,6 @@ export function Hero() {
               immediate
               delay={0.25}
               className="block font-display text-hero"
-              lineClassName="hero-line"
               lines={[
                 <span key="b" className="text-red">
                   Perfect in
