@@ -55,7 +55,8 @@
 }
 
 html {
-  background: var(--color-ink);
+  /* Dark, so iOS overscroll above the black header / below the black footer matches */
+  background: #060709;
   -webkit-text-size-adjust: 100%;
 }
 

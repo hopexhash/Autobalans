@@ -25,7 +25,7 @@ export function FloatingCall() {
   return (
     <>
       {/* Keeps the floating button from covering the end of the footer */}
-      <div aria-hidden="true" className="h-24 bg-night lg:hidden" />
+      <div aria-hidden="true" className="theme-dark h-24 bg-night lg:hidden" />
       <a
         href={callHref}
         aria-label={`Bel Autobalans: ${business.phone}`}
