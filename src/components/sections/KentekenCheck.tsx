@@ -165,7 +165,7 @@ export function KentekenCheck() {
         </div>
 
         <FadeIn delay={0.15} className="min-w-0 lg:col-span-7">
-          <form onSubmit={onSubmit} noValidate className="flex max-w-[20rem] flex-col gap-3 sm:max-w-xl sm:flex-row">
+          <form onSubmit={onSubmit} noValidate className="mx-auto flex max-w-[20rem] flex-col gap-3 sm:max-w-xl sm:flex-row lg:mx-0">
             <label htmlFor={inputId} className="sr-only">
               Kenteken
             </label>
