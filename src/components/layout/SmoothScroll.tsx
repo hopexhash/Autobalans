@@ -17,8 +17,7 @@ function headerOffset() {
 
 /**
  * Scroll to an in-page anchor such as "#contact", below the fixed header.
- * Works on every tap, also when the URL already ends in that hash (a plain
- * hash link does nothing then).
+ * Works on every tap and leaves the URL unchanged.
  */
 export function scrollToHash(hash: string) {
   const el = document.querySelector<HTMLElement>(hash);
@@ -30,7 +29,11 @@ export function scrollToHash(hash: string) {
     const top = el.getBoundingClientRect().top + window.scrollY - headerOffset();
     window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
   }
-  if (window.location.hash !== hash) history.pushState(history.state, "", hash);
+  // Keep the URL free of the hash: with "#contact" in it, a refresh would jump
+  // back down to the contact section instead of staying where the visitor is.
+  if (window.location.hash) {
+    history.replaceState(history.state, "", window.location.pathname + window.location.search);
+  }
   return true;
 }
 
