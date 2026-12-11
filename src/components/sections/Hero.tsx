@@ -106,7 +106,7 @@ export function Hero() {
         transition={{ duration: 1.2, delay: 1.3 }}
       >
         <div className="container-wide flex items-stretch">
-          <ul className="flex flex-1 flex-wrap gap-x-5 gap-y-2 py-4 sm:grid sm:grid-cols-3 sm:gap-0 sm:py-0">
+          <ul className="flex flex-1 flex-wrap gap-x-5 gap-y-2 py-4 max-sm:flex-col max-sm:items-center sm:grid sm:grid-cols-3 sm:gap-0 sm:py-0">
             {trust.map((item, i) => (
               <li
                 key={item}
