@@ -1,6 +1,7 @@
 import Image from "next/image";
 import workshop from "../../../public/images/autobalans-werkplaats.jpg";
 import { Button } from "@/components/ui/Button";
+import { RevealLines } from "@/components/ui/Reveal";
 import { appointmentHref } from "@/content/site";
 
 const trust = ["Kwalitatieve autobanden", "Professionele wieluitlijning", "Persoonlijke service"];
@@ -50,22 +51,28 @@ export function Hero() {
               </span>
               Autobanden &amp; wieluitlijning
             </span>
-            {/* Painted immediately (no reveal animation): this headline is the
-                page's largest element, so it decides how fast the page "appears". */}
-            <span className="block font-display text-hero">
-              <span className="block text-red">Perfect in</span>
-              <span className="block">
-                balans<span className="text-red">.</span>
-              </span>
-            </span>
+            <RevealLines
+              as="span"
+              immediate
+              delay={0.25}
+              className="block font-display text-hero"
+              lines={[
+                <span key="b" className="text-red">
+                  Perfect in
+                </span>,
+                <>
+                  balans<span className="text-red">.</span>
+                </>,
+              ]}
+            />
           </h1>
 
-          <p className="animate-rise mt-6 max-w-[30rem] max-sm:mx-auto font-sans text-[1.0625rem] leading-relaxed font-normal text-silver [animation-delay:0.2s] md:mt-8 md:text-xl">
+          <p className="animate-rise mt-6 max-w-[30rem] max-sm:mx-auto font-sans text-[1.0625rem] leading-relaxed font-normal text-silver [animation-delay:0.7s] md:mt-8 md:text-xl">
             Van hoogwaardige autobanden tot nauwkeurige wieluitlijning. Alles voor optimale grip, controle en
             rijcomfort.
           </p>
 
-          <div className="animate-rise mt-10 flex flex-col gap-3 max-sm:mt-8 [animation-delay:0.3s] sm:flex-row sm:flex-wrap sm:gap-4">
+          <div className="animate-rise mt-10 flex flex-col gap-3 max-sm:mt-8 [animation-delay:0.85s] sm:flex-row sm:flex-wrap sm:gap-4">
             <Button href={appointmentHref} icon="phone">
               Bel voor een afspraak
             </Button>
@@ -77,7 +84,7 @@ export function Hero() {
       </div>
 
       {/* Trust bar */}
-      <div className="relative animate-[fade-in_1.2s_ease-out_0.4s_both] border-t border-white/[0.08] bg-ink/40 backdrop-blur-md">
+      <div className="relative animate-[fade-in_1.2s_ease-out_0.7s_both] border-t border-white/[0.08] bg-ink/40 backdrop-blur-md">
         <div className="container-wide flex items-stretch">
           <ul className="flex flex-1 flex-wrap gap-x-5 gap-y-2 py-4 max-sm:flex-col max-sm:items-center sm:grid sm:grid-cols-3 sm:gap-0 sm:py-0">
             {trust.map((item, i) => (
