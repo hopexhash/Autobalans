@@ -77,11 +77,16 @@ export function Hero() {
                   Perfect
                 </span>,
                 <>
-                  <span className="max-sm:block">in</span> balans<span className="text-red">.</span>
+                  Balans<span className="text-red">.</span>
                 </>,
               ]}
             />
           </h1>
+
+          <p className="animate-rise mt-6 max-w-[30rem] font-clean text-[1.0625rem] leading-relaxed font-normal tracking-[-0.005em] text-silver [animation-delay:0.7s] md:mt-8 md:text-xl">
+            Van hoogwaardige autobanden tot nauwkeurige wieluitlijning. Alles voor optimale grip, controle en
+            rijcomfort.
+          </p>
 
           <div className="animate-rise mt-10 flex flex-col gap-3 max-sm:mt-8 [animation-delay:0.85s] sm:flex-row sm:flex-wrap sm:gap-4">
             <Button href={appointmentHref} icon="phone">
