@@ -172,7 +172,7 @@ export function KentekenCheck() {
             <div className="flex h-16 min-w-0 flex-1 overflow-hidden rounded-xl ring-2 ring-white ring-inset">
               <span
                 aria-hidden="true"
-                className="grid w-12 shrink-0 place-items-center bg-red font-sans text-sm font-semibold text-on-red"
+                className="grid w-12 shrink-0 place-items-center bg-[#f7c300] font-sans text-sm font-bold text-[#0b0c0f]"
               >
                 NL
               </span>
