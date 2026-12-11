@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "motion/react";
 import workshop from "../../../public/images/autobalans-werkplaats.jpg";
+import { LogoMark } from "@/components/layout/Logo";
 import { Button } from "@/components/ui/Button";
 import { RevealLines } from "@/components/ui/Reveal";
 import { appointmentHref } from "@/content/site";
@@ -73,8 +74,9 @@ export function Hero() {
               delay={0.25}
               className="block font-display text-hero"
               lines={[
-                <span key="b" className="text-red">
-                  Perfect
+                <span key="b" className="inline-flex items-center gap-[0.18em]">
+                  <span className="text-red">Perfect</span>
+                  <LogoMark className="h-[0.72em] w-[0.72em] text-white" />
                 </span>,
                 <>
                   in balans<span className="text-red">.</span>
