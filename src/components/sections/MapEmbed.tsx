@@ -1,30 +1,40 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { fullAddress } from "@/content/site";
 import { Placeholder } from "@/components/ui/Placeholder";
 
 /**
- * Google Maps embed. The map is heavy (around 1 MB of scripts and tiles), so
- * it starts loading right after the page itself has finished loading: it does
- * not compete with the page's own content, and it is still ready long before
- * it is scrolled to.
+ * Google Maps embed. The map brings around 1 MB of Google scripts that keep
+ * the browser busy for a while, so it never loads during the page's own
+ * start-up. It loads as soon as the visitor starts to scroll or tap
+ * (normally seconds before they reach it), or straight away once the page
+ * has loaded if the map is already on screen.
  */
 export function MapEmbed() {
+  const ref = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    let idle = 0;
-    const start = () => {
-      idle = window.requestIdleCallback
-        ? window.requestIdleCallback(() => setReady(true), { timeout: 1500 })
-        : window.setTimeout(() => setReady(true), 200);
-    };
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
+    const el = ref.current;
+    if (!el) return;
+    const load = () => setReady(true);
+    const events = ["scroll", "pointerdown", "keydown", "touchstart", "wheel"] as const;
+    events.forEach((e) => window.addEventListener(e, load, { once: true, passive: true }));
+
+    // Already (nearly) on screen: load right after the page itself.
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        if (document.readyState === "complete") load();
+        else window.addEventListener("load", load, { once: true });
+      },
+      { rootMargin: "200px" },
+    );
+    io.observe(el);
     return () => {
-      window.removeEventListener("load", start);
-      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
-      else window.clearTimeout(idle);
+      io.disconnect();
+      window.removeEventListener("load", load);
+      events.forEach((e) => window.removeEventListener(e, load));
     };
   }, []);
 
@@ -58,7 +68,7 @@ export function MapEmbed() {
 
   const q = encodeURIComponent(fullAddress);
   return (
-    <div className="relative aspect-[16/10] overflow-hidden bg-graphite ring-1 ring-white/10">
+    <div ref={ref} className="relative aspect-[16/10] overflow-hidden bg-graphite ring-1 ring-white/10">
       {backdrop}
       {ready && (
         <iframe
