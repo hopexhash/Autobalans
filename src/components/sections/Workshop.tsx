@@ -71,30 +71,30 @@ export function Workshop() {
           </FadeIn>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-12 md:gap-5">
+        <div className="grid gap-4 md:grid-cols-3 md:gap-5">
           <Photo
             src={pand}
             alt="Het pand van Autobalans aan de Heining 85 in Amsterdam, met de open werkplaatsdeur en een vlag met 'Banden'"
             index="01"
             caption="Het pand"
-            sizes="(min-width: 768px) 58vw, 100vw"
-            className="aspect-[4/3] md:col-span-7 md:row-span-2 md:aspect-auto"
+            sizes="(min-width: 768px) 33vw, 100vw"
+            className="aspect-[4/3]"
           />
           <Photo
             src={uitlijn}
             alt="Uitlijncomputer in de werkplaats van Autobalans"
             index="02"
             caption="Wieluitlijning"
-            sizes="(min-width: 768px) 41vw, 100vw"
-            className="aspect-[4/3] md:col-span-5"
+            sizes="(min-width: 768px) 33vw, 100vw"
+            className="aspect-[4/3]"
           />
           <Photo
             src={opslag}
             alt="Bandenopslag van Autobalans: nieuwe banden op de bovenverdieping en stellingen met banden eronder"
             index="03"
             caption="Bandenopslag"
-            sizes="(min-width: 768px) 41vw, 100vw"
-            className="aspect-[4/3] md:col-span-5"
+            sizes="(min-width: 768px) 33vw, 100vw"
+            className="aspect-[4/3]"
           />
         </div>
       </div>
