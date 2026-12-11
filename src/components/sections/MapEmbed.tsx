@@ -3,7 +3,7 @@
 import { fullAddress } from "@/content/site";
 import { Placeholder } from "@/components/ui/Placeholder";
 
-/** Google Maps embed, loaded lazily when it scrolls into view. */
+/** Google Maps embed. Loads with the page (not lazily) so it is ready by the time you scroll to it. */
 export function MapEmbed() {
   const backdrop = (
     <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden="true">
@@ -40,7 +40,6 @@ export function MapEmbed() {
         title={`Kaart: Autobalans, ${fullAddress}`}
         src={`https://www.google.com/maps?q=${q}&output=embed`}
         className="absolute inset-0 h-full w-full"
-        loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
       />
       <a

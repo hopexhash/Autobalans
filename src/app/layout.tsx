@@ -52,6 +52,12 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="nl" className={`${poppins.variable} antialiased`}>
+      <head>
+        {/* Warm up the Google Maps embed so the map is ready before it is scrolled to */}
+        <link rel="preconnect" href="https://www.google.com" />
+        <link rel="preconnect" href="https://maps.gstatic.com" crossOrigin="" />
+        <link rel="preconnect" href="https://maps.googleapis.com" crossOrigin="" />
+      </head>
       <body>
         <Splash />
         <a
