@@ -46,7 +46,7 @@ export function Header() {
       >
         <div className="container-wide flex h-[var(--header-h)] items-center justify-between gap-6 max-[374px]:gap-3">
           <Link href="/" className="relative z-10 flex items-center">
-            <Logo />
+            <Logo showMark={false} />
           </Link>
 
           <nav aria-label="Hoofdnavigatie" className="hidden lg:block">

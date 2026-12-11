@@ -31,10 +31,20 @@ export function Logo({
   /** Replaces the static brand mark (e.g. with the spinning wheel in the header). */
   mark?: React.ReactNode;
 }) {
+  const wordmark = showMark ? (
+    <LogoWordmark className="h-[15px] max-[374px]:h-[13px]" />
+  ) : (
+    <span className="relative inline-flex pr-3">
+      <LogoWordmark className="h-[18px] max-[374px]:h-[15px]" />
+      <span aria-hidden="true" className="absolute -top-1.5 right-0 font-sans text-[0.6rem] leading-none font-semibold">
+        ©
+      </span>
+    </span>
+  );
   return (
     <span className={cn("inline-flex items-center gap-3 text-white max-[374px]:gap-2.5", className)}>
       {showMark && (mark ?? <LogoMark className="h-11 w-11 max-[374px]:h-10 max-[374px]:w-10" />)}
-      <LogoWordmark className="h-[15px] max-[374px]:h-[13px]" />
+      {wordmark}
       <span className="sr-only">Autobalans</span>
     </span>
   );
