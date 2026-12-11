@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { RevealLines } from "@/components/ui/Reveal";
 import { appointmentHref } from "@/content/site";
 
-const trust = ["Kwalitatieve autobanden", "Precisie wieluitlijning", "Persoonlijke service"];
+const trust = ["Kwalitatieve autobanden", "Autobanden vervangen", "Precisie uitlijning"];
 
 export function Hero() {
   // Parallax while scrolling past the hero is pure CSS (scroll-driven
