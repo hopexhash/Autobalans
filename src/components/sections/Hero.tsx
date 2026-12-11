@@ -34,7 +34,7 @@ export function Hero() {
       <motion.div
         aria-hidden="true"
         style={touch ? undefined : { y: photoY }}
-        className="absolute inset-0 -z-20 lg:left-auto lg:w-[54%] lg:[mask-image:linear-gradient(90deg,transparent,#000_35%)] 3xl:w-[46%]"
+        className="absolute inset-0 -z-20 lg:top-[var(--header-h)] lg:left-auto lg:w-[54%] lg:[mask-image:linear-gradient(90deg,transparent,#000_35%)] 3xl:w-[46%]"
       >
         <Image
           src={workshop}
@@ -44,7 +44,7 @@ export function Hero() {
           sizes="(min-width: 1024px) 54vw, 100vw"
           quality={90}
           placeholder="blur"
-          className="animate-[hero-zoom_2.4s_var(--ease-out-expo)_both] object-cover object-[62%_18%] lg:object-[50%_32%]"
+          className="animate-[hero-zoom_2.4s_var(--ease-out-expo)_both] object-cover object-[62%_18%] lg:object-[50%_6%]"
         />
       </motion.div>
 
