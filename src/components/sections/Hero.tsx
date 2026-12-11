@@ -90,7 +90,7 @@ export function Hero() {
             rijcomfort.
           </p>
 
-          <div className="animate-rise mt-10 flex flex-col gap-3 [animation-delay:0.85s] sm:flex-row sm:flex-wrap sm:gap-4">
+          <div className="animate-rise mt-10 flex w-fit flex-col gap-3 sm:w-auto [animation-delay:0.85s] sm:flex-row sm:flex-wrap sm:gap-4">
             <Button href={appointmentHref} icon="phone">
               Bel voor een afspraak
             </Button>

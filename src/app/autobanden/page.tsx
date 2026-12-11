@@ -70,7 +70,7 @@ export default function AutobandenPage() {
         image={bandenopslag}
         imagePosition="50% 40%"
       >
-        <div className="flex flex-col gap-3 sm:flex-row">
+        <div className="flex w-fit flex-col gap-3 sm:w-auto sm:flex-row">
           <Button href={appointmentHref} icon="phone">
             Bel voor een offerte
           </Button>

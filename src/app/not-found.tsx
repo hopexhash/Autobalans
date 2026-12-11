@@ -11,7 +11,7 @@ export default function NotFound() {
         <p className="text-lead mt-8 max-w-xl text-silver">
           Deze pagina bestaat niet (meer). Geen zorgen – wij brengen u weer op het juiste spoor.
         </p>
-        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-10 flex w-fit flex-col gap-3 sm:w-auto sm:flex-row">
           <Button href="/">Naar de homepage</Button>
           <Button href="/contact" variant="ghost">
             Contact

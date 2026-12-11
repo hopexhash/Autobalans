@@ -93,8 +93,8 @@ export function Button({
   }
 
   const classes = cn(
-    "group relative isolate inline-flex min-h-[52px] items-center justify-center gap-4 overflow-hidden rounded-full px-8 py-4",
-    "font-mono text-[0.74rem] font-semibold tracking-[0.18em] uppercase transition-colors duration-500 ease-out-expo",
+    "group relative isolate inline-flex min-h-[48px] items-center justify-center gap-3 overflow-hidden rounded-full px-6 py-3.5 sm:min-h-[52px] sm:gap-4 sm:px-8 sm:py-4",
+    "font-mono text-[0.7rem] font-semibold tracking-[0.14em] uppercase sm:text-[0.74rem] sm:tracking-[0.18em] transition-colors duration-500 ease-out-expo",
     "before:absolute before:inset-0 before:-z-10 before:origin-bottom before:scale-y-0 before:transition-transform before:duration-500 before:ease-out-expo hover:before:scale-y-100",
     "disabled:cursor-not-allowed disabled:opacity-60",
     variants[variant],
@@ -146,7 +146,7 @@ export function TextLink({ href, children, className }: { href: string; children
     <Link
       href={href}
       className={cn(
-        "group inline-flex items-center gap-3 font-mono text-[0.74rem] font-semibold tracking-[0.18em] uppercase",
+        "group inline-flex items-center gap-3 font-mono text-[0.7rem] font-semibold tracking-[0.14em] uppercase sm:text-[0.74rem] sm:tracking-[0.18em]",
         className,
       )}
     >

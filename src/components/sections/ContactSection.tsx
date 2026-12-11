@@ -36,7 +36,7 @@ export function ContactSection({ headingLevel = "h2" }: { headingLevel?: "h1" | 
               </a>
             </FadeIn>
           )}
-          <FadeIn className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap" delay={0.15}>
+          <FadeIn className="mt-8 flex w-fit flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap" delay={0.15}>
             {callHref && (
               <Button href={callHref} icon="phone">
                 Bel voor een afspraak
