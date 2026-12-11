@@ -44,32 +44,8 @@ export function Header() {
       <header
         className="theme-dark fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-ink"
       >
-        <div className="container-wide grid h-[var(--header-h)] grid-cols-[1fr_auto_1fr] items-center gap-3 lg:flex lg:justify-between lg:gap-6">
-          <button
-            type="button"
-            className="relative z-10 grid justify-self-start h-12 w-12 rounded-full max-[374px]:h-11 max-[374px]:w-11 place-items-center ring-1 ring-white/20 ring-inset lg:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? "Menu sluiten" : "Menu openen"}
-            onClick={() => setOpen((v) => !v)}
-          >
-            <span className="relative block h-3 w-5">
-              <span
-                className={cn(
-                  "absolute left-0 top-0 h-[2px] w-5 bg-white transition-transform duration-500 ease-out-expo",
-                  open && "translate-y-[5px] rotate-45",
-                )}
-              />
-              <span
-                className={cn(
-                  "absolute bottom-0 left-0 h-[2px] bg-white transition-all duration-500 ease-out-expo",
-                  open ? "w-5 -translate-y-[5px] -rotate-45" : "w-3",
-                )}
-              />
-            </span>
-          </button>
-
-          <Link href="/" className="relative z-10 flex items-center justify-self-center">
+        <div className="container-wide flex h-[var(--header-h)] items-center justify-between gap-6 max-[374px]:gap-3">
+          <Link href="/" className="relative z-10 flex items-center">
             <Logo />
           </Link>
 
@@ -106,23 +82,46 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="flex items-center justify-self-end gap-3">
-            {/* Below lg: compact call icon; desktop: the full call-to-action */}
+          <div className="flex items-center gap-3 max-[374px]:gap-2">
+            {/* Phones: compact call icon; larger screens: the full call-to-action */}
             {callHref && (
               <a
                 href={callHref}
                 aria-label={`Bel Autobalans: ${business.phone}`}
-                className="group relative z-10 grid h-12 w-12 rounded-full max-[374px]:h-11 max-[374px]:w-11 place-items-center bg-red transition-colors hover:bg-red-deep lg:hidden"
+                className="group relative z-10 grid h-12 w-12 rounded-full max-[374px]:h-11 max-[374px]:w-11 place-items-center bg-red transition-colors hover:bg-red-deep sm:hidden"
               >
                 <PhoneIcon className="h-[18px] w-[18px] text-snow" />
               </a>
             )}
-            <div className="hidden lg:block">
+            <div className="hidden sm:block">
               <Button href={appointmentHref} icon="phone">
                 <span className="xl:hidden">Bel voor een afspraak</span>
                 <span className="hidden xl:inline">Bel {business.phone}</span>
               </Button>
             </div>
+            <button
+              type="button"
+              className="relative z-10 grid h-12 w-12 rounded-full max-[374px]:h-11 max-[374px]:w-11 place-items-center ring-1 ring-white/20 ring-inset lg:hidden"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? "Menu sluiten" : "Menu openen"}
+              onClick={() => setOpen((v) => !v)}
+            >
+              <span className="relative block h-3 w-5">
+                <span
+                  className={cn(
+                    "absolute left-0 top-0 h-[2px] w-5 bg-white transition-transform duration-500 ease-out-expo",
+                    open && "translate-y-[5px] rotate-45",
+                  )}
+                />
+                <span
+                  className={cn(
+                    "absolute bottom-0 left-0 h-[2px] bg-white transition-all duration-500 ease-out-expo",
+                    open ? "w-5 -translate-y-[5px] -rotate-45" : "w-3",
+                  )}
+                />
+              </span>
+            </button>
           </div>
         </div>
       </header>
