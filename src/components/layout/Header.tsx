@@ -45,7 +45,7 @@ export function Header() {
         className="theme-dark fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-ink"
       >
         <div className="container-wide flex h-[var(--header-h)] items-center justify-between gap-6 max-[374px]:gap-3">
-          <Link href="/" className="relative z-10">
+          <Link href="/" className="relative z-10 flex items-center">
             <Logo />
           </Link>
 
