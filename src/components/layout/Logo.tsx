@@ -27,9 +27,9 @@ export function Logo({
 }) {
   return (
     <span className={cn("inline-flex items-center gap-3 text-white", className)}>
-      {showMark && <LogoMark className="h-8 w-8 md:h-9 md:w-9" />}
+      {showMark && <LogoMark className="h-9 w-9 max-[374px]:h-8 max-[374px]:w-8" />}
       <span className="flex flex-col leading-none">
-        <span className="font-display text-[1.05rem] tracking-[0.04em] md:text-[1.2rem]">
+        <span className="font-display text-[1.3rem] tracking-[0.04em] max-[374px]:text-[1.1rem]">
           Auto<span className="text-red">balans</span>
         </span>
         {showTagline && (

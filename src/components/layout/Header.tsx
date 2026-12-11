@@ -44,7 +44,7 @@ export function Header() {
       <header
         className="theme-dark fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-ink"
       >
-        <div className="container-wide flex h-[var(--header-h)] items-center justify-between gap-6">
+        <div className="container-wide flex h-[var(--header-h)] items-center justify-between gap-6 max-[374px]:gap-3">
           <Link href="/" className="relative z-10">
             <Logo showTagline={false} />
           </Link>
@@ -82,13 +82,13 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 max-[374px]:gap-2">
             {/* Phones: compact call icon; larger screens: the full call-to-action */}
             {callHref && (
               <a
                 href={callHref}
                 aria-label={`Bel Autobalans: ${business.phone}`}
-                className="group relative z-10 grid h-12 w-12 place-items-center bg-red transition-colors hover:bg-red-deep sm:hidden"
+                className="group relative z-10 grid h-12 w-12 max-[374px]:h-11 max-[374px]:w-11 place-items-center bg-red transition-colors hover:bg-red-deep sm:hidden"
               >
                 <PhoneIcon className="h-[18px] w-[18px] text-snow" />
               </a>
@@ -101,7 +101,7 @@ export function Header() {
             </div>
             <button
               type="button"
-              className="relative z-10 grid h-12 w-12 place-items-center ring-1 ring-white/20 ring-inset lg:hidden"
+              className="relative z-10 grid h-12 w-12 max-[374px]:h-11 max-[374px]:w-11 place-items-center ring-1 ring-white/20 ring-inset lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Menu sluiten" : "Menu openen"}
