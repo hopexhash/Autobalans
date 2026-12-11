@@ -116,13 +116,13 @@ body {
 
 /* Headline scale. Below 640px sizes are viewport based so that the longest
    single words ("EVERYTHING.", "ALIGNMENT.") always fit a 360px screen. */
-/* Sized for the two-line hero "PERFECT / BALANS.". */
+/* Sized for the two-line hero "PERFECT IN / BALANS.". */
 @utility text-hero {
-  /* As large as fits: on mobile the widest line, "BALANS.", is about 4.2× the font size */
-  font-size: calc((100vw - 2 * var(--gutter)) * 0.23);
+  /* "PERFECT IN" is about 5.4× the font size wide: 0.17 fills ~92% of the width */
+  font-size: calc((100vw - 2 * var(--gutter)) * 0.17);
   line-height: 0.95;
   @media (width >= 640px) {
-    font-size: clamp(3.5rem, min(10vw, 17vh), 14rem);
+    font-size: clamp(3.5rem, min(9vw, 16vh), 13rem);
     line-height: 0.92;
   }
 }

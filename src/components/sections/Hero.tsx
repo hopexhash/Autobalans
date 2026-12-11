@@ -74,10 +74,10 @@ export function Hero() {
               className="block font-display text-hero"
               lines={[
                 <span key="b" className="text-red">
-                  Perfect
+                  Perfect in
                 </span>,
                 <>
-                  Balans<span className="text-red">.</span>
+                  balans<span className="text-red">.</span>
                 </>,
               ]}
             />
