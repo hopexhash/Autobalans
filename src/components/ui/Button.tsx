@@ -93,7 +93,7 @@ export function Button({
   }
 
   const classes = cn(
-    "group relative isolate inline-flex min-h-[52px] items-center justify-center gap-4 overflow-hidden px-7 py-4",
+    "group relative isolate inline-flex min-h-[52px] items-center justify-center gap-4 overflow-hidden rounded-full px-8 py-4",
     "font-mono text-[0.74rem] font-semibold tracking-[0.18em] uppercase transition-colors duration-500 ease-out-expo",
     "before:absolute before:inset-0 before:-z-10 before:origin-bottom before:scale-y-0 before:transition-transform before:duration-500 before:ease-out-expo hover:before:scale-y-100",
     "disabled:cursor-not-allowed disabled:opacity-60",

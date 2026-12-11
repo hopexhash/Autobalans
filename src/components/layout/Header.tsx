@@ -88,7 +88,7 @@ export function Header() {
               <a
                 href={callHref}
                 aria-label={`Bel Autobalans: ${business.phone}`}
-                className="group relative z-10 grid h-12 w-12 max-[374px]:h-11 max-[374px]:w-11 place-items-center bg-red transition-colors hover:bg-red-deep sm:hidden"
+                className="group relative z-10 grid h-12 w-12 rounded-full max-[374px]:h-11 max-[374px]:w-11 place-items-center bg-red transition-colors hover:bg-red-deep sm:hidden"
               >
                 <PhoneIcon className="h-[18px] w-[18px] text-snow" />
               </a>
@@ -101,7 +101,7 @@ export function Header() {
             </div>
             <button
               type="button"
-              className="relative z-10 grid h-12 w-12 max-[374px]:h-11 max-[374px]:w-11 place-items-center ring-1 ring-white/20 ring-inset lg:hidden"
+              className="relative z-10 grid h-12 w-12 rounded-full max-[374px]:h-11 max-[374px]:w-11 place-items-center ring-1 ring-white/20 ring-inset lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Menu sluiten" : "Menu openen"}
