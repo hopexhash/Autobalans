@@ -13,15 +13,6 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 export function ContactDetails() {
   return (
     <dl id="contactgegevens" className="scroll-mt-28 border-t border-white/10">
-      <Row label="Telefoon">
-        {business.phoneE164 ? (
-          <a href={`tel:${business.phoneE164}`} className="transition-colors hover:text-red">
-            {business.phone}
-          </a>
-        ) : (
-          <Placeholder>Telefoonnummer volgt</Placeholder>
-        )}
-      </Row>
       <Row label="Adres">
         {fullAddress ? <address className="not-italic">{fullAddress}</address> : <Placeholder>Bedrijfsadres volgt</Placeholder>}
       </Row>
