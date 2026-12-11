@@ -42,7 +42,7 @@ export function Logo({
     </span>
   );
   return (
-    <span className={cn("inline-flex items-center gap-3 text-white max-[374px]:gap-2.5", className)}>
+    <span className={cn("inline-flex items-center gap-3 max-[374px]:gap-2.5", className ?? "text-white")}>
       {showMark && (mark ?? <LogoMark className="h-11 w-11 max-[374px]:h-10 max-[374px]:w-10" />)}
       {wordmark}
       <span className="sr-only">Autobalans</span>
