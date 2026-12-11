@@ -31,7 +31,7 @@ export function FloatingCall() {
         aria-label={`Bel Autobalans: ${business.phone}`}
         tabIndex={visible ? undefined : -1}
         className={cn(
-          "fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex h-14 items-center gap-3 rounded-full bg-red pr-6 pl-5 font-mono text-[0.75rem] font-medium tracking-[0.18em] text-snow uppercase shadow-[0_6px_16px_-4px_rgb(0_0_0/0.35)] transition-[opacity,transform] duration-500 ease-out-expo active:scale-95 lg:hidden",
+          "fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex h-14 items-center gap-3 rounded-full bg-red pr-6 pl-5 font-mono text-[0.75rem] font-medium tracking-[0.18em] text-on-red uppercase shadow-[0_6px_16px_-4px_rgb(0_0_0/0.35)] transition-[opacity,transform] duration-500 ease-out-expo active:scale-95 lg:hidden",
           visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0",
         )}
       >

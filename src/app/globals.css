@@ -4,7 +4,7 @@
   /* Light theme. The token names come from the original dark design and are
      kept so every component keeps working: "ink/night/graphite" are now the
      (near-)white surfaces and "white" is the main text colour. Use "snow" for
-     text that must stay white (on red buttons and on photos), and wrap a
+     text that must stay white (on photos), and wrap a
      section in `theme-dark` to give it the dark palette. */
   --color-ink: #ffffff;
   --color-night: #f6f7f8;
@@ -16,8 +16,12 @@
   --color-paper: #0f1114;
   --color-white: #0b0c0f;
   --color-snow: #ffffff;
-  --color-red: #e3101f;
-  --color-red-deep: #b30d18;
+  /* "red" is the accent token (the design started red). It is now
+     monochrome: black on the light theme, white inside theme-dark.
+     "on-red" is the text colour that sits on top of it. */
+  --color-red: #0b0c0f;
+  --color-red-deep: #2e3238;
+  --color-on-red: #ffffff;
 
   /* One typeface everywhere. "mono" is kept as the token for the small
      uppercase labels, but it is Poppins too. */
@@ -49,8 +53,9 @@
   --color-mist: #8c929b;
   --color-paper: #eef0f2;
   --color-white: #ffffff;
-  --color-red: #ff1f2e;
-  --color-red-deep: #c40f1b;
+  --color-red: #ffffff;
+  --color-red-deep: #d5d8dd;
+  --color-on-red: #0b0c0f;
   color: var(--color-paper);
 }
 
@@ -81,7 +86,7 @@ body {
 
 ::selection {
   background: var(--color-red);
-  color: var(--color-snow);
+  color: var(--color-on-red);
 }
 
 :focus-visible {

@@ -209,7 +209,7 @@ export function Wheel({ className, rotate, lightX, lightY, spokes = 5, caliper =
             <circle cx="20" cy="20" r="16.5" stroke="#e8eaed" strokeWidth="3" fill="none" />
             <path d="M5 20h30" stroke="#e8eaed" strokeWidth="3" />
             <circle cx="20" cy="20" r="3.2" fill="#e8eaed" />
-            <path d="M17 0.5h6l-3 7z" fill="#ff1f2e" />
+            <path d="M17 0.5h6l-3 7z" fill="currentColor" />
           </g>
         </svg>
       </motion.div>

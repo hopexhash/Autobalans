@@ -19,9 +19,9 @@ export function BrandStatement() {
     >
       {/* Sky + horizon glow */}
       <motion.div aria-hidden="true" style={{ scale: horizon }} className="absolute inset-0 -z-20">
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,#040506_0%,#0b0d12_45%,#1a0c10_58%,#060709_62%)]" />
-        <div className="absolute inset-x-0 top-[57%] h-px bg-gradient-to-r from-transparent via-red/70 to-transparent shadow-[0_0_40px_6px_rgb(255_31_46/0.35)]" />
-        <div className="absolute left-1/2 top-[57%] h-[30vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-red/10 blur-3xl" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,#040506_0%,#0b0d12_45%,#14161a_58%,#060709_62%)]" />
+        <div className="absolute inset-x-0 top-[57%] h-px bg-gradient-to-r from-transparent via-white/40 to-transparent shadow-[0_0_40px_6px_rgb(255_255_255/0.12)]" />
+        <div className="absolute left-1/2 top-[57%] h-[30vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-white/5 blur-3xl" />
       </motion.div>
 
       {/* Road plane */}
@@ -34,8 +34,8 @@ export function BrandStatement() {
           {/* centre dashes */}
           <div className="absolute inset-y-0 left-1/2 w-[8px] -translate-x-1/2 animate-[road-dash_0.55s_linear_infinite] bg-[repeating-linear-gradient(180deg,rgb(255_255_255/0.75)_0_120px,transparent_120px_240px)]" />
           {/* light trails */}
-          <div className="absolute inset-y-0 left-[41%] w-[3px] animate-[road-dash_0.35s_linear_infinite] bg-[repeating-linear-gradient(180deg,rgb(255_31_46/0.9)_0_60px,transparent_60px_240px)] blur-[1px]" />
-          <div className="absolute inset-y-0 left-[44%] w-[3px] animate-[road-dash_0.4s_linear_infinite] bg-[repeating-linear-gradient(180deg,rgb(255_31_46/0.7)_0_90px,transparent_90px_240px)] blur-[1px]" />
+          <div className="absolute inset-y-0 left-[41%] w-[3px] animate-[road-dash_0.35s_linear_infinite] bg-[repeating-linear-gradient(180deg,rgb(255_255_255/0.7)_0_60px,transparent_60px_240px)] blur-[1px]" />
+          <div className="absolute inset-y-0 left-[44%] w-[3px] animate-[road-dash_0.4s_linear_infinite] bg-[repeating-linear-gradient(180deg,rgb(255_255_255/0.5)_0_90px,transparent_90px_240px)] blur-[1px]" />
           <div className="absolute inset-y-0 right-[42%] w-[3px] animate-[road-dash_0.3s_linear_infinite] bg-[repeating-linear-gradient(180deg,rgb(255_255_255/0.6)_0_70px,transparent_70px_240px)] blur-[1px]" />
         </div>
         <div className="absolute inset-0 bg-gradient-to-b from-ink via-transparent to-ink/40" />

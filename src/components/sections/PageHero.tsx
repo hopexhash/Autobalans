@@ -35,7 +35,7 @@ export function PageHero({
       <BreadcrumbJsonLd items={all} />
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <div className="tech-grid absolute inset-0 [mask-image:radial-gradient(ellipse_70%_80%_at_70%_30%,#000,transparent_75%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_60%_at_80%_40%,rgb(255_31_46/0.14),transparent_70%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_60%_at_80%_40%,rgb(255_255_255/0.06),transparent_70%)]" />
       </div>
       {image && (
         <div aria-hidden="true" className="absolute inset-0 -z-10">

@@ -17,7 +17,7 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "radial-gradient(circle at 80% 40%, #2a0b10 0%, #060709 55%)",
+          background: "radial-gradient(circle at 80% 40%, #1c1e22 0%, #060709 55%)",
           color: "#fff",
           fontFamily: "sans-serif",
         }}
@@ -29,7 +29,7 @@ export default function OpengraphImage() {
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", fontSize: 96, fontWeight: 900, lineHeight: 0.95, letterSpacing: -2 }}>
-          <span style={{ color: "#ff1f2e" }}>PERFECT IN BALANS.</span>
+          <span>PERFECT IN BALANS.</span>
         </div>
         <div style={{ display: "flex", fontSize: 26, color: "#c9cdd3", letterSpacing: 6 }}>
           AUTOBANDEN · WIELUITLIJNING · AMSTERDAM

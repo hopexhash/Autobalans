@@ -22,10 +22,10 @@ type ButtonProps = {
 };
 
 const variants: Record<Variant, string> = {
-  primary: "bg-red text-snow before:bg-white hover:text-ink",
+  primary: "bg-red text-on-red before:bg-red-deep",
   ghost: "text-white ring-1 ring-inset ring-white/25 before:bg-white hover:text-ink hover:ring-white",
-  light: "bg-white text-ink before:bg-red hover:text-snow",
-  dark: "bg-ink text-white before:bg-red hover:text-snow",
+  light: "bg-white text-ink before:bg-red-deep",
+  dark: "bg-ink text-white before:bg-red hover:text-on-red",
 };
 
 function Icon({ name }: { name: ButtonProps["icon"] }) {

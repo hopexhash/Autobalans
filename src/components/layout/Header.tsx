@@ -90,7 +90,7 @@ export function Header() {
                 aria-label={`Bel Autobalans: ${business.phone}`}
                 className="group relative z-10 grid h-12 w-12 rounded-full max-[374px]:h-11 max-[374px]:w-11 place-items-center bg-red transition-colors hover:bg-red-deep sm:hidden"
               >
-                <PhoneIcon className="h-[18px] w-[18px] text-snow" />
+                <PhoneIcon className="h-[18px] w-[18px] text-on-red" />
               </a>
             )}
             <div className="hidden sm:block">

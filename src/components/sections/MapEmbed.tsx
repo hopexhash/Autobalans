@@ -17,8 +17,8 @@ export function MapEmbed() {
       <g stroke="#1a1c21" strokeWidth="4" fill="none">
         <path d="M-10 140 H410 M200 -10 V270 M-10 30 L410 250" />
       </g>
-      <circle cx="200" cy="130" r="40" fill="#ff1f2e" fillOpacity="0.12" />
-      <path d="M200 106c-11 0-19 8-19 19 0 14 19 31 19 31s19-17 19-31c0-11-8-19-19-19Zm0 26a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z" fill="#ff1f2e" />
+      <circle cx="200" cy="130" r="40" fill="#0b0c0f" fillOpacity="0.08" />
+      <path d="M200 106c-11 0-19 8-19 19 0 14 19 31 19 31s19-17 19-31c0-11-8-19-19-19Zm0 26a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z" fill="#0b0c0f" />
     </svg>
   );
 
