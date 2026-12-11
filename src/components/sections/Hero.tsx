@@ -58,7 +58,7 @@ export function Hero() {
 
       <motion.div style={touch ? undefined : { y: textY, opacity: fade }} className="container-wide relative flex flex-1 flex-col justify-center pt-10 pb-14 max-sm:pt-8 max-sm:pb-8 lg:py-16">
         <div className="max-w-[min(100%,62rem)] max-sm:flex max-sm:flex-1 max-sm:flex-col 3xl:max-w-[80rem]">
-          <h1 id="hero-title" className="max-sm:my-auto">
+          <h1 id="hero-title" className="max-sm:mt-auto">
             <span className="eyebrow animate-rise mb-7 flex items-center gap-3 text-silver [animation-delay:0.15s]">
               <span className="h-px w-8 bg-red" aria-hidden="true" />
               <span className="max-sm:hidden">Precisie op de weg</span>
