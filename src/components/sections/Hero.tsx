@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { RevealLines } from "@/components/ui/Reveal";
 import { appointmentHref } from "@/content/site";
 
-const trust = ["Kwalitatieve autobanden", "Professionele wieluitlijning", "Persoonlijke service"];
+const trust = ["Kwalitatieve autobanden", "Precisie wieluitlijning", "Persoonlijke service"];
 
 export function Hero() {
   // Parallax while scrolling past the hero is pure CSS (scroll-driven
@@ -45,11 +45,7 @@ export function Hero() {
         <div className="max-w-[min(100%,62rem)] max-sm:flex max-sm:flex-1 max-sm:flex-col max-sm:text-center 3xl:max-w-[80rem]">
           <h1 id="hero-title" className="max-sm:mt-auto">
             <span className="eyebrow animate-rise mb-7 flex items-center gap-3 max-sm:justify-center text-silver [animation-delay:0.15s]">
-              <span className="max-sm:hidden">Precisie op de weg</span>
-              <span className="text-red max-sm:hidden" aria-hidden="true">
-                /
-              </span>
-              Autobanden &amp; wieluitlijning
+              Autobanden &amp; professioneel uitlijnen
             </span>
             <RevealLines
               as="span"
@@ -57,24 +53,24 @@ export function Hero() {
               delay={0.25}
               className="block font-display text-hero"
               lines={[
-                <span key="b" className="text-red">
-                  Perfect in
+                <span key="a" className="text-red">
+                  Rijd met
                 </span>,
                 <>
-                  balans<span className="text-red">.</span>
+                  perfecte grip<span className="text-red">.</span>
                 </>,
               ]}
             />
           </h1>
 
           <p className="animate-rise mt-6 max-w-[30rem] max-sm:mx-auto font-sans text-[1.0625rem] leading-relaxed font-normal text-silver [animation-delay:0.7s] md:mt-8 md:text-xl">
-            Van hoogwaardige autobanden tot nauwkeurige wieluitlijning. Alles voor optimale grip, controle en
-            rijcomfort.
+            Van hoogwaardige autobanden tot uiterst nauwkeurige wieluitlijning. Wij zorgen voor optimale grip,
+            maximale controle en comfortabel rijgedrag.
           </p>
 
           <div className="animate-rise mt-10 flex flex-col gap-3 max-sm:mt-8 [animation-delay:0.85s] sm:flex-row sm:flex-wrap sm:gap-4">
-            <Button href={appointmentHref} icon="phone">
-              Bel voor een afspraak
+            <Button href={appointmentHref} icon="arrow">
+              Bel direct voor een afspraak
             </Button>
             <Button href="#contact" variant="ghost">
               Openingstijden & route

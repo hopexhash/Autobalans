@@ -116,13 +116,16 @@ body {
 
 /* Headline scale. Below 640px sizes are viewport based so that the longest
    single words ("EVERYTHING.", "ALIGNMENT.") always fit a 360px screen. */
-/* Sized for the two-line hero "PERFECT IN / BALANS.". */
+/* Sized for the two-line hero "RIJD MET / PERFECTE GRIP.": the longer line is
+   about 7.45x the font size wide. */
 @utility text-hero {
-  /* "PERFECT IN" is about 5.4× the font size wide: 0.17 fills ~92% of the width */
-  font-size: calc((100vw - 2 * var(--gutter)) * 0.17);
+  /* Phones and tablets: the long line fills ~93% of the content width */
+  font-size: calc((100vw - 2 * var(--gutter)) * 0.125);
   line-height: 0.95;
-  @media (width >= 640px) {
-    font-size: clamp(3.5rem, min(9vw, 16vh), 13rem);
+  /* Desktop: the headline keeps to the dark left half, beside the photo, and
+     stops growing on very wide screens */
+  @media (width >= 1024px) {
+    font-size: clamp(3.5rem, min(7.2vw, 15vh), 10.5rem);
     line-height: 0.92;
   }
 }

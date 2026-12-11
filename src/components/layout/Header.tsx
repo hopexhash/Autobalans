@@ -85,7 +85,7 @@ export function Header() {
               <a
                 href={callHref}
                 aria-label={`Bel Autobalans: ${business.phone}`}
-                className="group relative z-10 grid h-12 w-12 rounded-full max-[374px]:h-11 max-[374px]:w-11 place-items-center bg-red transition-colors hover:bg-red-deep sm:hidden"
+                className="group relative z-10 grid h-12 w-12 rounded-full max-[374px]:h-11 max-[374px]:w-11 place-items-center bg-red transition-[background-color,transform] duration-300 ease-out-expo hover:scale-[1.04] hover:bg-red-deep active:scale-95 sm:hidden"
               >
                 <PhoneIcon className="h-[18px] w-[18px] text-on-red" />
               </a>
@@ -98,7 +98,7 @@ export function Header() {
             </div>
             <button
               type="button"
-              className="relative z-10 grid h-12 w-12 rounded-full max-[374px]:h-11 max-[374px]:w-11 place-items-center ring-1 ring-white/20 ring-inset lg:hidden"
+              className="group relative z-10 grid h-12 w-12 rounded-full max-[374px]:h-11 max-[374px]:w-11 place-items-center ring-1 ring-white/20 ring-inset transition-[background-color,box-shadow,transform] duration-300 ease-out-expo hover:bg-white/[0.05] hover:ring-white/45 active:scale-95 lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Menu sluiten" : "Menu openen"}
@@ -114,7 +114,7 @@ export function Header() {
                 <span
                   className={cn(
                     "absolute bottom-0 left-0 h-[2px] bg-white transition-all duration-500 ease-out-expo",
-                    open ? "w-5 -translate-y-[5px] -rotate-45" : "w-3",
+                    open ? "w-5 -translate-y-[5px] -rotate-45" : "w-3 group-hover:w-5",
                   )}
                 />
               </span>
