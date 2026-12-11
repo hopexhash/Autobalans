@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { LogoMark } from "./Logo";
+import { LogoMark, LogoWordmark } from "./Logo";
 
 /**
  * Opening screen with the Autobalans name. Shown only when the homepage is
@@ -24,10 +24,8 @@ export function Splash() {
     >
       <div className="flex flex-col items-center">
         <div className="splash-logo flex items-center gap-4 text-white sm:gap-5">
-          <LogoMark className="splash-mark h-12 w-12 sm:h-16 sm:w-16" />
-          <span className="font-display text-[clamp(2.2rem,9vw,4.5rem)] leading-none tracking-[0.04em]">
-            Autobalans
-          </span>
+          <LogoMark className="splash-mark h-16 w-16 sm:h-24 sm:w-24" />
+          <LogoWordmark className="h-[19px] sm:h-[29px]" />
         </div>
         <span className="splash-line mt-6 block h-[3px] w-full bg-red" />
       </div>
